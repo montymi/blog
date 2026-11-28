@@ -14,7 +14,7 @@ The coach reads your exercise sets and conversations to propose a focus for prac
 
 ## How it is built
 
-React, Vite, and Tailwind on the frontend; FastAPI and SQLite on the backend. Zettel reuses the coach and interface kits from Chess, and authkit and langkit for sign-in and its connection to the Styx gateway.
+React, Vite, and Tailwind on the frontend; FastAPI and SQLite on the backend. Zettel reuses [Coachkit](/projects/coachkit) for its coach and Chess's design system for its interface, with authkit and langkit for sign-in and its connection to the Styx gateway.
 
 ## Source
 

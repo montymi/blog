@@ -41,10 +41,12 @@ test('collection filters use the catalog fields and combine conditions', () => {
   expect(results('show foundations where type = template')).toEqual(['project:next-template']);
   expect(results('show projects where status = published and type = library').sort()).toEqual([
     'project:authkit',
+    'project:coachkit',
     'project:langkit',
   ]);
   expect(results('show projects where status = "in use"').sort()).toEqual([
     'project:authkit',
+    'project:coachkit',
     'project:langkit',
   ]);
   expect(results('show work where type = report')).toHaveLength(2);
@@ -92,6 +94,7 @@ test('shared-foundation comparisons require both documented consumers and explai
   const query = graphQuery('what do Chess and LazyGrocer share?')!;
   expect(graphResultIds(query).sort()).toEqual([
     'project:authkit',
+    'project:coachkit',
     'project:langkit',
     'project:mcp',
     'project:styx',
@@ -105,7 +108,11 @@ test('shared-foundation comparisons require both documented consumers and explai
   );
   expect(results('what do Chess and BRCA1 have in common')).toEqual([]);
   const filtered = graphQuery('what do Chess and LazyGrocer share where type = library')!;
-  expect(graphResultIds(filtered).sort()).toEqual(['project:authkit', 'project:langkit']);
+  expect(graphResultIds(filtered).sort()).toEqual([
+    'project:authkit',
+    'project:coachkit',
+    'project:langkit',
+  ]);
   expect(filtered.ids).toContain('project:chess');
   expect(filtered.ids).toContain('project:lazygrocer');
   expect(graphQuery('what do Chess and unknown share')).toBeNull();

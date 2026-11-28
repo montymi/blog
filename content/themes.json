@@ -49,7 +49,8 @@
       "project:serialpy",
       "project:schema-api-testing",
       "project:sesh",
-      "project:next-template"
+      "project:next-template",
+      "project:coachkit"
     ]
   },
   {
