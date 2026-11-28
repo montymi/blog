@@ -24,6 +24,12 @@
     "relation": "exposes"
   },
   {
+    "from": "project:mcp",
+    "to": "project:zettel",
+    "label": "connects agents to",
+    "relation": "exposes"
+  },
+  {
     "from": "post:blitzys-blitz-adventures-in-chess",
     "to": "project:chess",
     "label": "discusses",
@@ -38,6 +44,12 @@
   {
     "from": "post:welcome",
     "to": "project:blog",
+    "label": "introduces",
+    "relation": "introduces"
+  },
+  {
+    "from": "post:styx",
+    "to": "project:styx",
     "label": "introduces",
     "relation": "introduces"
   },
@@ -90,6 +102,12 @@
     "relation": "supplies"
   },
   {
+    "from": "project:authkit",
+    "to": "project:zettel",
+    "label": "provides sign-in and role checks for",
+    "relation": "supplies"
+  },
+  {
     "from": "project:langkit",
     "to": "project:chess",
     "label": "standardizes grammar/check/run for",
@@ -100,6 +118,18 @@
     "to": "project:lazygrocer",
     "label": "standardizes grammar/check/run for",
     "relation": "standardizes"
+  },
+  {
+    "from": "project:langkit",
+    "to": "project:zettel",
+    "label": "standardizes grammar/check/run for",
+    "relation": "standardizes"
+  },
+  {
+    "from": "project:chess",
+    "to": "project:zettel",
+    "label": "provides the coach and interface kits for",
+    "relation": "supplies"
   },
   {
     "from": "project:langkit",

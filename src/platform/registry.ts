@@ -7,6 +7,7 @@
 import chef from '../../content/apps/chef.json';
 import chess from '../../content/apps/chess.json';
 import connect from '../../content/apps/connect.json';
+import zettel from '../../content/apps/zettel.json';
 
 import { readManifest, type Manifest } from './contract';
 
@@ -14,6 +15,8 @@ export const REGISTRY: { origin: string; snapshot: unknown }[] = [
   { origin: 'https://connect.montymi.com', snapshot: connect },
   { origin: 'https://chef.montymi.com', snapshot: chef },
   { origin: 'https://chess.montymi.com', snapshot: chess },
+  // Zettel publishes v2; this v1 snapshot keeps its identity and health available to the hub.
+  { origin: 'https://zettel.montymi.com', snapshot: zettel },
 ];
 
 /** The bundled manifests, in registry order: the site's knowledge of its apps with no network. */

@@ -6,6 +6,7 @@
       "project:styx",
       "project:chess",
       "project:lazygrocer",
+      "project:zettel",
       "project:sesh-cli",
       "project:langkit"
     ]
@@ -71,7 +72,8 @@
       "project:styx",
       "project:mcp",
       "project:chess",
-      "project:lazygrocer"
+      "project:lazygrocer",
+      "project:zettel"
     ]
   },
   {
@@ -89,7 +91,8 @@
       "project:next-template",
       "project:blog",
       "project:chess",
-      "project:lazygrocer"
+      "project:lazygrocer",
+      "project:zettel"
     ]
   },
   {
@@ -100,6 +103,7 @@
       "project:langkit",
       "project:chess",
       "project:lazygrocer",
+      "project:zettel",
       "project:mcp",
       "post:technology-beyond-the-keyboard"
     ]

@@ -1,0 +1,12 @@
+{
+  "montymi": 1,
+  "id": "zettel",
+  "name": "Zettel",
+  "about": "Learn a language in your own Zettelkasten, with a coach.",
+  "url": "https://zettel.montymi.com",
+  "health": "https://zettel.montymi.com/health",
+  "repo": "montymi/zettel",
+  "assistant": {
+    "mcp": "https://connect.montymi.com/mcp"
+  }
+}
