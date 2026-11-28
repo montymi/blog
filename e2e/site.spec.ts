@@ -19,7 +19,7 @@ test.beforeEach(async ({ page }) => {
 test('the front page offers every app and a command line', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Tools that make the next step clearer.',
+    'Tools for teams playing a faster game.',
   );
   await expect(page.getByRole('link', { name: /LazyGrocer/ }).first()).toBeVisible();
   await expect(page.getByRole('combobox')).toBeVisible();
