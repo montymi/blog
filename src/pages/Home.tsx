@@ -43,12 +43,13 @@ function Home() {
           <div className="flex min-w-0 flex-col gap-8 pb-12 md:pb-14">
             <div className="flex flex-col gap-4">
               <h1 className="font-display text-[2.5rem] font-medium leading-[2.625rem] tracking-[-0.015em] sm:text-[3.25rem] sm:leading-[3.375rem]">
-                {site.line}
+                {site.owner}
               </h1>
+              <p className="max-w-[28rem] font-display text-xl leading-7">{site.line}</p>
               <p className="max-w-[28rem] text-[1.0625rem] text-muted">
-                I build apps with shared identity, permissions, and query languages that people and
-                agents can use. Shared libraries, templates, and documentation make those
-                foundations reusable.
+                Right now that&rsquo;s a chess opponent, a grocery list for the week, a project
+                notebook, and a language coach. They share one sign-in, and each one reads plain
+                sentences. Try one below. By day I&rsquo;m a Member of Technical Staff at Blitzy.
               </p>
             </div>
             <Command />

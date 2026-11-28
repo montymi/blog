@@ -1,30 +1,35 @@
 ---
-title: "Styx: one way into the montymi apps"
+title: "Styx: one sign-in for every montymi app"
 date: "2026-11-20"
 tags: ["styx", "montymi", "apps"]
 ---
 
-# Styx: one way into the montymi apps
+# Styx: one sign-in for every montymi app
 
-Chess and LazyGrocer used to each have their own sign-in. Now there's one, called Styx. You sign in once with your Google account, and every app you've been let into knows you.
+Chess and LazyGrocer each had their own sign-in. I didn't want to write a third, so I wrote one they all share and called it Styx. You sign in once with Google, and every app you've been let into knows you.
 
-## How to join
+## How it works
 
-1. **Ask.** Go to [montymi.com/join](https://montymi.com/join), enter the Google address you'll sign in with, and say which app you're after if you know.
-2. **Wait.** You land on a page that's yours alone: bookmark it. I decide every request myself, within seven days.
-3. **Sign in.** Once your page says it's decided, sign in with Styx using that same Google account. If you're in, you're in every app I gave you.
+Styx says who you are. Each app decides what you can do.
 
-No email is sent along the way. Your page, and signing in, are how you find out.
+An app never sees your email. It learns who you are to it, and nothing more. The one exception: if you ask to use an app a member built, you're told first that your name and email go to them.
 
-## What you get
+Members can publish apps of their own. Their friends sign in with Styx, and the member picks who gets in.
 
-- **The apps.** Chess and LazyGrocer, and more as they're made.
-- **Your own apps, if you build them.** Members can publish an app of their own here. Their friends sign in to it with Styx, and they decide who gets in.
-- **Privacy by design.** An app learns who you are to it, not your email. The one exception: when you ask to use a member's app, you're told your name and email go to them.
-- **Your own network, if you'd rather.** Anyone can run their own version and, if we both agree, join mine as an equal. Neither of us is in charge of the other.
+You don't have to use my network. Anyone can run their own, and if we both agree, it joins mine as an equal. Neither of us is in charge of the other.
 
 ## Why it's called Styx
 
-In the Greek myths you cross the river Styx only once you're accounted for. That's the job here: Styx says who you are, and each app decides what you can do. The other parts are named the same way, and I'll write about how they fit together another time.
+In the Greek myths, the dead cross the river Styx on Charon's boat, and only if they can pay him an obol, a small coin. The names map straight on. Styx is the sign-in you cross to get in. Charon is the code that carries you over. Obol is the first thing an assistant calls, the coin it hands over before it can see what each app does.
+
+The ferryman, though, is mostly me. I read every request and decide who gets on the boat. (Souls who couldn't pay waited a hundred years on the bank. You wait seven days at most.)
+
+## How to join
+
+1. **Ask.** Go to [montymi.com/join](https://montymi.com/join), enter the Google address you'll sign in with, and say which app you want if you know.
+2. **Wait.** You land on a page that's yours alone. Bookmark it. I decide every request myself, within seven days.
+3. **Sign in.** When your page says you're in, sign in with Styx using that Google account. You're in every app I gave you.
+
+No email is sent. Your page tells you, and so does signing in.
 
 [Ask to join](https://montymi.com/join)

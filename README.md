@@ -9,7 +9,7 @@
 
 <div align="center">
   <h1>montymi.com</h1>
-  <p>Tools for teams playing a faster game.</p>
+  <p>I build apps I want to use, then the parts that let them work together.</p>
   <a href="https://montymi.com"><strong>Visit the site</strong></a>
   &middot;
   <a href="https://github.com/montymi/blog/issues/new?labels=bug">Report Bug</a>

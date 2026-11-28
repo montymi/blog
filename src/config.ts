@@ -5,9 +5,9 @@ export const site = {
   name: 'montymi',
   url: 'https://montymi.com',
   owner: 'Michael Montanaro',
-  line: 'Tools for teams playing a faster game.',
+  line: 'I build apps I want to use, then the parts that let them work together.',
   description:
-    'Michael Montanaro builds apps and reusable tools for agent experiences, with shared identity, permissions, and query languages.',
+    'Michael Montanaro builds small apps that share one sign-in and understand plain sentences: chess, groceries, projects, and language learning.',
   github: 'montymi',
 };
 
