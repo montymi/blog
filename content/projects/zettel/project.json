@@ -1,0 +1,14 @@
+{
+  "title": "Zettel",
+  "kind": "episode",
+  "version": "0.1.0",
+  "status": "published",
+  "description": "Learn a language through linked notes, spaced repetition, and a coach that learns from your practice. Study Spanish, French, German, Italian, or Portuguese, and practice conversation with Claude through Connect.",
+  "released": "2026-11-27",
+  "releaseLabel": "Started",
+  "updated": "2026-11-28",
+  "live": "https://zettel.montymi.com",
+  "github": "https://github.com/montymi/zettel",
+  "sourcePrivate": true,
+  "readme": "/projects/zettel/README.md"
+}

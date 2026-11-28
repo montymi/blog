@@ -16,7 +16,11 @@ const results = (query: string) => {
 };
 
 test('dependency queries distinguish actual consumers from shared subjects', () => {
-  expect(results('what uses Authkit').sort()).toEqual(['project:chess', 'project:lazygrocer']);
+  expect(results('what uses Authkit').sort()).toEqual([
+    'project:chess',
+    'project:lazygrocer',
+    'project:zettel',
+  ]);
   expect(results('what does Authkit use')).toEqual(['project:styx']);
   expect(results('show libraries maintained by Styx').sort()).toEqual([
     'project:authkit',
@@ -27,6 +31,7 @@ test('dependency queries distinguish actual consumers from shared subjects', () 
     'project:chess',
     'project:lazygrocer',
     'project:mcp',
+    'project:zettel',
   ]);
   expect(results('what uses next-template')).toEqual([]);
 });

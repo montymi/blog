@@ -31,6 +31,7 @@ test('the front page links to every app by its address', () => {
     'https://chef.montymi.com',
     'https://chess.montymi.com',
     'https://connect.montymi.com',
+    'https://zettel.montymi.com',
   ]) {
     expect(hrefs).toContain(href);
   }
@@ -188,8 +189,11 @@ test('the search bar returns actual dependency matches with explanations', () =>
     'Authkit provides sign-in and role checks for Chess',
   );
   expect(results.getByRole('option', { name: /LazyGrocer/ })).toBeInTheDocument();
+  expect(results.getByRole('option', { name: /Zettel/ })).toHaveTextContent(
+    'Authkit provides sign-in and role checks for Zettel',
+  );
   expect(results.queryByRole('option', { name: /Schema API/ })).not.toBeInTheDocument();
-  expect(screen.getByRole('status')).toHaveTextContent('2 matches');
+  expect(screen.getByRole('status')).toHaveTextContent('3 matches');
 });
 
 test('a shared-foundation question shows evidence for both apps in search and on the map', () => {
