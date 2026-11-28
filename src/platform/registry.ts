@@ -15,7 +15,7 @@ export const REGISTRY: { origin: string; snapshot: unknown }[] = [
   { origin: 'https://connect.montymi.com', snapshot: connect },
   { origin: 'https://chef.montymi.com', snapshot: chef },
   { origin: 'https://chess.montymi.com', snapshot: chess },
-  // Zettel publishes v2; this v1 snapshot keeps its identity and health available to the hub.
+  // Zettel publishes v2; this snapshot includes its grammar's verbs and examples for the hub.
   { origin: 'https://zettel.montymi.com', snapshot: zettel },
 ];
 

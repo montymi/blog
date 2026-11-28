@@ -36,7 +36,9 @@ export function Reading({
         {pending
           ? `Asking ${app.name}…`
           : check === null
-            ? `${app.name} didn’t answer, so this is unchecked. It can still be sent.`
+            ? `${app.name} didn’t answer, so this is unchecked.${
+                app.language?.open ? ' It can still be sent.' : ''
+              }`
             : check.ok
               ? `${app.name} understood:`
               : `${app.name} stopped reading here:`}
@@ -50,6 +52,15 @@ export function Reading({
         </p>
       )}
       {check && !check.ok && <p className="text-sm text-bad">{check.message}</p>}
+      {!app.language?.open && (
+        <p className="text-sm text-muted">
+          This checks the sentence. Use it with Claude through{' '}
+          <a href="https://connect.montymi.com" className="link">
+            Connect
+          </a>
+          .
+        </p>
+      )}
     </div>
   );
 }
@@ -114,14 +125,18 @@ export function Command({
       ? []
       : [
           {
-            label: `Open in ${asking.app.name}`,
+            label: asking.app.language?.open
+              ? `Open in ${asking.app.name}`
+              : `Open ${asking.app.name}`,
             kind: 'App',
             detail: asking.app.url.replace('https://', ''),
             run: () =>
               go({
                 label: '',
                 kind: '',
-                href: fill(asking.app.language!.open, asking.query),
+                href: asking.app.language?.open
+                  ? fill(asking.app.language.open, asking.query)
+                  : asking.app.url,
                 away: true,
               }),
           },

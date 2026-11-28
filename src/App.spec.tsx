@@ -43,6 +43,52 @@ test('the front page links to every app by its address', () => {
   expect(hrefs).not.toContain('https://styx.montymi.com');
 });
 
+test('Zettel offers its language and checks the example on the command line', async () => {
+  const fetch = vi.fn(() =>
+    Promise.resolve(
+      new Response(
+        JSON.stringify({
+          apps: [],
+          shipped: null,
+          check: { ok: true, tokens: [], canonical: 'notes "casa"' },
+        }),
+      ),
+    ),
+  );
+  vi.stubGlobal('fetch', fetch);
+  at('/');
+  expect(screen.getByText('Speaks the zettel language')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Try “notes casa” on the command line' }));
+  expect(await screen.findByText('Zettel understood:')).toBeInTheDocument();
+  expect(fetch).toHaveBeenCalledWith(
+    '/api/check?app=zettel&q=notes%20casa',
+    expect.objectContaining({ signal: expect.anything() }),
+  );
+  expect(screen.getByRole('option', { name: /Open Zettel/ })).toBeInTheDocument();
+  expect(screen.queryByRole('option', { name: /Open in Zettel/ })).not.toBeInTheDocument();
+});
+
+test.each([
+  ['learn french', 'Open Zettel', 'https://zettel.montymi.com'],
+  [
+    'plan 4 dinners for 2',
+    'Open in LazyGrocer',
+    'https://chef.montymi.com/week?q=plan%204%20dinners%20for%202',
+  ],
+  ['games by month', 'Open in Chess', 'https://chess.montymi.com/progress?ask=games%20by%20month'],
+])('a shared sentence %s uses only a supported browser destination', (query, label, href) => {
+  at(`/q/${encodeURIComponent(query)}`);
+  expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', href);
+  if (label === 'Open Zettel') {
+    expect(screen.getByRole('heading', { name: 'Check a sentence' })).toBeInTheDocument();
+    expect(screen.getByText(/This checks the sentence/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Connect' })).toHaveAttribute(
+      'href',
+      'https://connect.montymi.com',
+    );
+  }
+});
+
 test('research papers open directly from their board squares', () => {
   at('/');
   expect(screen.getByRole('link', { name: /BRCA1 Gene Mutation Report, report/ })).toHaveAttribute(
