@@ -128,7 +128,31 @@
   {
     "from": "project:chess",
     "to": "project:zettel",
-    "label": "provides the coach and interface kits for",
+    "label": "provides the design system for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:chess",
+    "to": "project:coachkit",
+    "label": "maintains",
+    "relation": "maintains"
+  },
+  {
+    "from": "project:coachkit",
+    "to": "project:chess",
+    "label": "provides the coaching engine and screens for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:coachkit",
+    "to": "project:zettel",
+    "label": "provides the coaching engine and screens for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:coachkit",
+    "to": "project:lazygrocer",
+    "label": "provides the coach for",
     "relation": "supplies"
   },
   {

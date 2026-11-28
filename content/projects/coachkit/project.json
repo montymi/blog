@@ -1,0 +1,14 @@
+{
+  "title": "Coachkit",
+  "kind": "episode",
+  "role": "library",
+  "version": "0.1.0",
+  "status": "published",
+  "description": "A reusable coach for any skill: daily practice plans, spaced repetition, training blocks, progress evidence, and shared React screens. Powers coaching in Chess, LazyGrocer, and Zettel.",
+  "released": "2026-11-27",
+  "releaseLabel": "Started",
+  "updated": "2026-11-27",
+  "github": "https://github.com/montymi/chess/tree/main/backend/coachkit",
+  "sourcePrivate": true,
+  "readme": "/projects/coachkit/README.md"
+}

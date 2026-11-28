@@ -206,7 +206,7 @@ test('a shared-foundation question shows evidence for both apps in search and on
   );
   fireEvent.keyDown(input, { key: 'Enter' });
   const matches = within(screen.getByRole('region', { name: 'Query matches' }));
-  expect(matches.getAllByRole('link')).toHaveLength(4);
+  expect(matches.getAllByRole('link')).toHaveLength(5);
   expect(matches.getByRole('link', { name: /Langkit/ })).toHaveTextContent(
     'Langkit standardizes grammar/check/run for LazyGrocer',
   );
@@ -268,6 +268,10 @@ test('map reset and starting points stay together while exploring', () => {
 test('the homepage presents reusable foundations alongside the apps', () => {
   at('/');
   const foundations = within(screen.getByRole('region', { name: 'Shared foundations' }));
+  expect(foundations.getByRole('link', { name: /Coachkit/ })).toHaveAttribute(
+    'href',
+    '/projects/coachkit',
+  );
   expect(foundations.getByRole('link', { name: /Authkit/ })).toHaveAttribute(
     'href',
     '/projects/authkit',

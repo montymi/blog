@@ -81,6 +81,7 @@
     "items": [
       "project:authkit",
       "project:langkit",
+      "project:coachkit",
       "project:cleardocs",
       "project:next-template"
     ]
@@ -89,6 +90,7 @@
     "name": "Web app foundations",
     "items": [
       "project:next-template",
+      "project:coachkit",
       "project:blog",
       "project:chess",
       "project:lazygrocer",
