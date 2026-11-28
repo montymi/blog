@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Michael C. Montanaro — Résumé</title>
+<!-- Source for public/library/Resume-MichaelMontanaro.pdf. Rebuild with: node resume/build.mjs -->
+<style>
+  @page { size: Letter; margin: 0.4in 0.5in; }
+  * { box-sizing: border-box; }
+  body { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 9.5pt; line-height: 1.2; color: #111; margin: 0; }
+  header { text-align: center; margin-bottom: 8pt; }
+  h1 { font-size: 20pt; margin: 0 0 2pt; }
+  .contact { font-style: italic; font-size: 9pt; }
+  .contact a { color: inherit; }
+  h2 { font-size: 9.5pt; text-transform: uppercase; text-decoration: underline; margin: 7pt 0 2pt; }
+  .org { font-weight: bold; font-style: italic; margin-top: 3pt; }
+  .org .loc { font-weight: normal; font-size: 9pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .role { font-weight: bold; margin-top: 2pt; }
+  .when { color: #555; font-size: 9pt; white-space: nowrap; }
+  ul { margin: 1pt 0 0; padding-left: 16pt; }
+  li { margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Michael C. Montanaro</h1>
+  <div class="contact">Belmont, MA 02478 • 617.599.9973 • mcmontanaro01@gmail.com</div>
+  <div class="contact"><a href="https://www.linkedin.com/in/michael-montanaro">linkedin.com/in/michael-montanaro</a> • <a href="https://montymi.com">montymi.com</a> • <a href="https://github.com/montymi">github.com/montymi</a></div>
+</header>
+
+<h2>Profile</h2>
+<p>Computer engineer and Member of Technical Staff translating complex domain problems into deployed software. Turns successful implementations into reusable tools, documentation, and training that help teams work independently.</p>
+
+<h2>Professional Experience</h2>
+<div class="org">Blitzy <span class="loc">| Boston, MA</span></div>
+<div class="row role"><span>Member of Technical Staff</span><span class="when">Jun 2026 – Present</span></div>
+<ul>
+  <li>Turn customer and engineering findings into product improvements, internal tools, and repeatable workflows.</li>
+  <li>Create developer documentation, internal training, and customer demos that help teams adopt the technology.</li>
+</ul>
+<div class="row role"><span>Forward Deployed Engineer</span><span class="when">Sep 2025 – Jun 2026</span></div>
+<ul>
+  <li>Translated ambiguous enterprise requirements into deployed software through customer discovery and project guidance on the platform; fed implementation findings into product and engineering improvements.</li>
+</ul>
+<div class="row role"><span>Full Stack Software Engineer</span><span class="when">Jun 2025 – Sep 2025</span></div>
+<ul>
+  <li>Built core product capabilities and engineering infrastructure, improving developer workflows and customer experience.</li>
+</ul>
+
+<div class="org">Momentum Equity Partners <span class="loc">| Remote · Contract</span></div>
+<div class="row role"><span>Solutions Engineer</span><span class="when">Apr 2025 – Aug 2025</span></div>
+<ul>
+  <li>Delivered secure AI automation for compliance workflows; established AI governance and adoption strategies across the portfolio to guide deployment and future tool selection.</li>
+</ul>
+
+<div class="org">NewStore, Inc. <span class="loc">| Boston, MA</span></div>
+<div class="row role"><span>Software Engineering Intern II</span><span class="when">Jan 2023 – Jul 2023</span></div>
+<ul>
+  <li>Automated REST API compliance verification across 50 OpenAPI documents, reducing verification time by 80%; built and tested a JSON, YAML, and TOML configuration tool.</li>
+</ul>
+<div class="row role"><span>Software Engineering Intern I</span><span class="when">Jan 2022 – Aug 2022</span></div>
+<ul>
+  <li>Integrated RabbitMQ with AWS SNS/SQS; improved Docker/Kubernetes debugging, unit tests, and CI/CD.</li>
+</ul>
+
+<h2>Selected Engineering Projects</h2>
+<div class="row org"><span><a href="https://montymi.com">montymi.com</a> — live apps you can talk to</span><span class="when">Independent work</span></div>
+<ul>
+  <li>Built a shared platform for four live apps: one sign-in across all of them, and a connector that lets AI assistants use them under the same permission checks as people (Styx, Connect), with MCP, REST, and WebSocket access, audit records, quotas, and retry protection.</li>
+  <li>Developed Authkit and Langkit, reusable authentication and grammar/check/run contracts used by Chess and LazyGrocer; deployed the apps with real-time gameplay and deterministic meal planning.</li>
+</ul>
+<div class="row org"><span>E-Mobility Solar Charging Station — Northeastern Capstone</span><span class="when">Aug 2023 – Dec 2023</span></div>
+<ul>
+  <li>Built a Flutter/Dart app with two-factor access, MQTT on AWS EC2, and C++ integration with ESP32 controllers.</li>
+</ul>
+
+<h2>Technical Education &amp; Leadership</h2>
+<div class="role">Speaking</div>
+<ul>
+  <li>Blitzy webinar; Boston Tech Week demo; startup panel; talk for an MIT Sloan audience.</li>
+</ul>
+<div class="row role"><span>Makerspace Teacher — Belmont Hill School (Contract)</span><span class="when">Mar 2025 – Jun 2025</span></div>
+<ul>
+  <li>Built modular robot-control software; introduced GitHub and taught terminal skills and cross-language development.</li>
+</ul>
+<div class="row role"><span>Private Tutor — Self-employed</span><span class="when">Sep 2018 – Sep 2025</span></div>
+<ul>
+  <li>Tailored academic support to individual learning needs; helped a student reach age-expected English reading proficiency within one school year.</li>
+</ul>
+
+<h2>Skills</h2>
+<p><b>Engineering:</b> Python, Rust, TypeScript/JavaScript, C/C++, SQL, Bash, Dart; FastAPI, Flask, React, Next.js, PostgreSQL, Docker, Linux, Git, AWS, WebSockets, MCP, OAuth/OIDC.</p>
+<p><b>Practice:</b> Software architecture, API contracts, enterprise delivery, AI governance, technical writing and training.</p>
+<p><b>Languages:</b> English (native), Spanish (C1), Italian (B1).</p>
+
+<h2>Education</h2>
+<div class="row org"><span>Northeastern University — B.S. Computer Engineering</span><span class="when">May 2024 · GPA 3.65</span></div>
+<p>Magna Cum Laude · Division I Soccer · Dean’s Scholarship · Davies Semple Maddock Engineering Scholarship</p>
+</body>
+</html>
