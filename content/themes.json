@@ -17,7 +17,8 @@
       "project:styx",
       "project:mcp",
       "project:authkit",
-      "project:langkit"
+      "project:langkit",
+      "post:styx"
     ]
   },
   {

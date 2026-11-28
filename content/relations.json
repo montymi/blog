@@ -48,6 +48,12 @@
     "relation": "introduces"
   },
   {
+    "from": "post:styx",
+    "to": "project:styx",
+    "label": "introduces",
+    "relation": "introduces"
+  },
+  {
     "from": "project:styx",
     "to": "project:chess",
     "label": "provides sign-in for",
