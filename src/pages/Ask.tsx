@@ -9,7 +9,7 @@ import { useCheck } from '@/platform/useCheck';
 
 /**
  * montymi.com/q/<sentence>: a sentence in one of the apps' languages, as a link anyone can open.
- * It shows how the app reads it, and one button to run it there.
+ * It shows how the app reads it, with a browser handoff when the app supports one.
  */
 function Ask() {
   const { '*': raw = '' } = useParams();
@@ -47,15 +47,18 @@ function Ask() {
   return (
     <div className="flex flex-col gap-8">
       <Meta title={query} description={`A request for ${app.name}: ${query}`} />
-      <PageHeader kicker={`A request for ${app.name}`} title="Sent from montymi.com" />
+      <PageHeader
+        kicker={`A request for ${app.name}`}
+        title={app.language.open ? 'Sent from montymi.com' : 'Check a sentence'}
+      />
       <Reading app={app} query={query} check={check} pending={pending} />
       <div className="flex flex-wrap gap-3">
         <a
-          href={fill(app.language.open, query)}
+          href={app.language.open ? fill(app.language.open, query) : app.url}
           aria-disabled={Boolean(check && !check.ok)}
           className={`btn-primary ${check && !check.ok ? 'pointer-events-none opacity-45' : ''}`}
         >
-          Open in {app.name}
+          {app.language.open ? `Open in ${app.name}` : `Open ${app.name}`}
         </a>
         <button
           type="button"

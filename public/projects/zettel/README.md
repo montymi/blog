@@ -12,6 +12,12 @@ Study Spanish, French, German, Italian, or Portuguese. Each language has its own
 
 The coach reads your exercise sets and conversations to propose a focus for practice. Talk with Claude through Connect; mistakes from each conversation become notes to learn from.
 
+## The Zettel language
+
+Zettel has its own language for reading and growing your notes through [Connect](https://connect.montymi.com). Read with `today`, `notes casa`, `note estar`, or `languages`. Switch languages with `learn french`, add a note with `add "la casa" means "the house" on gender`, and record a conversation with `talked 12 sentences about "ordering coffee"`.
+
+During a conversation, `mistake "soy cansado" should be "estoy cansado" because "tired is a state" on ser-estar` makes the correction something to practise. The portfolio can check these sentences; Claude runs them through Connect with your sign-in and permissions.
+
 ## How it is built
 
 React, Vite, and Tailwind on the frontend; FastAPI and SQLite on the backend. Zettel reuses [Coachkit](/projects/coachkit) for its coach and Chess's design system for its interface, with authkit and langkit for sign-in and its connection to the Styx gateway.

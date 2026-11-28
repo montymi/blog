@@ -27,12 +27,18 @@ test("a sentence an app owns is that app's to read, as typed", () => {
     query: 'plan 4 dinners for 2 under $40',
   });
   expect(answer('mistakes by phase', index, SNAPSHOTS)).toMatchObject({ app: { id: 'chess' } });
+  expect(answer('notes casa', index, SNAPSHOTS)).toMatchObject({
+    type: 'ask',
+    app: { id: 'zettel' },
+    query: 'notes casa',
+  });
 });
 
 test('each app offers an example to try', () => {
   expect(examples(SNAPSHOTS)).toEqual([
     'plan 4 dinners for 2 under $40',
     'games by month',
+    'notes casa',
     'capstone',
     'show foundations',
     'what do Chess and LazyGrocer share',

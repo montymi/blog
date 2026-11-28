@@ -27,7 +27,8 @@ export interface Manifest {
     examples: string[];
     /** A URL with `{query}` where the sentence goes. */
     check: string;
-    open: string;
+    /** Optional browser handoff with `{query}`. Without one, the hub only checks sentences. */
+    open?: string;
     grammar?: string;
   };
   assistant?: { connect?: string; mcp?: string };
@@ -70,11 +71,18 @@ export function readManifest(value: unknown): Manifest | null {
   if (isObject(language)) {
     const { name: lname, verbs, examples, check, open, grammar } = language;
     const lowercase = isWords(verbs) && verbs.every((v) => /^[a-z]+$/.test(v));
-    if (isText(lname, 80) && lowercase && isWords(examples) && isHttps(check) && isHttps(open)) {
-      if (check.includes('{query}') && open.includes('{query}')) {
-        manifest.language = { name: lname, verbs, examples, check, open };
-        if (isHttps(grammar)) manifest.language.grammar = grammar;
-      }
+    const handoff = open === undefined || (isHttps(open) && open.includes('{query}'));
+    if (
+      isText(lname, 80) &&
+      lowercase &&
+      isWords(examples) &&
+      isHttps(check) &&
+      check.includes('{query}') &&
+      handoff
+    ) {
+      manifest.language = { name: lname, verbs, examples, check };
+      if (typeof open === 'string') manifest.language.open = open;
+      if (isHttps(grammar)) manifest.language.grammar = grammar;
     }
   }
   if (isObject(assistant)) {

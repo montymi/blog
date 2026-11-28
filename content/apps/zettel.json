@@ -6,6 +6,17 @@
   "url": "https://zettel.montymi.com",
   "health": "https://zettel.montymi.com/health",
   "repo": "montymi/zettel",
+  "language": {
+    "name": "the zettel language",
+    "verbs": ["today", "notes", "note", "languages", "learn", "add", "mistake", "talked"],
+    "examples": [
+      "notes casa",
+      "learn french",
+      "talked 12 sentences about \"ordering coffee\""
+    ],
+    "check": "https://zettel.montymi.com/styx/check?q={query}",
+    "grammar": "https://zettel.montymi.com/styx/grammar"
+  },
   "assistant": {
     "mcp": "https://connect.montymi.com/mcp"
   }
