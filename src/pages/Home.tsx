@@ -47,8 +47,9 @@ function Home() {
               </h1>
               <p className="max-w-[28rem] font-display text-xl leading-7">{site.line}</p>
               <p className="max-w-[28rem] text-[1.0625rem] text-muted">
-                By day I help enterprise teams put AI to work. At night I build my own apps. Type a
-                sentence below and one of them will tell you how it read it.
+                By day I help enterprise teams accelerate their engineering processes. At night I
+                build my own apps. Type a sentence below and one of them will tell you how it read
+                it.
               </p>
             </div>
             <Command />
