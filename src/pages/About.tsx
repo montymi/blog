@@ -31,12 +31,7 @@ function About() {
       >
         <div className="flex flex-col gap-1 text-sm">
           <p className="text-ink">Member of Technical Staff</p>
-          <a
-            href="https://blitzy.com"
-            className="focus-ring w-fit rounded-sm text-muted underline decoration-line-strong underline-offset-4 hover:text-accent"
-          >
-            Blitzy
-          </a>
+          <p className="text-muted">Helping enterprise engineering teams move faster</p>
         </div>
         <nav
           aria-label="Explore my work"
