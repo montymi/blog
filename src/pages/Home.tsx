@@ -47,9 +47,8 @@ function Home() {
               </h1>
               <p className="max-w-[28rem] font-display text-xl leading-7">{site.line}</p>
               <p className="max-w-[28rem] text-[1.0625rem] text-muted">
-                Right now that&rsquo;s a chess opponent, a grocery list for the week, a project
-                notebook, and a language coach. They share one sign-in, and each one reads plain
-                sentences. Try one below. By day I&rsquo;m a Member of Technical Staff at Blitzy.
+                They share one sign-in, and each one understands plain sentences. Try one below. By
+                day I build at Blitzy.
               </p>
             </div>
             <Command />
