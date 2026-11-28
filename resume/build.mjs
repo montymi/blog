@@ -1,4 +1,5 @@
 // Prints resume/resume.html to the PDF the About page links to.
+/* global console */
 // Usage: node resume/build.mjs
 import { chromium } from '@playwright/test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
