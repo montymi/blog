@@ -43,12 +43,12 @@ function Home() {
           <div className="flex min-w-0 flex-col gap-8 pb-12 md:pb-14">
             <div className="flex flex-col gap-4">
               <h1 className="font-display text-[2.5rem] font-medium leading-[2.625rem] tracking-[-0.015em] sm:text-[3.25rem] sm:leading-[3.375rem]">
-                {site.line}
+                {site.owner}
               </h1>
+              <p className="max-w-[28rem] font-display text-xl leading-7">{site.line}</p>
               <p className="max-w-[28rem] text-[1.0625rem] text-muted">
-                I build apps with shared identity, permissions, and query languages that people and
-                agents can use. Shared libraries, templates, and documentation make those
-                foundations reusable.
+                By day I help enterprise engineering teams move faster. At night I build my own
+                apps. Type a sentence to talk with my portfolio!
               </p>
             </div>
             <Command />

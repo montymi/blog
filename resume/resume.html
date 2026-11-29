@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Michael C. Montanaro — Résumé</title>
+<!-- Source for public/library/Resume-MichaelMontanaro.pdf. Rebuild with: node resume/build.mjs -->
+<style>
+  @page { size: Letter; margin: 0.4in 0.5in; }
+  * { box-sizing: border-box; }
+  body { font-family: "Liberation Sans", Arial, Helvetica, sans-serif; font-size: 9.5pt; line-height: 1.2; color: #111; margin: 0; }
+  header { text-align: center; margin-bottom: 8pt; }
+  h1 { font-size: 20pt; margin: 0 0 2pt; }
+  .contact { font-style: italic; font-size: 9pt; }
+  .contact a { color: inherit; }
+  h2 { font-size: 9.5pt; text-transform: uppercase; text-decoration: underline; margin: 7pt 0 2pt; }
+  .org { font-weight: bold; font-style: italic; margin-top: 3pt; }
+  .org .loc { font-weight: normal; font-size: 9pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .role { font-weight: bold; margin-top: 2pt; }
+  .when { color: #555; font-size: 9pt; white-space: nowrap; }
+  ul { margin: 1pt 0 0; padding-left: 16pt; }
+  li { margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Michael C. Montanaro</h1>
+  <div class="contact">Belmont, MA 02478 • 617.599.9973 • mcmontanaro01@gmail.com</div>
+  <div class="contact"><a href="https://www.linkedin.com/in/michael-montanaro">linkedin.com/in/michael-montanaro</a> • <a href="https://montymi.com">montymi.com</a> • <a href="https://github.com/montymi">github.com/montymi</a></div>
+</header>
+
+<h2>Profile</h2>
+<p>Computer engineer and Member of Technical Staff translating complex domain problems into deployed software. Turns successful implementations into reusable tools, documentation, and training that help teams work independently.</p>
+
+<h2>Professional Experience</h2>
+<div class="org">Blitzy <span class="loc">| Boston, MA</span></div>
+<div class="row role"><span>Member of Technical Staff</span><span class="when">Jun 2026 – Present</span></div>
+<ul>
+  <li>Led AI-native adoption and rollout strategies, including agentic SDLC sessions, with engineering leaders at six enterprise customers in insurance, banking, and consulting, and with Blitzy’s public sector team.</li>
+  <li>Built demos modernizing two COBOL mainframe apps into Rust and Next.js: one with visual and functional parity down to its terminal screens, one extended with a rewards system.</li>
+  <li>Opened the AI Stack Frontier industry showcase on the code layer of the AI stack; also presented at a Blitzy webinar, a Boston Tech Week demo, and a talk for an MIT Sloan audience.</li>
+</ul>
+<div class="row role"><span>Forward Deployed Engineer</span><span class="when">Sep 2025 – Jun 2026</span></div>
+<ul>
+  <li>Took 4 customer products from zero to first release in 1 to 4 weeks each: a greenfield VC voting app in 3 weeks, a retirement chatbot in 1 week, and two messaging apps in 2 and 4 weeks.</li>
+  <li>Built Blitzy’s internal admin UI in 6 weeks (critical infrastructure), developer docs in 2 weeks (thousands of users), and a learning platform in 2 months (10+ courses, 100+ users).</li>
+  <li>Cut a stalled engineering plan from two weeks of waiting on approvals to running in 48 hours by turning the design into tickets directly with the designer.</li>
+</ul>
+<div class="row role"><span>Full Stack Software Engineer</span><span class="when">Jun 2025 – Sep 2025</span></div>
+<ul>
+  <li>Built the Azure DevOps integration, team accounts, and subscription usage metering on Google Cloud.</li>
+</ul>
+
+<div class="org">Momentum Equity Partners <span class="loc">| Remote · Contract</span></div>
+<div class="row role"><span>Solutions Engineer</span><span class="when">Apr 2025 – Aug 2025</span></div>
+<ul>
+  <li>Delivered secure AI automation for compliance workflows at 5 IT consulting firms in the portfolio, and set the AI governance guiding their future tool choices.</li>
+</ul>
+
+<div class="org">NewStore, Inc. <span class="loc">| Boston, MA</span></div>
+<div class="row role"><span>Software Engineering Intern II</span><span class="when">Jan 2023 – Jul 2023</span></div>
+<ul>
+  <li>Automated REST API compliance verification across 50 OpenAPI documents, reducing verification time by 80%; built and tested a JSON, YAML, and TOML configuration tool.</li>
+</ul>
+
+<h2>Selected Engineering Projects</h2>
+<div class="row org"><span><a href="https://montymi.com">montymi.com</a> — live apps you can talk to</span><span class="when">Independent work</span></div>
+<ul>
+  <li>Built a shared platform for four live apps: one sign-in across all of them, and a connector that lets AI assistants use them under the same permission checks as people (Styx, Connect), over MCP, REST, and WebSockets.</li>
+  <li>Developed the shared libraries behind the apps: Authkit (sign-in and roles), Langkit (each app’s sentence language), and Coachkit (practice plans and spaced repetition).</li>
+</ul>
+<div class="row org"><span>E-Mobility Solar Charging Station — Northeastern Capstone</span><span class="when">Aug 2023 – Dec 2023</span></div>
+<ul>
+  <li>Built a Flutter/Dart app with two-factor access, MQTT on AWS EC2, and C++ integration with ESP32 controllers.</li>
+</ul>
+
+<h2>Technical Education &amp; Leadership</h2>
+<div class="row role"><span>Makerspace Teacher — Belmont Hill School (Contract)</span><span class="when">Mar 2025 – Jun 2025</span></div>
+<ul>
+  <li>Built modular robot-control software; introduced GitHub and taught terminal skills and cross-language development.</li>
+</ul>
+<div class="row role"><span>Private Tutor — Self-employed</span><span class="when">Sep 2018 – Sep 2025</span></div>
+<ul>
+  <li>Tailored academic support to individual learning needs; helped a student reach age-expected English reading proficiency within one school year.</li>
+</ul>
+
+<h2>Skills</h2>
+<p><b>Engineering:</b> Python, Rust, TypeScript/JavaScript, C/C++, SQL; FastAPI, React, Next.js, PostgreSQL, Docker, AWS, GCP, WebSockets, MCP, OAuth/OIDC.</p>
+<p><b>Languages:</b> English (native), Spanish (C1), Italian (B1).</p>
+
+<h2>Education</h2>
+<div class="row org"><span>Northeastern University — B.S. Computer Engineering</span><span class="when">May 2024</span></div>
+<p>Magna Cum Laude · Division I Soccer · Dean’s Scholarship · Davies Semple Maddock Engineering Scholarship</p>
+</body>
+</html>

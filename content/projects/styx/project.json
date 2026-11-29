@@ -3,7 +3,7 @@
   "kind": "album",
   "version": "a126047",
   "status": "published",
-  "description": "One sign-in for the montymi apps. Ask to join with your Google account and follow your request on your own page. Members publish apps of their own, check their sign-in, and choose who gets in. Assistants use the apps through Connect, and other people can run their own network and join as equals.",
+  "description": "One Google sign-in for every montymi app. Each app learns who you are to it, never your email. Members publish apps of their own and pick who gets in, and anyone can run their own network and join as an equal.",
   "released": "2026-11-13",
   "updated": "2026-11-21",
   "live": "https://montymi.com/join",
