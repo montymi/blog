@@ -4,6 +4,10 @@ Learn a language in your own Zettelkasten, with a coach.
 
 [Open Zettel](https://zettel.montymi.com)
 
+## Where it came from
+
+[sesh-cli](/projects/sesh-cli) grew into [Sesh](/projects/sesh), whose single input combined capturing thoughts with a Zettelkasten of linked notes. Zettel carries that approach into language learning: connect words and grammar to what you already know, then practise recalling them.
+
 ## What it does
 
 Keep words, phrases, and grammar points as linked notes, with meanings, examples, and your own words around them. Practice comes from those notes, and spaced repetition decides what comes back each day.

@@ -19,7 +19,9 @@ test('dependency queries distinguish actual consumers from shared subjects', () 
   expect(results('what uses Authkit').sort()).toEqual([
     'project:chess',
     'project:gymini',
+    'project:langkit',
     'project:lazygrocer',
+    'project:sesh',
     'project:zettel',
   ]);
   expect(results('what does Authkit use')).toEqual(['project:styx']);
@@ -33,9 +35,12 @@ test('dependency queries distinguish actual consumers from shared subjects', () 
     'project:gymini',
     'project:lazygrocer',
     'project:mcp',
+    'project:sesh',
     'project:zettel',
   ]);
   expect(results('what uses next-template')).toEqual([]);
+  expect(results('what uses Linguist').sort()).toEqual(['project:sesh', 'project:sesh-cli']);
+  expect(results('what does Sesh use')).not.toContain('project:sesh-cli');
 });
 
 test('collection filters use the catalog fields and combine conditions', () => {

@@ -212,7 +212,67 @@
   {
     "from": "project:capstone",
     "to": "project:styx",
-    "label": "first tried the prove-then-choose access that grew into",
-    "relation": "introduces"
+    "label": "was the early version of",
+    "relation": "evolved-into"
+  },
+  {
+    "from": "project:sesh-cli",
+    "to": "project:sesh",
+    "label": "grew into",
+    "relation": "evolved-into"
+  },
+  {
+    "from": "project:sesh",
+    "to": "project:zettel",
+    "label": "contributed its single-input Zettelkasten approach to",
+    "relation": "informed"
+  },
+  {
+    "from": "project:linguist",
+    "to": "project:sesh-cli",
+    "label": "provides speech input and output for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:linguist",
+    "to": "project:sesh",
+    "label": "provides speech input and output for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:styx",
+    "to": "project:zettel",
+    "label": "provides sign-in for",
+    "relation": "authenticates"
+  },
+  {
+    "from": "project:styx",
+    "to": "project:sesh",
+    "label": "provides sign-in for",
+    "relation": "authenticates"
+  },
+  {
+    "from": "project:authkit",
+    "to": "project:sesh",
+    "label": "provides sign-in and role checks for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:langkit",
+    "to": "project:sesh",
+    "label": "standardizes grammar/check/run for",
+    "relation": "standardizes"
+  },
+  {
+    "from": "project:mcp",
+    "to": "project:sesh",
+    "label": "connects agents to",
+    "relation": "exposes"
+  },
+  {
+    "from": "project:authkit",
+    "to": "project:langkit",
+    "label": "secures the optional FastAPI adapter in",
+    "relation": "supplies"
   }
 ]

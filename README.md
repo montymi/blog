@@ -101,6 +101,11 @@ with the same code.
 - **An app**: add its origin to [`src/platform/registry.ts`](src/platform/registry.ts) and a snapshot of
   its manifest to `content/apps/`. Name, status, language, and assistant all come from the manifest.
 
+Graph relationships record integrations and project history separately. Use `evolved-into` for
+a predecessor and successor, and `informed` when a design approach carries into another project.
+These appear as "Grew from" and "Influenced by"; they do not count as runtime dependencies.
+Shared subjects remain contextual connections, and carry less weight in the map's layout.
+
 ### Moving a page
 
 Add the old path to [`src/moved.ts`](src/moved.ts) and it redirects to the new one.

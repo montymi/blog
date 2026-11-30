@@ -258,7 +258,7 @@ test('the search bar returns actual dependency matches with explanations', () =>
     'Authkit provides sign-in and role checks for Gymini',
   );
   expect(results.queryByRole('option', { name: /Schema API/ })).not.toBeInTheDocument();
-  expect(screen.getByRole('status')).toHaveTextContent('4 matches');
+  expect(screen.getByRole('status')).toHaveTextContent('6 matches');
 });
 
 test('a shared-foundation question shows evidence for both apps in search and on the map', () => {
@@ -328,6 +328,48 @@ test('map reset and starting points stay together while exploring', () => {
     'true',
   );
   expect(screen.queryByRole('region', { name: 'Connect map details' })).not.toBeInTheDocument();
+});
+
+test('the map separates Gymini dependencies from shared subjects and explores them in place', () => {
+  at('/projects');
+  const controls = within(screen.getByRole('group', { name: 'Explore connections' }));
+  fireEvent.click(controls.getByRole('button', { name: 'Gymini' }));
+  expect(screen.getByRole('region', { name: 'Gymini map details' })).toBeInTheDocument();
+
+  const connections = within(screen.getByRole('region', { name: 'Connections for Gymini' }));
+  const uses = within(connections.getByRole('region', { name: 'Uses' }));
+  expect(uses.getAllByRole('button')).toHaveLength(6);
+  expect(uses.getByRole('button', { name: 'Authkit' })).toHaveTextContent(
+    'Authkit provides sign-in and role checks for Gymini',
+  );
+  expect(uses.getByRole('button', { name: 'Coachkit' })).toHaveTextContent(
+    'Coachkit provides training habits and focus blocks for Gymini',
+  );
+  expect(connections.getByRole('button', { name: 'Chess' })).not.toBeVisible();
+  expect(connections.getByText(/^Shared subjects \(/).closest('details')).not.toHaveAttribute(
+    'open',
+  );
+
+  fireEvent.click(uses.getByRole('button', { name: 'Coachkit' }));
+  expect(screen.getByRole('region', { name: 'Coachkit map details' })).toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: 'Gymini map details' })).not.toBeInTheDocument();
+});
+
+test('project pages expose the Sesh lineage separately from its dependencies', () => {
+  at('/projects/sesh');
+  const origin = within(screen.getByRole('region', { name: 'Grew from' }));
+  expect(origin.getByRole('link', { name: 'sesh-cli' })).toHaveAttribute(
+    'href',
+    '/projects/sesh-cli',
+  );
+  const influence = within(screen.getByRole('region', { name: 'Influenced' }));
+  fireEvent.click(influence.getByRole('link', { name: 'Zettel' }));
+  expect(screen.getByRole('heading', { level: 1, name: 'Zettel' })).toBeInTheDocument();
+  expect(
+    within(screen.getByRole('region', { name: 'Influenced by' })).getByRole('link', {
+      name: 'Sesh',
+    }),
+  ).toHaveAttribute('href', '/projects/sesh');
 });
 
 test('the homepage presents reusable foundations alongside the apps', () => {
