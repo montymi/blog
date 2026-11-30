@@ -13,6 +13,7 @@ The Python backend supplies the coaching logic and storage helpers for SQLite or
 - **[Chess](https://chess.montymi.com)** is the first domain and maintains the source. Chess-specific gameplay and coaching screens remain in the app.
 - **[LazyGrocer](https://chef.montymi.com)** uses Coachkit in the live meal-planning app.
 - **[Zettel](https://zettel.montymi.com)** copies the backend and frontend kits from Chess, adapting the coach to language practice and conversations.
+- **[Gymini](https://gym.montymi.com)** uses the backend to turn workout logs into habit proposals, two-week focus blocks, and verdicts on progress.
 
 ## Source
 

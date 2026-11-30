@@ -32,6 +32,7 @@ test('the front page links to every app by its address', () => {
     'https://chess.montymi.com',
     'https://connect.montymi.com',
     'https://zettel.montymi.com',
+    'https://gym.montymi.com',
   ]) {
     expect(hrefs).toContain(href);
   }
@@ -43,33 +44,48 @@ test('the front page links to every app by its address', () => {
   expect(hrefs).not.toContain('https://styx.montymi.com');
 });
 
-test('Zettel offers its language and checks the example on the command line', async () => {
-  const fetch = vi.fn(() =>
-    Promise.resolve(
-      new Response(
-        JSON.stringify({
-          apps: [],
-          shipped: null,
-          check: { ok: true, tokens: [], canonical: 'notes "casa"' },
-        }),
+test.each([
+  ['zettel', 'Zettel', 'the zettel language', 'notes casa', 'notes "casa"'],
+  [
+    'gym',
+    'Gymini',
+    'the training language',
+    'exercises for hinge with dumbbells',
+    'exercises for hinge with dumbbells',
+  ],
+])(
+  '%s offers its language and checks the example on the command line',
+  async (id, name, language, example, canonical) => {
+    const fetch = vi.fn(() =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify({
+            apps: [],
+            shipped: null,
+            check: { ok: true, tokens: [], canonical },
+          }),
+        ),
       ),
-    ),
-  );
-  vi.stubGlobal('fetch', fetch);
-  at('/');
-  expect(screen.getByText('Speaks the zettel language')).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'Try “notes casa” on the command line' }));
-  expect(await screen.findByText('Zettel understood:')).toBeInTheDocument();
-  expect(fetch).toHaveBeenCalledWith(
-    '/api/check?app=zettel&q=notes%20casa',
-    expect.objectContaining({ signal: expect.anything() }),
-  );
-  expect(screen.getByRole('option', { name: /Open Zettel/ })).toBeInTheDocument();
-  expect(screen.queryByRole('option', { name: /Open in Zettel/ })).not.toBeInTheDocument();
-});
+    );
+    vi.stubGlobal('fetch', fetch);
+    at('/');
+    expect(screen.getByText(`Speaks ${language}`)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: `Try “${example}” on the command line` }));
+    expect(await screen.findByText(`${name} understood:`)).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalledWith(
+      `/api/check?app=${id}&q=${encodeURIComponent(example)}`,
+      expect.objectContaining({ signal: expect.anything() }),
+    );
+    expect(screen.getByRole('option', { name: new RegExp(`Open ${name}`) })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('option', { name: new RegExp(`Open in ${name}`) }),
+    ).not.toBeInTheDocument();
+  },
+);
 
 test.each([
   ['learn french', 'Open Zettel', 'https://zettel.montymi.com'],
+  ['exercises for hinge with dumbbells', 'Open Gymini', 'https://gym.montymi.com'],
   [
     'plan 4 dinners for 2',
     'Open in LazyGrocer',
@@ -79,7 +95,7 @@ test.each([
 ])('a shared sentence %s uses only a supported browser destination', (query, label, href) => {
   at(`/q/${encodeURIComponent(query)}`);
   expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', href);
-  if (label === 'Open Zettel') {
+  if (label === 'Open Zettel' || label === 'Open Gymini') {
     expect(screen.getByRole('heading', { name: 'Check a sentence' })).toBeInTheDocument();
     expect(screen.getByText(/This checks the sentence/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Connect' })).toHaveAttribute(
@@ -238,8 +254,11 @@ test('the search bar returns actual dependency matches with explanations', () =>
   expect(results.getByRole('option', { name: /Zettel/ })).toHaveTextContent(
     'Authkit provides sign-in and role checks for Zettel',
   );
+  expect(results.getByRole('option', { name: /Gymini/ })).toHaveTextContent(
+    'Authkit provides sign-in and role checks for Gymini',
+  );
   expect(results.queryByRole('option', { name: /Schema API/ })).not.toBeInTheDocument();
-  expect(screen.getByRole('status')).toHaveTextContent('3 matches');
+  expect(screen.getByRole('status')).toHaveTextContent('4 matches');
 });
 
 test('a shared-foundation question shows evidence for both apps in search and on the map', () => {

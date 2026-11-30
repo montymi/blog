@@ -42,7 +42,7 @@ teams and builds the apps and shared libraries that help them keep up as
 [the game speeds up](https://michaelmontanaro.substack.com/p/preseason).
 
 The site does more than list projects. Every app on `*.montymi.com` (LazyGrocer, Chess, Zettel,
-Connect) publishes a small manifest at `/.well-known/montymi.json`, the **montymi contract**. The
+Gymini, Connect) publishes a small manifest at `/.well-known/montymi.json`, the **montymi contract**. The
 home page reads those manifests to show each app's live status, and its command line sends a
 sentence to an app's language and shows how the app read it, word by word. When an app is down,
 the site falls back to a bundled snapshot of its manifest instead of breaking.

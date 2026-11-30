@@ -1,0 +1,14 @@
+{
+  "title": "Gymini",
+  "kind": "episode",
+  "version": "1.0.0",
+  "status": "published",
+  "description": "Plan training around your goals, equipment, and movement limits. Log your workouts, let the next session follow your progress, and work on one habit with a coach.",
+  "released": "2026-11-30",
+  "releaseLabel": "Started",
+  "updated": "2026-11-30",
+  "live": "https://gym.montymi.com",
+  "github": "https://github.com/montymi/gymini",
+  "sourcePrivate": true,
+  "readme": "/projects/gymini/README.md"
+}

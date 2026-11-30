@@ -14,7 +14,7 @@ The execution helpers provide dry runs before changes, version binding, atomic b
 
 ## In use
 
-[Chess](/projects/chess) and [LazyGrocer](/projects/lazygrocer) already vendor pinned copies from Charon. [Connect](/projects/mcp) consumes the shared language contract to discover and invoke their capabilities. The same library can support other apps without imposing one universal parser.
+[Chess](/projects/chess), [LazyGrocer](/projects/lazygrocer), and [Gymini](/projects/gymini) vendor pinned copies from Charon. [Connect](/projects/mcp) consumes the shared language contract to discover and invoke their capabilities. The same library can support other apps without imposing one universal parser.
 
 ## Source
 

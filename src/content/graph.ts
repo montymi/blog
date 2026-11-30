@@ -71,6 +71,7 @@ const aliases: Record<string, string[]> = {
   'project:mcp': ['connect', 'gateway', 'mcp'],
   'project:next-template': ['next template', 'nextjs starter', 'web starter'],
   'project:lazygrocer': ['chef', 'lazy grocer', 'groceries'],
+  'project:gymini': ['gym', 'training', 'workouts'],
   'project:capstone': ['capstone', 'solar charging', 'e-mobility'],
   'paper:/library/BRCA1-Gene-Mutation.pdf': ['brca1', 'brca 1', 'gene mutation', 'genetics'],
 };

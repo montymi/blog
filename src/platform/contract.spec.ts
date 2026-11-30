@@ -27,6 +27,9 @@ test('a sentence goes to the app that owns its first word', () => {
   expect(route('plan 4 dinners for 2', SNAPSHOTS)?.id).toBe('chef');
   expect(route('  Mistakes where theme = fork', SNAPSHOTS)?.id).toBe('chess');
   expect(route('learn french', SNAPSHOTS)?.id).toBe('zettel');
+  expect(route('today', SNAPSHOTS)?.id).toBe('zettel');
+  expect(route('exercises for hinge with dumbbells', SNAPSHOTS)?.id).toBe('gym');
+  expect(route('log goblet-squat 3x8 @ 20 kg rir 2', SNAPSHOTS)?.id).toBe('gym');
   expect(route('capstone', SNAPSHOTS)).toBeNull();
 });
 

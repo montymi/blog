@@ -18,6 +18,7 @@ const results = (query: string) => {
 test('dependency queries distinguish actual consumers from shared subjects', () => {
   expect(results('what uses Authkit').sort()).toEqual([
     'project:chess',
+    'project:gymini',
     'project:lazygrocer',
     'project:zettel',
   ]);
@@ -29,6 +30,7 @@ test('dependency queries distinguish actual consumers from shared subjects', () 
   expect(results('WHAT DOES STYX MAINTAIN').sort()).toEqual(['project:authkit', 'project:langkit']);
   expect(results('show apps using Langkit').sort()).toEqual([
     'project:chess',
+    'project:gymini',
     'project:lazygrocer',
     'project:mcp',
     'project:zettel',

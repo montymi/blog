@@ -30,6 +30,12 @@
     "relation": "exposes"
   },
   {
+    "from": "project:mcp",
+    "to": "project:gymini",
+    "label": "connects agents to",
+    "relation": "exposes"
+  },
+  {
     "from": "post:blitzys-blitz-adventures-in-chess",
     "to": "project:chess",
     "label": "discusses",
@@ -62,6 +68,12 @@
   {
     "from": "project:styx",
     "to": "project:lazygrocer",
+    "label": "provides sign-in for",
+    "relation": "authenticates"
+  },
+  {
+    "from": "project:styx",
+    "to": "project:gymini",
     "label": "provides sign-in for",
     "relation": "authenticates"
   },
@@ -108,6 +120,12 @@
     "relation": "supplies"
   },
   {
+    "from": "project:authkit",
+    "to": "project:gymini",
+    "label": "provides sign-in and role checks for",
+    "relation": "supplies"
+  },
+  {
     "from": "project:langkit",
     "to": "project:chess",
     "label": "standardizes grammar/check/run for",
@@ -122,6 +140,12 @@
   {
     "from": "project:langkit",
     "to": "project:zettel",
+    "label": "standardizes grammar/check/run for",
+    "relation": "standardizes"
+  },
+  {
+    "from": "project:langkit",
+    "to": "project:gymini",
     "label": "standardizes grammar/check/run for",
     "relation": "standardizes"
   },
@@ -153,6 +177,18 @@
     "from": "project:coachkit",
     "to": "project:lazygrocer",
     "label": "provides the coach for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:coachkit",
+    "to": "project:gymini",
+    "label": "provides training habits and focus blocks for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:lazygrocer",
+    "to": "project:gymini",
+    "label": "provides the app foundation for",
     "relation": "supplies"
   },
   {

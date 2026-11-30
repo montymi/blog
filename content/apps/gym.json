@@ -1,0 +1,36 @@
+{
+  "montymi": 1,
+  "id": "gym",
+  "name": "Gymini",
+  "about": "Plan your training in one sentence, log what you did, and get the next session right.",
+  "url": "https://gym.montymi.com",
+  "health": "https://gym.montymi.com/",
+  "repo": "montymi/gymini",
+  "language": {
+    "name": "the training language",
+    "verbs": [
+      "swaps",
+      "exercises",
+      "exercise",
+      "programs",
+      "history",
+      "coach",
+      "save",
+      "delete",
+      "log",
+      "missed",
+      "focus",
+      "rest"
+    ],
+    "examples": [
+      "exercises for hinge with dumbbells",
+      "swaps goblet-squat with dumbbells, bench",
+      "log goblet-squat 3x8 @ 20 kg rir 2"
+    ],
+    "check": "https://gym.montymi.com/api/v1/training/check?q={query}",
+    "grammar": "https://gym.montymi.com/api/v1/training/grammar"
+  },
+  "assistant": {
+    "mcp": "https://connect.montymi.com/mcp"
+  }
+}
