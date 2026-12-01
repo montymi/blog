@@ -44,6 +44,27 @@ test('the front page links to every app by its address', () => {
   expect(hrefs).not.toContain('https://styx.montymi.com');
 });
 
+test.each(['button', 'keyboard'])('the opening question opens the map using the %s', (method) => {
+  at('/');
+  const input = screen.getByRole('combobox');
+  expect(input).toHaveAttribute('placeholder', 'what connects these projects?');
+  if (method === 'button') fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
+  else fireEvent.keyDown(input, { key: 'Enter' });
+  expect(screen.getByRole('heading', { level: 1, name: 'Projects' })).toBeInTheDocument();
+  expect(screen.getByRole('group', { name: 'Work connections map' })).toBeInTheDocument();
+  expect(screen.getByText(/Explore how the work connects ·/)).toBeInTheDocument();
+});
+
+test('language examples are available on request and still reach their app', () => {
+  at('/');
+  expect(screen.queryByRole('region', { name: 'Search examples' })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'What can I ask?' }));
+  const help = within(screen.getByRole('region', { name: 'Search examples' }));
+  fireEvent.click(help.getByRole('button', { name: 'plan 4 dinners for 2 under $40' }));
+  expect(screen.getByRole('combobox')).toHaveValue('plan 4 dinners for 2 under $40');
+  expect(screen.getByRole('option', { name: /Open in LazyGrocer/ })).toBeInTheDocument();
+});
+
 test.each([
   ['zettel', 'Zettel', 'the zettel language', 'notes casa', 'notes "casa"'],
   [

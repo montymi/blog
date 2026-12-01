@@ -20,7 +20,7 @@ The coach reads your exercise sets and conversations to propose a focus for prac
 
 Zettel has its own language for reading and growing your notes through [Connect](https://connect.montymi.com). Read with `today`, `notes casa`, `note estar`, or `languages`. Switch languages with `learn french`, add a note with `add "la casa" means "the house" on gender`, and record a conversation with `talked 12 sentences about "ordering coffee"`.
 
-During a conversation, `mistake "soy cansado" should be "estoy cansado" because "tired is a state" on ser-estar` makes the correction something to practise. The portfolio can check these sentences; Claude runs them through Connect with your sign-in and permissions.
+During a conversation, `mistake "soy cansado" should be "estoy cansado" because "tired is a state" on ser-estar` makes the correction something to practise. Montymi can check these sentences; Claude runs them through Connect with your sign-in and permissions.
 
 ## How it is built
 

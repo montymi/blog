@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
 
 import { Meta } from '@/components/ui';
-import { contact } from '@/config';
+import { contact, site } from '@/config';
 
 function About() {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-10 py-2 sm:gap-14 sm:py-6">
       <Meta
         title="About"
-        description="Michael Montanaro: computer engineer, teacher, and builder of software people can understand and use."
+        description="Michael Montanaro: computer engineer and teacher, exploring software, language, and how independent systems work together."
       />
 
       <header className="flex flex-col gap-5 border-l border-accent/40 pl-5 sm:gap-6 sm:pl-8">
@@ -17,7 +17,7 @@ function About() {
           Michael Montanaro
         </h1>
         <p className="max-w-md font-display text-2xl leading-8 text-ink sm:text-[1.75rem] sm:leading-9">
-          I build software and help people make sense of it.
+          {site.line}
         </p>
         <p className="max-w-lg text-base leading-7 text-muted">
           Computer engineer, teacher, and former Division I athlete. My work moves between

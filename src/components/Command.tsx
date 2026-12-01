@@ -2,9 +2,10 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { searchIndex } from '@/content/search';
+import { site } from '@/config';
 import { ASK_EVENT } from '@/lib/ask';
 import { answer, examples, type Destination } from '@/lib/command';
-import { queryExamples } from '@/lib/graph-query';
+import { graphHref, queryExamples } from '@/lib/graph-query';
 import { fill, permalink, type Check, type Manifest } from '@/platform/contract';
 import { SNAPSHOTS } from '@/platform/registry';
 import { useCheck } from '@/platform/useCheck';
@@ -187,6 +188,17 @@ export function Command({
             }))
           : [];
 
+  function submit() {
+    if (options[active]) options[active].run();
+    else if (size === 'large' && !text.trim())
+      go({
+        label: '',
+        kind: 'Map',
+        href: graphHref(site.prompt),
+      });
+    else input.current?.focus();
+  }
+
   function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
     if (event.key === 'ArrowDown' && options.length) {
       event.preventDefault();
@@ -194,9 +206,9 @@ export function Command({
     } else if (event.key === 'ArrowUp' && options.length) {
       event.preventDefault();
       setActive((i) => (i - 1 + options.length) % options.length);
-    } else if (event.key === 'Enter' && options[active]) {
+    } else if (event.key === 'Enter') {
       event.preventDefault();
-      options[active].run();
+      submit();
     }
   }
 
@@ -205,13 +217,13 @@ export function Command({
     <div className="flex flex-col gap-3">
       {large && (
         <label htmlFor={`${id}-input`} className="kicker">
-          Ask an app, find work, or explore connections
+          Explore through language
         </label>
       )}
       <div
         className={
           large
-            ? 'flex items-center gap-3 rounded border border-line-strong bg-surface py-1 pl-3 pr-1 focus-within:border-accent'
+            ? 'flex items-center gap-3 rounded border border-line-strong bg-surface py-1 pl-3 pr-1 focus-within:border-accent max-[379px]:flex-wrap'
             : 'flex items-center gap-3 border-b-2 border-ink/80 pb-1 focus-within:border-accent'
         }
       >
@@ -235,38 +247,23 @@ export function Command({
           value={text}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={onKeyDown}
-          placeholder={(large && examples(SNAPSHOTS)[0]) || 'Ask an app, or search'}
-          className="min-h-11 w-full min-w-0 bg-transparent font-mono text-ink outline-none placeholder:text-muted/70"
+          placeholder={large ? site.prompt : 'Search or ask an app'}
+          className={`min-h-11 min-w-0 flex-1 bg-transparent font-mono text-ink outline-none placeholder:text-muted/70 ${
+            large ? 'text-sm sm:text-base' : 'text-base'
+          }`}
         />
         {large && (
           <button
             type="button"
-            onClick={() => (options[active] ? options[active].run() : input.current?.focus())}
-            className="btn-primary min-h-9 shrink-0 px-3 py-1"
+            onClick={submit}
+            className="btn-primary min-h-9 shrink-0 px-3 py-1 max-[379px]:min-h-11 max-[379px]:basis-full"
           >
             Ask
           </button>
         )}
       </div>
 
-      {result.type === 'empty' && (
-        <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
-          <span>Try</span>
-          {examples(SNAPSHOTS).map((example) => (
-            <button
-              key={example}
-              type="button"
-              onClick={() => {
-                setText(example);
-                input.current?.focus();
-              }}
-              className="focus-ring min-h-9 rounded-sm border border-line bg-inset px-2 font-mono text-[0.8125rem] text-ink hover:border-line-strong"
-            >
-              {example}
-            </button>
-          ))}
-        </div>
-      )}
+      {large && <p className="text-sm leading-6 text-muted">{site.interaction}</p>}
 
       {asking && <Reading app={asking.app} query={asking.query} check={check} pending={pending} />}
 
@@ -313,7 +310,7 @@ export function Command({
             connection. App requests still start with their own verb.
           </p>
           <ul className="flex flex-col gap-1">
-            {queryExamples.map((query) => (
+            {[...new Set([...examples(SNAPSHOTS), ...queryExamples])].map((query) => (
               <li key={query}>
                 <button
                   type="button"
