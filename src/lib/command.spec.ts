@@ -39,6 +39,7 @@ test('each app offers an example to try', () => {
     'plan 4 dinners for 2 under $40',
     'games by month',
     'notes casa',
+    'exercises for hinge with dumbbells',
     'capstone',
     'show foundations',
     'what do Chess and LazyGrocer share',

@@ -10,7 +10,9 @@ Identity-provider-specific claims are isolated behind an adapter. Each app suppl
 
 ## In use
 
-[Chess](/projects/chess) and [LazyGrocer](/projects/lazygrocer) already use pinned copies from Charon. Their drift checks compare those copies with the recorded source commit. This is a working shared library, structured as a Python package; its current distribution is through the private repository and vendored copies.
+[Chess](/projects/chess), [LazyGrocer](/projects/lazygrocer), [Zettel](/projects/zettel), [Gymini](/projects/gymini), and [Sesh](/projects/sesh) use pinned copies from Charon. Their drift checks compare those copies with the recorded source commit. This is a working shared library, structured as a Python package; its current distribution is through the private repository and vendored copies.
+
+[Langkit](/projects/langkit) also uses Authkit's bearer verification in its optional FastAPI adapter.
 
 ## Source
 

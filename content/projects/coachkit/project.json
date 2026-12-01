@@ -4,7 +4,7 @@
   "role": "library",
   "version": "0.1.0",
   "status": "published",
-  "description": "A reusable coach for any skill: daily practice plans, spaced repetition, training blocks, progress evidence, and shared React screens. Powers coaching in Chess, LazyGrocer, and Zettel.",
+  "description": "A reusable coach for any skill: daily practice plans, spaced repetition, training blocks, progress evidence, and shared React screens. Powers coaching in Chess, LazyGrocer, Zettel, and Gymini.",
   "released": "2026-11-27",
   "releaseLabel": "Started",
   "updated": "2026-11-27",

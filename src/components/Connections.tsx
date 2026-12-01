@@ -9,6 +9,7 @@ import {
   graphNode,
   graphNodes,
   neighborhood,
+  isContextEdge,
   edgeSentence,
   pathEdges,
   type GraphNode,
@@ -16,6 +17,7 @@ import {
 import { edgeControl, graphLayout } from '@/lib/graph-layout';
 import type { SceneState } from '@/lib/graph-scene';
 import { projectRoleLabel } from '@/content';
+import { ConnectedWork } from './ConnectedWork';
 
 const positions = graphLayout(graphNodes, graphEdges);
 const words = { project: 'Project', post: 'Writing', paper: 'Report' };
@@ -105,6 +107,9 @@ function GraphStage({
             const a = positions.get(edge.from)!,
               b = positions.get(edge.to)!;
             const control = edgeControl(a, b);
+            const context = isContextEdge(edge);
+            const lit = focus?.has(edge.from) && focus.has(edge.to);
+            const incident = edge.from === selected || edge.to === selected;
             return (
               <path
                 key={i}
@@ -113,11 +118,30 @@ function GraphStage({
                 stroke="currentColor"
                 strokeWidth=".004"
                 className="text-line-strong"
-                opacity={!focus ? 0.3 : focus.has(edge.from) && focus.has(edge.to) ? 0.65 : 0.07}
+                opacity={
+                  !focus
+                    ? context
+                      ? 0.08
+                      : 0.48
+                    : lit
+                      ? context
+                        ? 0.08
+                        : incident
+                          ? 0.9
+                          : 0.2
+                      : 0.025
+                }
               />
             );
           })}
         </svg>
+      )}
+      {selected && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-3 top-3 z-20 flex">
+          <span className="max-w-full truncate rounded border border-line bg-surface px-2 py-1 text-xs text-ink">
+            {graphNode(selected)!.label}
+          </span>
+        </div>
       )}
       {graphNodes.map((node) => {
         const p = positions.get(node.id)!;
@@ -188,10 +212,6 @@ export function Connections({
     : query && query.mode !== 'all'
       ? new Set(query.ids)
       : null;
-  const selectedEdges = selected
-    ? graphEdges.filter((e) => e.from === selected || e.to === selected)
-    : [];
-  const neighbors = [...new Set(selectedEdges.map((e) => (e.from === selected ? e.to : e.from)))];
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (queryText) stage.current?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
@@ -251,6 +271,8 @@ export function Connections({
           'project:authkit',
           'project:langkit',
           'project:chess',
+          'project:gymini',
+          'project:sesh',
           'project:capstone',
         ].map((id) => (
           <button
@@ -287,6 +309,7 @@ export function Connections({
           {graphNodes.length} items · {graphLinks.length} connections
         </span>
         <span>Projects · Libraries · Writing · Reports</span>
+        <span>Direct relationships stand out; shared subjects and publications stay faint.</span>
       </div>
       {query && !picked && (query.mode === 'shared' || query.paths) && (
         <section
@@ -344,41 +367,13 @@ export function Connections({
             </div>
           </div>
           <div className="flex min-w-0 flex-col gap-3">
-            <h3 className="kicker">Connected work</h3>
-            {neighbors.length === 0 ? (
-              <p className="text-sm text-muted">
-                No connections have been documented for this item yet.
-              </p>
-            ) : (
-              <ul className="divide-y divide-line border-y border-line">
-                {neighbors.map((id) => {
-                  const neighbor = graphNode(id)!;
-                  return (
-                    <li key={id}>
-                      <button
-                        type="button"
-                        className="focus-ring flex w-full flex-col gap-2 py-3 text-left"
-                        onClick={() => setPicked(id)}
-                      >
-                        <span className="font-semibold text-accent">{neighbor.title} →</span>
-                        {selectedEdges
-                          .filter((edge) => edge.from === id || edge.to === id)
-                          .map((edge) => (
-                            <span
-                              key={`${edge.from}:${edge.to}:${edge.label}`}
-                              className="text-xs leading-relaxed text-muted"
-                            >
-                              {graphNode(edge.from)!.label}{' '}
-                              <strong className="font-medium text-ink">{edge.label}</strong>{' '}
-                              {graphNode(edge.to)!.label}
-                            </span>
-                          ))}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+            <ConnectedWork
+              id={node.id}
+              onSelectNode={(id) => {
+                setPicked(id);
+                setHovered(null);
+              }}
+            />
             {query?.mode === 'path' && !picked && query.ids.length > 0 && (
               <div className="flex flex-col gap-2">
                 <p className="kicker">Connection path</p>

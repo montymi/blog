@@ -34,6 +34,8 @@ export type GraphRelation =
   | 'documents'
   | 'discusses'
   | 'introduces'
+  | 'evolved-into'
+  | 'informed'
   | 'hosts'
   | 'shared-theme'
   | 'shared-topic'
@@ -71,6 +73,7 @@ const aliases: Record<string, string[]> = {
   'project:mcp': ['connect', 'gateway', 'mcp'],
   'project:next-template': ['next template', 'nextjs starter', 'web starter'],
   'project:lazygrocer': ['chef', 'lazy grocer', 'groceries'],
+  'project:gymini': ['gym', 'training', 'workouts'],
   'project:capstone': ['capstone', 'solar charging', 'e-mobility'],
   'paper:/library/BRCA1-Gene-Mutation.pdf': ['brca1', 'brca 1', 'gene mutation', 'genetics'],
 };
@@ -252,22 +255,34 @@ export function connectionGroups(id: string): ConnectionGroup[] {
       ? pair[1] === id
         ? 'Uses'
         : 'Used by'
-      : primary.relation === 'maintains'
+      : primary.relation === 'evolved-into'
         ? primary.from === id
-          ? 'Maintains'
-          : 'Maintained by'
-        : primary.relation === 'documents'
-          ? primary.to === id
-            ? 'Project documents'
-            : 'Documents'
-          : isContextEdge(primary)
-            ? 'Shared subjects'
-            : graphNode(other)!.kind === 'post'
-              ? 'Writing'
-              : 'Connected work';
+          ? 'Grew into'
+          : 'Grew from'
+        : primary.relation === 'informed'
+          ? primary.from === id
+            ? 'Influenced'
+            : 'Influenced by'
+          : primary.relation === 'maintains'
+            ? primary.from === id
+              ? 'Maintains'
+              : 'Maintained by'
+            : primary.relation === 'documents'
+              ? primary.to === id
+                ? 'Project documents'
+                : 'Documents'
+              : isContextEdge(primary)
+                ? 'Shared subjects'
+                : graphNode(other)!.kind === 'post'
+                  ? 'Writing'
+                  : 'Connected work';
     groups.set(title, [...(groups.get(title) ?? []), { node: graphNode(other)!, edges: evidence }]);
   }
   const order = [
+    'Grew from',
+    'Grew into',
+    'Influenced by',
+    'Influenced',
     'Uses',
     'Used by',
     'Maintained by',

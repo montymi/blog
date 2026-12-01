@@ -1,11 +1,13 @@
 {
-  "title": "sesh",
+  "title": "Sesh",
   "kind": "album",
   "version": "0.3.9",
   "status": "draft",
-  "description": "Secure spaces for boundless creativity",
+  "description": "Organize projects into sessions with linked notes, tasks, tickets, and an assistant. Capture thoughts through a single input, with the Zettelkasten approach later carried into Zettel.",
   "released": "TBD",
   "updated": "2025-01-22",
-  "github": "https://www.github.com/montymi/sesh",
-  "readme": "https://raw.githubusercontent.com/montymi/sesh/refs/heads/develop/README.md"
+  "live": "https://sesh.montymi.com",
+  "github": "https://github.com/montymi/sesh",
+  "sourcePrivate": true,
+  "readme": "/projects/sesh/README.md"
 }

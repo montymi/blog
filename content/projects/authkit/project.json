@@ -4,7 +4,7 @@
   "role": "library",
   "version": "0.1.0",
   "status": "published",
-  "description": "Reusable sign-in and authorization for apps: OAuth / OIDC, PKCE, verified identities, app-specific roles, session renewal, and logout. Already used by Chess and LazyGrocer.",
+  "description": "Reusable sign-in and authorization for apps: OAuth / OIDC, PKCE, verified identities, app-specific roles, session renewal, and logout. Used by Chess, LazyGrocer, Zettel, Gymini, and Sesh.",
   "released": "2026-11-13",
   "releaseLabel": "Started",
   "updated": "2026-11-14",

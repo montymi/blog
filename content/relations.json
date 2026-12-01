@@ -30,6 +30,12 @@
     "relation": "exposes"
   },
   {
+    "from": "project:mcp",
+    "to": "project:gymini",
+    "label": "connects agents to",
+    "relation": "exposes"
+  },
+  {
     "from": "post:blitzys-blitz-adventures-in-chess",
     "to": "project:chess",
     "label": "discusses",
@@ -62,6 +68,12 @@
   {
     "from": "project:styx",
     "to": "project:lazygrocer",
+    "label": "provides sign-in for",
+    "relation": "authenticates"
+  },
+  {
+    "from": "project:styx",
+    "to": "project:gymini",
     "label": "provides sign-in for",
     "relation": "authenticates"
   },
@@ -108,6 +120,12 @@
     "relation": "supplies"
   },
   {
+    "from": "project:authkit",
+    "to": "project:gymini",
+    "label": "provides sign-in and role checks for",
+    "relation": "supplies"
+  },
+  {
     "from": "project:langkit",
     "to": "project:chess",
     "label": "standardizes grammar/check/run for",
@@ -122,6 +140,12 @@
   {
     "from": "project:langkit",
     "to": "project:zettel",
+    "label": "standardizes grammar/check/run for",
+    "relation": "standardizes"
+  },
+  {
+    "from": "project:langkit",
+    "to": "project:gymini",
     "label": "standardizes grammar/check/run for",
     "relation": "standardizes"
   },
@@ -156,6 +180,18 @@
     "relation": "supplies"
   },
   {
+    "from": "project:coachkit",
+    "to": "project:gymini",
+    "label": "provides training habits and focus blocks for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:lazygrocer",
+    "to": "project:gymini",
+    "label": "provides the app foundation for",
+    "relation": "supplies"
+  },
+  {
     "from": "project:langkit",
     "to": "project:mcp",
     "label": "defines the app contract consumed by",
@@ -176,7 +212,67 @@
   {
     "from": "project:capstone",
     "to": "project:styx",
-    "label": "first tried the prove-then-choose access that grew into",
-    "relation": "introduces"
+    "label": "was the early version of",
+    "relation": "evolved-into"
+  },
+  {
+    "from": "project:sesh-cli",
+    "to": "project:sesh",
+    "label": "grew into",
+    "relation": "evolved-into"
+  },
+  {
+    "from": "project:sesh",
+    "to": "project:zettel",
+    "label": "contributed its single-input Zettelkasten approach to",
+    "relation": "informed"
+  },
+  {
+    "from": "project:linguist",
+    "to": "project:sesh-cli",
+    "label": "provides speech input and output for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:linguist",
+    "to": "project:sesh",
+    "label": "provides speech input and output for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:styx",
+    "to": "project:zettel",
+    "label": "provides sign-in for",
+    "relation": "authenticates"
+  },
+  {
+    "from": "project:styx",
+    "to": "project:sesh",
+    "label": "provides sign-in for",
+    "relation": "authenticates"
+  },
+  {
+    "from": "project:authkit",
+    "to": "project:sesh",
+    "label": "provides sign-in and role checks for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:langkit",
+    "to": "project:sesh",
+    "label": "standardizes grammar/check/run for",
+    "relation": "standardizes"
+  },
+  {
+    "from": "project:mcp",
+    "to": "project:sesh",
+    "label": "connects agents to",
+    "relation": "exposes"
+  },
+  {
+    "from": "project:authkit",
+    "to": "project:langkit",
+    "label": "secures the optional FastAPI adapter in",
+    "relation": "supplies"
   }
 ]

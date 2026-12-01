@@ -4,6 +4,10 @@ One sign-in for the montymi apps, and everything that keeps it honest.
 
 [Ask to join](https://montymi.com/join)
 
+## Where it came from
+
+An early version of Styx was built as part of [Capstone](/projects/capstone). That work grew into the shared sign-in and app permissions used across the montymi apps.
+
 ## What you get
 
 - **One way in.** Sign in once with your Google account, and every app you've been let into knows you. Ask to join with the address you'll sign in with; you follow your request on a page of your own, and every request is decided by a person.

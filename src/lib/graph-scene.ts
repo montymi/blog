@@ -1,7 +1,7 @@
 /** Loaded only by the visual explorer; command-line queries never import Three.js. */
 import * as THREE from 'three';
 
-import type { GraphEdge, GraphNode } from '@/content/graph';
+import { isContextEdge, type GraphEdge, type GraphNode } from '@/content/graph';
 import { edgeControl, type Point } from './graph-layout';
 
 export interface SceneState {
@@ -125,17 +125,19 @@ export function createGraphScene(
       const material = line.material as THREE.LineBasicMaterial;
       const lit = state.focus?.has(edge.from) && state.focus.has(edge.to);
       material.color.copy(lit ? palette.accent : palette.line);
-      const direct = !edge.label.startsWith('shared') && !edge.label.startsWith('published');
+      const context = isContextEdge(edge);
       const incident = edge.from === state.selected || edge.to === state.selected;
       material.opacity = !state.focus
-        ? direct
-          ? 0.48
-          : 0.25
+        ? context
+          ? 0.08
+          : 0.48
         : lit
-          ? incident
-            ? 0.9
-            : 0.4
-          : 0.05;
+          ? context
+            ? 0.08
+            : incident
+              ? 0.9
+              : 0.2
+          : 0.025;
     }
   }
   function draw() {

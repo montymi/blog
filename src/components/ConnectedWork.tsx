@@ -8,9 +8,12 @@ import { graphHref } from '@/lib/graph-query';
 export function ConnectedWork({
   id,
   onSelectProject,
+  onSelectNode,
 }: {
   id: string;
   onSelectProject?: (href: string) => void;
+  /** Keep exploration inside the map instead of opening the item's page. */
+  onSelectNode?: (id: string) => void;
 }) {
   const prefix = useId();
   const node = graphNode(id);
@@ -43,7 +46,17 @@ export function ConnectedWork({
           const className = 'focus-ring flex min-h-11 flex-col items-start gap-1 py-3';
           return (
             <li key={other.id}>
-              {other.away ? (
+              {onSelectNode ? (
+                <button
+                  type="button"
+                  aria-label={other.title}
+                  aria-describedby={explanationId}
+                  className={`${className} w-full text-left`}
+                  onClick={() => onSelectNode(other.id)}
+                >
+                  {content}
+                </button>
+              ) : other.away ? (
                 <a
                   href={other.href}
                   aria-label={other.title}
@@ -86,13 +99,17 @@ export function ConnectedWork({
   return (
     <section
       aria-label={`Connections for ${node.title}`}
-      className="flex min-w-0 flex-col gap-5 border-t border-line pt-5"
+      className={`flex min-w-0 flex-col gap-5 ${onSelectNode ? '' : 'border-t border-line pt-5'}`}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-display text-2xl">Follow the connections</h3>
-        <Link to={graphHref(`show everything related to ${node.title}`)} className="link text-sm">
-          View on map →
-        </Link>
+        <h3 className={onSelectNode ? 'kicker' : 'font-display text-2xl'}>
+          {onSelectNode ? 'Connected work' : 'Follow the connections'}
+        </h3>
+        {!onSelectNode && (
+          <Link to={graphHref(`show everything related to ${node.title}`)} className="link text-sm">
+            View on map →
+          </Link>
+        )}
       </div>
       {groups.map((group) =>
         group.title === 'Shared subjects' ? (
