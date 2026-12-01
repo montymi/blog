@@ -15,6 +15,11 @@ const results = (query: string) => {
   return graphResultIds(plan!);
 };
 
+test('the opening question explores the same graph as an explicit connection request', () => {
+  expect(graphQuery('what connects these projects?')).toEqual(graphQuery('show connections'));
+  expect(graphQuery('What connects your projects?')).toEqual(graphQuery('show connections'));
+});
+
 test('dependency queries distinguish actual consumers from shared subjects', () => {
   expect(results('what uses Authkit').sort()).toEqual([
     'project:chess',

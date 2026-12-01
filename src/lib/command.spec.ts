@@ -36,6 +36,7 @@ test("a sentence an app owns is that app's to read, as typed", () => {
 
 test('each app offers an example to try', () => {
   expect(examples(SNAPSHOTS)).toEqual([
+    'what connects these projects?',
     'plan 4 dinners for 2 under $40',
     'games by month',
     'notes casa',
@@ -68,6 +69,10 @@ test('connection questions open a shareable map and direct requests still find e
   expect(answer('open capstone report', index, SNAPSHOTS)).toMatchObject({
     type: 'results',
     results: [{ href: '/library/Capstone-Report.pdf' }],
+  });
+  expect(answer('open blog', index, SNAPSHOTS)).toMatchObject({
+    type: 'results',
+    results: [{ label: 'Montymi', href: '/projects/blog' }],
   });
   expect(answer('show my research', index, SNAPSHOTS)).toMatchObject({
     type: 'graph',

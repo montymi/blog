@@ -22,7 +22,7 @@ plan 3 sessions a week for strength over 8 weeks returning with dumbbells, bench
 
 The language has fourteen verbs. Read with `plan`, `swaps`, `exercises`, `exercise`, `programs`, `today`, `history`, and `coach`. Record changes with `save`, `delete`, `log`, `missed`, `focus`, and `rest`.
 
-Try [exercises for hinge with dumbbells](/q/exercises%20for%20hinge%20with%20dumbbells) on this portfolio. In Gymini, save a program, record a set with `log goblet-squat 3x8 @ 20 kg rir 2`, or ask `coach` about your practice. Assistants use the same language through [Connect](https://connect.montymi.com), with your sign-in and permissions.
+Try [exercises for hinge with dumbbells](/q/exercises%20for%20hinge%20with%20dumbbells) in Montymi. In Gymini, save a program, record a set with `log goblet-squat 3x8 @ 20 kg rir 2`, or ask `coach` about your practice. Assistants use the same language through [Connect](https://connect.montymi.com), with your sign-in and permissions.
 
 ## How it is built
 

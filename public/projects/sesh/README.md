@@ -16,6 +16,6 @@ The web app uses React, Django, PostgreSQL, and WebSockets. A sentence can read 
 
 ## Source
 
-Built with [Chandler Cree](https://github.com/ChandlerCree). Sesh remains marked as in development in the portfolio.
+Built with [Chandler Cree](https://github.com/ChandlerCree). Sesh remains in development.
 
 This is the public project overview. The [source repository](https://github.com/montymi/sesh) is private and requires GitHub access.

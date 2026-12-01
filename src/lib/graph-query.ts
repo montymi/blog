@@ -43,7 +43,10 @@ export interface GraphQuery {
 /** A small local grammar, not a remote model. App-owned sentences keep their existing route. */
 function connectionRequest(text: string): GraphQuery | null {
   const query = text.trim().replace(/[?.!]+$/, '');
-  if (/^(show|explore|open) (me )?(the )?(graph|connections|constellation)$/i.test(query)) {
+  if (
+    /^(show|explore|open) (me )?(the )?(graph|connections|constellation)$/i.test(query) ||
+    /^what connects (these|the|your) projects$/i.test(query)
+  ) {
     return {
       mode: 'all',
       ids: graphNodes.map((node) => node.id),
@@ -111,6 +114,7 @@ const typeValues = [
 ];
 const statusValues = ['published', 'draft', 'archived', 'in use'];
 export const queryExamples = [
+  'what connects these projects?',
   'show foundations',
   'what uses authkit',
   'what does Chess use',

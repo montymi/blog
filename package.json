@@ -2,7 +2,7 @@
   "name": "blog-de-miguel",
   "version": "1.0.0",
   "type": "module",
-  "description": "Personal portfolio, blog, and virtual sandbox of Michael Montanaro",
+  "description": "Applications, ideas, and shared software infrastructure by Michael Montanaro",
   "homepage": "https://blog-michael-montanaros-projects.vercel.app/",
   "repository": {
     "type": "git",
@@ -84,7 +84,7 @@
   "keywords": [
     "react",
     "pwa",
-    "portfolio",
+    "interoperability",
     "vite",
     "blog"
   ]

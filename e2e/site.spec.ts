@@ -23,6 +23,15 @@ test('the front page offers every app and a command line', async ({ page }) => {
   await expect(page.getByRole('combobox')).toBeVisible();
 });
 
+test('the opening question leads directly into the connections graph', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Ask', exact: true }).click();
+  await expect(page).toHaveURL(
+    /\/projects\?explore=what%20connects%20these%20projects%3F#connections$/,
+  );
+  await expect(page.getByRole('group', { name: 'Work connections map' })).toBeVisible();
+});
+
 test('a request an app refuses says why and offers nothing to open', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('combobox').fill('plan 4 dinners for 2 under $4');
