@@ -1,6 +1,6 @@
 # Langkit
 
-A reusable contract for app query languages, maintained in [Styx](/projects/styx). Standard-library Python, with no runtime dependencies.
+A reusable contract for app query languages, maintained in [Styx](/projects/styx). Its core uses only standard-library Python.
 
 ## One contract, app-owned languages
 
@@ -14,7 +14,9 @@ The execution helpers provide dry runs before changes, version binding, atomic b
 
 ## In use
 
-[Chess](/projects/chess) and [LazyGrocer](/projects/lazygrocer) already vendor pinned copies from Charon. [Connect](/projects/mcp) consumes the shared language contract to discover and invoke their capabilities. The same library can support other apps without imposing one universal parser.
+[Chess](/projects/chess), [LazyGrocer](/projects/lazygrocer), [Zettel](/projects/zettel), [Gymini](/projects/gymini), and [Sesh](/projects/sesh) vendor pinned copies from Charon. [Connect](/projects/mcp) consumes the shared language contract to discover and invoke their capabilities. The same library can support other apps without imposing one universal parser.
+
+The optional FastAPI adapter mounts declared read actions and uses [Authkit](/projects/authkit) to verify the caller's identity and permissions.
 
 ## Source
 

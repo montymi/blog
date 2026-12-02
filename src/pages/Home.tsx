@@ -47,8 +47,12 @@ function Home() {
               </h1>
               <p className="max-w-[28rem] font-display text-xl leading-7">{site.line}</p>
               <p className="max-w-[28rem] text-[1.0625rem] text-muted">
-                By day I help enterprise engineering teams move faster. At night I build my own
-                apps. Type a sentence to talk with my portfolio!
+                I am interested in how we build software, how we interact with it, and how it
+                interacts with itself.
+              </p>
+              <p className="max-w-[28rem] text-[1.0625rem] text-muted">
+                Montymi is the byproduct of that curiosity. A growing collection of applications,
+                ideas, and the infrastructure that connects them.
               </p>
             </div>
             <Command />

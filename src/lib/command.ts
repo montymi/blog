@@ -13,6 +13,7 @@ import {
   type GraphQuery,
 } from '@/lib/graph-query';
 import { graphNode } from '@/content/graph';
+import { site } from '@/config';
 
 export interface Destination {
   label: string;
@@ -113,6 +114,7 @@ export function answer(text: string, index: Searchable[], apps: Manifest[]): Ans
 /** A few sentences to try: each app's first example, then a search. */
 export function examples(apps: Manifest[]): string[] {
   return [
+    site.prompt,
     ...apps.flatMap((app) => app.language?.examples.slice(0, 1) ?? []),
     'capstone',
     'show foundations',

@@ -9,7 +9,7 @@
 
 <div align="center">
   <h1>montymi.com</h1>
-  <p>I build apps I want to use, then the parts that let them work together.</p>
+  <p>I build software to reduce the distance between intention and execution.</p>
   <a href="https://montymi.com"><strong>Visit the site</strong></a>
   &middot;
   <a href="https://github.com/montymi/blog/issues/new?labels=bug">Report Bug</a>
@@ -37,18 +37,18 @@
 
 ## About The Project
 
-montymi.com is the portfolio and front door of Michael Montanaro, who brings AI into engineering
-teams and builds the apps and shared libraries that help them keep up as
-[the game speeds up](https://michaelmontanaro.substack.com/p/preseason).
+Montymi is Michael Montanaro's exploration of how we build software, how we interact with it,
+and how it interacts with itself. A growing collection of applications, ideas, and the
+infrastructure that connects them.
 
-The site does more than list projects. Every app on `*.montymi.com` (LazyGrocer, Chess, Zettel,
-Connect) publishes a small manifest at `/.well-known/montymi.json`, the **montymi contract**. The
+Each app on `*.montymi.com` (LazyGrocer, Chess, Zettel,
+Gymini, Connect) publishes a small manifest at `/.well-known/montymi.json`, the **montymi contract**. The
 home page reads those manifests to show each app's live status, and its command line sends a
 sentence to an app's language and shows how the app read it, word by word. When an app is down,
 the site falls back to a bundled snapshot of its manifest instead of breaking.
 
 Everything else (projects, writing, papers, and how they connect) is plain data in
-[`content/`](content). A small, checked query language lets visitors ask the portfolio questions
+[`content/`](content). A small, checked query language lets visitors explore Montymi
 at `/q/…`, such as which projects use a shared library, and how two pieces of work are related.
 
 ## Built With
@@ -100,6 +100,11 @@ with the same code.
 - **Links between work**: add edges to `content/relations.json` and topics to `content/graph-topics.json`.
 - **An app**: add its origin to [`src/platform/registry.ts`](src/platform/registry.ts) and a snapshot of
   its manifest to `content/apps/`. Name, status, language, and assistant all come from the manifest.
+
+Graph relationships record integrations and project history separately. Use `evolved-into` for
+a predecessor and successor, and `informed` when a design approach carries into another project.
+These appear as "Grew from" and "Influenced by"; they do not count as runtime dependencies.
+Shared subjects remain contextual connections, and carry less weight in the map's layout.
 
 ### Moving a page
 

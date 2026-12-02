@@ -51,6 +51,8 @@ test('the graph uses the board catalog with unique identities and valid edges', 
       'documents',
       'discusses',
       'introduces',
+      'evolved-into',
+      'informed',
       'hosts',
       'shared-theme',
       'shared-topic',
@@ -175,12 +177,53 @@ test('connected details separate actual use from context and include supporting 
   ).toHaveLength(3);
 });
 
-test('the capstone is where Styx’s access pattern started', () => {
+test('Capstone is represented as the early version of Styx, separately from dependencies', () => {
   expect(graphEdges).toContainEqual({
     from: 'project:capstone',
     to: 'project:styx',
-    label: 'first tried the prove-then-choose access that grew into',
-    relation: 'introduces',
+    label: 'was the early version of',
+    relation: 'evolved-into',
   });
   expect(neighborhood('project:styx')).toContain('project:capstone');
+  expect(providers('project:styx')).not.toContain('project:capstone');
+  expect(
+    connectionGroups('project:capstone').find((group) => group.title === 'Grew into')!.items[0].node
+      .id,
+  ).toBe('project:styx');
+  expect(
+    connectionGroups('project:styx').find((group) => group.title === 'Grew from')!.items[0].node.id,
+  ).toBe('project:capstone');
+});
+
+test('the Sesh history forms a documented path from the CLI to language learning', () => {
+  const path = connectionPath('project:sesh-cli', 'project:zettel');
+  expect(path).toEqual(['project:sesh-cli', 'project:sesh', 'project:zettel']);
+  expect(pathEdges(path).map((edge) => edge.relation)).toEqual(['evolved-into', 'informed']);
+  expect(
+    connectionGroups('project:zettel').find((group) => group.title === 'Influenced by')!.items[0]
+      .node.id,
+  ).toBe('project:sesh');
+});
+
+test('direct relationships place connected work closer than shared subjects do', () => {
+  const nodes = graphNodes.slice(0, 4);
+  const [hub, dependency, subject, anotherSubject] = nodes;
+  const edges = [
+    { from: hub.id, to: dependency.id, label: 'uses', relation: 'uses' as const },
+    { from: hub.id, to: subject.id, label: 'shared topic', relation: 'shared-topic' as const },
+    {
+      from: hub.id,
+      to: anotherSubject.id,
+      label: 'shared theme',
+      relation: 'shared-theme' as const,
+    },
+  ];
+  const positions = graphLayout(nodes, edges);
+  const center = positions.get(hub.id)!;
+  const distance = (id: string) => {
+    const p = positions.get(id)!;
+    return Math.hypot(p.x - center.x, p.y - center.y, p.z - center.z);
+  };
+  expect(distance(dependency.id)).toBeLessThan(distance(subject.id));
+  expect(distance(dependency.id)).toBeLessThan(distance(anotherSubject.id));
 });

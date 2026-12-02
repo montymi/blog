@@ -1,9 +1,9 @@
 {
-  "title": "blog",
+  "title": "Montymi",
   "kind": "album",
   "version": "1.0.6",
   "status": "published",
-  "description": "Personal portfolio, blog, and virtual sandbox of @montymi \ud83d\udee0\ufe0f. Brings together work as a software developer and academic. It serves as a central hub for showcasing projects, research, and other contributions.",
+  "description": "A growing collection of applications, ideas, and the infrastructure that connects them. An exploration of how we build software, interact with it, and let independent systems work together.",
   "released": "2024-11-27",
   "updated": "2025-02-07",
   "github": "https://www.github.com/montymi/blog",
