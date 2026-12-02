@@ -8,6 +8,7 @@ import chef from '../../content/apps/chef.json';
 import chess from '../../content/apps/chess.json';
 import connect from '../../content/apps/connect.json';
 import gym from '../../content/apps/gym.json';
+import template from '../../content/apps/template.json';
 import zettel from '../../content/apps/zettel.json';
 
 import { readManifest, type Manifest } from './contract';
@@ -21,6 +22,8 @@ export const REGISTRY: { origin: string; snapshot: unknown }[] = [
   // Gymini publishes v2. Its snapshot offers unique verbs: plan and today already route to
   // LazyGrocer and Zettel. Its browser handoff accepts only plan, so these verbs are check-only.
   { origin: 'https://gym.montymi.com', snapshot: gym },
+  // No language yet: it serves one only once its owner track is on and the network admits it.
+  { origin: 'https://template.montymi.com', snapshot: template },
 ];
 
 /** The bundled manifests, in registry order: the site's knowledge of its apps with no network. */

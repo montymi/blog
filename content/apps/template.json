@@ -1,0 +1,12 @@
+{
+  "montymi": 1,
+  "id": "template",
+  "name": "Template",
+  "about": "Design a site in your browser, fork it to GitHub, and deploy it. A fork can join the network.",
+  "url": "https://template.montymi.com",
+  "health": "https://template.montymi.com/",
+  "repo": "montymi/next-template",
+  "assistant": {
+    "mcp": "https://connect.montymi.com/mcp"
+  }
+}

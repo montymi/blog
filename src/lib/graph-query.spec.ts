@@ -50,7 +50,7 @@ test('dependency queries distinguish actual consumers from shared subjects', () 
 
 test('collection filters use the catalog fields and combine conditions', () => {
   expect(results('projects where status = draft')).toEqual(['project:sesh']);
-  expect(results('show foundations where type = template')).toEqual(['project:next-template']);
+  expect(results('show foundations where type = template')).toEqual([]);
   expect(results('show projects where status = published and type = library').sort()).toEqual([
     'project:authkit',
     'project:coachkit',
@@ -62,10 +62,7 @@ test('collection filters use the catalog fields and combine conditions', () => {
     'project:langkit',
   ]);
   expect(results('show work where type = report')).toHaveLength(2);
-  expect(results('show foundations where type != library').sort()).toEqual([
-    'project:cleardocs',
-    'project:next-template',
-  ]);
+  expect(results('show foundations where type != library').sort()).toEqual(['project:cleardocs']);
 });
 
 test('topic matching uses complete words, publication context, and quoted conjunctions', () => {

@@ -2,13 +2,11 @@
   "title": "Authkit",
   "kind": "episode",
   "role": "library",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "published",
-  "description": "Reusable sign-in and authorization for apps: OAuth / OIDC, PKCE, verified identities, app-specific roles, session renewal, and logout. Used by Chess, LazyGrocer, Zettel, Gymini, and Sesh.",
-  "released": "2026-11-13",
-  "releaseLabel": "Started",
-  "updated": "2026-11-14",
-  "github": "https://github.com/montymi/charon/tree/main/authkit",
-  "sourcePrivate": true,
+  "description": "Reusable sign-in and authorization for apps: OAuth / OIDC, PKCE, verified identities, app-specific roles, session renewal, and logout. Released openly as montymi-authkit; used by Chess, LazyGrocer, Zettel, Gymini, and Sesh.",
+  "released": "2026-12-01",
+  "updated": "2026-12-01",
+  "github": "https://github.com/montymi/kits/tree/main/authkit",
   "readme": "/projects/authkit/README.md"
 }

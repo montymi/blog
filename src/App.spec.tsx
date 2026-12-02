@@ -412,12 +412,9 @@ test('the homepage presents reusable foundations alongside the apps', () => {
     'href',
     '/projects/cleardocs',
   );
-  expect(foundations.getByRole('link', { name: /next-template/ })).toHaveAttribute(
-    'href',
-    '/projects/next-template',
-  );
+  // next-template has earned a place under Built, on the Switchboard, not on this shelf.
+  expect(foundations.queryByRole('link', { name: /next-template/ })).not.toBeInTheDocument();
   expect(foundations.getByText('Documentation · v0.1.0')).toBeInTheDocument();
-  expect(foundations.getByText('Template · v1.0.0')).toBeInTheDocument();
 });
 
 test('next-template links to its public source and README as a reusable starter', () => {
@@ -428,10 +425,23 @@ test('next-template links to its public source and README as a reusable starter'
     'https://github.com/montymi/next-template',
   );
   expect(screen.getByText('README from GitHub')).toBeInTheDocument();
-  expect(screen.queryByRole('link', { name: 'Open next-template' })).not.toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /^Open next-template/i })).toHaveAttribute(
+    'href',
+    'https://template.montymi.com',
+  );
 });
 
-test.each(['authkit', 'langkit'])(
+test('authkit links to its public release in the kits repository', () => {
+  at('/projects/authkit');
+  expect(screen.getByText('Library · v0.2.0')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Code on GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/montymi/kits/tree/main/authkit',
+  );
+  expect(screen.queryByRole('link', { name: /^Open authkit/i })).not.toBeInTheDocument();
+});
+
+test.each(['langkit'])(
   'the %s library has source details without implying a separate live app',
   (slug) => {
     at(`/projects/${slug}`);

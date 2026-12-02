@@ -77,7 +77,6 @@ test('queries and neighbor exploration share the same relationships', () => {
     'project:cleardocs',
     'project:coachkit',
     'project:langkit',
-    'project:next-template',
   ]);
 });
 
