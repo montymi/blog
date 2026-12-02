@@ -178,5 +178,23 @@
     "to": "project:styx",
     "label": "first tried the prove-then-choose access that grew into",
     "relation": "introduces"
+  },
+  {
+    "from": "project:next-template",
+    "to": "project:styx",
+    "label": "lets a fork join",
+    "relation": "uses"
+  },
+  {
+    "from": "project:cleardocs",
+    "to": "project:next-template",
+    "label": "provides README patterns for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:coding-from-zero",
+    "to": "project:next-template",
+    "label": "is the first step toward building sites like",
+    "relation": "introduces"
   }
 ]

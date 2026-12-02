@@ -1,13 +1,13 @@
 {
   "title": "next-template",
   "kind": "episode",
-  "role": "template",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "status": "published",
-  "description": "Next.js starter with a live design editor, configurable themes, generated brand assets, and GitHub forks that preserve your settings.",
+  "description": "Next.js starter with a live design editor, generated brand assets, and GitHub forks that keep your settings. A fork can join the montymi network with sign-in and nothing copied by hand. Live at template.montymi.com.",
   "released": "2025-01-25",
   "releaseLabel": "Started",
-  "updated": "2026-11-17",
+  "updated": "2026-12-01",
   "github": "https://github.com/montymi/next-template",
-  "readme": "https://raw.githubusercontent.com/montymi/next-template/main/README.md"
+  "readme": "https://raw.githubusercontent.com/montymi/next-template/main/README.md",
+  "live": "https://template.montymi.com"
 }
