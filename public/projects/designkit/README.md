@@ -4,7 +4,9 @@ Designkit is the design system and the [next-template configurator](/projects/ne
 
 ## Configure a website
 
-[Open the design configurator](https://template.montymi.com). Choose **Customize UI**, adjust the light and dark palettes, fonts, spacing, and radii, and preview the result across the starter. Export the configuration or, when the hosted GitHub integration is enabled, create a fork that retains it. The configurator lives in the public [next-template repository](https://github.com/montymi/next-template).
+[Try the configurator on this page](/projects/designkit#specimen). Choose **Customize website** from any page, adjust the light and dark palettes, fonts, spacing, and radii, and see the whole website respond. The design stays in this browser across pages and reloads. **Reset preview** restores the website defaults and system theme. Download JSON to keep the configuration, or import an existing design file. The website imports the editor directly from `@montymi/designkit/configurator`.
+
+[Open next-template](https://template.montymi.com) to apply the same design across a starter website. That host adds identity and artwork fields, starter ZIP downloads, and GitHub fork creation when configured. The design editor and JSON validation come from Designkit in both apps.
 
 ## How it relates to Coachkit
 
@@ -12,7 +14,7 @@ Designkit is the design system and the [next-template configurator](/projects/ne
 
 ## Use the component package
 
-The reusable `@montymi/designkit` package targets React 18 and Tailwind 3. The next-template starter has its own implementation and configuration format; use its setup guide for that workflow.
+The reusable `@montymi/designkit` package supports React 18.3 and 19. Its component library uses the Tailwind 3 preset; its configurator uses scoped CSS and also works in Tailwind 4 apps or without Tailwind. Apps own their storage and publishing flows, and share the same validated design JSON.
 
 ## Start a screen
 
@@ -28,4 +30,4 @@ Use semantic names such as `bg-surface` and `text-muted` so components work with
 
 ## Source
 
-[Source and setup guide](https://github.com/montymi/kits/tree/main/designkit). The kit is public and MIT licensed; no network membership is required to install it. The project records package version 0.1.0.
+[Source and setup guide](https://github.com/montymi/kits/tree/main/designkit). The kit is public and MIT licensed; no network membership is required to install it. The project records package version 0.2.0.

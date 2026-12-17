@@ -96,7 +96,7 @@ export function ProjectDetails({
       <ProjectIntro project={project} embedded={embedded} />
       {project.slug === 'designkit' && (
         <Suspense fallback={<p role="status">Loading the design specimen…</p>}>
-          <DesignkitSpecimen embedded={embedded} />
+          <DesignkitSpecimen />
         </Suspense>
       )}
       <dl

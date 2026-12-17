@@ -135,13 +135,103 @@ test('the Designkit specimen changes its own theme and component values', async 
   await page.goto('/projects/designkit#specimen');
   const specimen = page.getByRole('region', { name: 'Interactive Designkit specimen' });
   await expect(specimen.getByRole('img', { name: 'Meter at 40 percent' })).toBeVisible();
-  await specimen.getByRole('radio', { name: 'Board · dark' }).click();
-  await expect(specimen.locator('[data-theme]')).toHaveAttribute('data-theme', 'board');
+  await specimen.getByRole('radio', { name: 'Dark', exact: true }).click();
+  await expect(specimen.locator('[data-theme]')).toHaveAttribute('data-theme', 'dark');
   await specimen.getByRole('button', { name: 'Increase value' }).click();
   await expect(specimen.getByRole('img', { name: 'Meter at 50 percent' })).toBeVisible();
   await specimen.getByRole('button', { name: 'Reset value' }).click();
   await expect(specimen.getByRole('img', { name: 'Meter at 40 percent' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 1, name: 'Designkit' })).toBeVisible();
+});
+
+test('Designkit configures the whole website, persists, and resets', async ({ page }) => {
+  const { readFile } = await import('node:fs/promises');
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Customize website', exact: true }).click();
+  const editor = page.getByRole('dialog', { name: 'Shape this website.' });
+  await expect(editor).toBeVisible();
+  await editor.getByRole('button', { name: 'Light', exact: true }).click();
+  await editor.getByRole('button', { name: 'Apply Clay & Ink palette' }).click();
+  await editor.getByLabel('Primary hex', { exact: true }).fill('#123456');
+  await editor.getByLabel('Background hex', { exact: true }).fill('#FAFAFA');
+  await editor.getByLabel('Border hex', { exact: true }).fill('#445566');
+  await editor.getByLabel('Body font').selectOption("Georgia, 'Times New Roman', serif");
+  await editor.getByLabel('Display font').selectOption('system-ui, Arial, sans-serif');
+  await editor.getByLabel('Corner radius').press('End');
+  for (let step = 0; step < 4; step++) await editor.getByLabel('Corner radius').press('ArrowLeft');
+  await editor.getByLabel('Spacing scale').press('End');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 250, 250)');
+  await expect(page.locator('body')).toHaveCSS('font-family', /Georgia/);
+  await expect(page.locator('body > #root header').first()).toHaveCSS(
+    'border-bottom-color',
+    'rgb(68, 85, 102)',
+  );
+  await expect(page.locator('main')).toHaveCSS('padding-left', '36px');
+  await expect(page.locator('#built li').first()).toHaveCSS('border-radius', '20px');
+  await editor.getByText('Import or export', { exact: true }).click();
+  const downloadEvent = page.waitForEvent('download');
+  await editor.getByRole('button', { name: 'Download JSON', exact: true }).click();
+  const download = await downloadEvent;
+  const exported = JSON.parse(await readFile((await download.path())!, 'utf8'));
+  expect(exported.light.primary).toBe('#123456');
+  expect(exported.radii.medium).toBe(20);
+  await page.keyboard.press('Escape');
+  await expect(editor).not.toBeVisible();
+  await expect(page.getByRole('button', { name: 'Customize website', exact: true })).toBeFocused();
+  await page
+    .getByRole('navigation', { name: 'Sections' })
+    .getByRole('link', { name: 'Guide' })
+    .click();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 250, 250)');
+  await page.reload();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 250, 250)');
+  await page.getByRole('button', { name: 'Customize website', exact: true }).click();
+  await expect(editor.getByLabel('Primary hex', { exact: true })).toHaveValue('#123456');
+  await editor.getByText('Import or export', { exact: true }).click();
+  await editor
+    .getByLabel('Import design tokens', { exact: true })
+    .setInputFiles({
+      name: 'invalid.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(
+        JSON.stringify({ ...exported, light: { ...exported.light, background: 'invalid' } }),
+      ),
+    });
+  await expect(editor.getByRole('status')).toContainText('Could not import');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 250, 250)');
+  await editor.getByRole('button', { name: 'Reset preview' }).click();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(242, 238, 229)');
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('montymi.website-design.v1')))
+    .toBeNull();
+  await editor
+    .getByLabel('Import design tokens', { exact: true })
+    .setInputFiles({
+      name: 'design.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(exported)),
+    });
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 250, 250)');
+});
+
+test('website design respects system themes until an explicit choice, and reset restores that behavior', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/about');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(18, 20, 17)');
+  await page.getByRole('button', { name: 'Customize website', exact: true }).click();
+  const editor = page.getByRole('dialog', { name: 'Shape this website.' });
+  await editor.getByRole('button', { name: 'Light', exact: true }).click();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(242, 238, 229)');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(242, 238, 229)');
+  await editor.getByText('Import or export', { exact: true }).click();
+  await editor.getByRole('button', { name: 'Reset preview' }).click();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(18, 20, 17)');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(242, 238, 229)');
 });
 
 test('the project introduction opens the documented Sesh lineage on the map', async ({ page }) => {

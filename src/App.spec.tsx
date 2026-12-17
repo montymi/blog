@@ -458,7 +458,13 @@ test.each(['langkit', 'coachkit', 'designkit'])(
   (slug) => {
     at(`/projects/${slug}`);
     expect(
-      screen.getByText(slug === 'langkit' ? 'Library · v0.5.1' : 'Library · v0.1.0'),
+      screen.getByText(
+        slug === 'langkit'
+          ? 'Library · v0.5.1'
+          : slug === 'designkit'
+            ? 'Library · v0.2.0'
+            : 'Library · v0.1.0',
+      ),
     ).toBeInTheDocument();
     expect(screen.getByText('In use')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Code on GitHub' })).toHaveAttribute(

@@ -369,7 +369,7 @@
     "from": "project:designkit",
     "to": "project:blog",
     "relation": "supplies",
-    "label": "provides the live component specimen for"
+    "label": "provides the configurator and components for"
   },
   {
     "from": "project:next-template",

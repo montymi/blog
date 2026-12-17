@@ -1,11 +1,12 @@
 import type { Config } from 'tailwindcss';
+import defaultTheme from 'tailwindcss/defaultTheme';
 
 /**
  * The montymi design system's tokens under the same semantic names
  * chef.montymi.com uses. Values live in src/styles/index.css (`:root`, light
  * Chalk and dark Board, as RGB so opacity modifiers like `bg-ink/10` work);
- * components use these names, never hex. Square-shouldered: 2px small, 4px
- * everything else, full only for dots.
+ * components use these names, never hex. Designkit supplies the editable font,
+ * spacing, and corner variables across all routes; dots keep their circular shape.
  */
 const token = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
@@ -17,9 +18,26 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      spacing: {
+        ...Object.fromEntries(
+          Object.entries(defaultTheme.spacing).map(([key, value]) => [
+            key,
+            `calc(${value} * var(--spacing-scale, 1))`,
+          ]),
+        ),
+        '1': 'var(--space-1, 4px)',
+        '2': 'var(--space-2, 8px)',
+        '3': 'var(--space-3, 12px)',
+        '4': 'var(--space-4, 16px)',
+        '6': 'var(--space-5, 24px)',
+        '8': 'var(--space-6, 32px)',
+        '12': 'var(--space-7, 48px)',
+        '16': 'var(--space-8, 64px)',
+        '24': 'var(--space-9, 96px)',
+      },
       fontFamily: {
-        sans: ['"IBM Plex Sans"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
-        display: ['Newsreader', '"Iowan Old Style"', 'Georgia', 'serif'],
+        sans: ['var(--font-body, "IBM Plex Sans", Arial, sans-serif)'],
+        display: ['var(--font-display, Newsreader, Georgia, serif)'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', '"SF Mono"', 'Menlo', 'monospace'],
       },
       colors: {
@@ -49,7 +67,13 @@ const config: Config = {
         cap: token('cap'),
         dawn: token('dawn'),
       },
-      borderRadius: { sm: '2px', DEFAULT: '4px', md: '4px', lg: '4px', xl: '4px' },
+      borderRadius: {
+        sm: 'var(--radius-small, 2px)',
+        DEFAULT: 'var(--radius-medium, 4px)',
+        md: 'var(--radius-medium, 4px)',
+        lg: 'var(--radius-large, 4px)',
+        xl: 'var(--radius-large, 4px)',
+      },
       maxWidth: { prose: '65ch' },
     },
   },

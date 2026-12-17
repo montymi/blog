@@ -1,7 +1,7 @@
 {
   "title": "Designkit",
   "kind": "episode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "published",
   "description": "The design system and next-template configurator: typography, semantic colors, reusable interface components, and visual controls for shaping a website.",
   "released": "2026-12-13",
@@ -12,25 +12,25 @@
   "role": "library",
   "intro": {
     "audience": "For people shaping a website’s design, and developers building interfaces from shared components.",
-    "access": "Use the public next-template configurator to explore the design. The React 18 / Tailwind 3 component package is public too; creating a configured fork uses GitHub sign-in when enabled.",
+    "access": "Customize this whole website with Designkit, without an account. The reusable package supports React 18 and 19; next-template adds artwork, site exports, and GitHub fork creation.",
     "steps": [
       {
         "title": "Configure",
-        "body": "Use next-template to choose colors, typography, spacing, and corner radii."
+        "body": "Open Customize website from any page to choose light and dark colors, typography, spacing, and corner radii."
       },
       {
         "title": "Preview",
-        "body": "See the design across real components in light and dark themes."
+        "body": "See the navigation, pages, cards, and project map respond together in light and dark themes."
       },
       {
         "title": "Keep the design",
-        "body": "Export the configuration or carry it into a GitHub fork when the hosted integration is enabled."
+        "body": "Your design stays in this browser. Download JSON to use it in next-template or another Designkit app."
       }
     ],
     "example": {
       "text": "Choose a palette → adjust the design → keep the configuration",
-      "label": "Open the design configurator",
-      "href": "https://template.montymi.com"
+      "label": "Try the configurator here",
+      "href": "/projects/designkit#specimen"
     }
   }
 }
