@@ -23,7 +23,7 @@ export function LanguageExample() {
         <h2 className="font-display text-3xl">A sentence you can inspect.</h2>
         <p className="max-w-prose text-sm text-muted">
           An app describes the words it understands. Its check explains how a sentence was read
-          before a plan is opened. Try a budget that is too small, then correct it.
+          before a plan is opened. See how it explains an invalid budget, then correct the sentence.
         </p>
       </div>
       <label htmlFor={id} className="text-sm font-semibold">
@@ -31,19 +31,23 @@ export function LanguageExample() {
       </label>
       <input
         id={id}
+        aria-describedby={`${id}-budget`}
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         className="focus-ring min-h-11 w-full min-w-0 rounded border border-line-strong bg-surface px-3 py-2 font-mono text-sm text-ink"
         maxLength={500}
         spellCheck={false}
       />
+      <p id={`${id}-budget`} className="text-sm text-muted">
+        Accepted budgets: $5–$1,000. The $4 example shows an error; $40 is a valid budget.
+      </p>
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
           className="btn-secondary"
           onClick={() => setQuery('plan 4 dinners for 2 under $4')}
         >
-          Try a $4 budget
+          See the $4 budget error
         </button>
         <button
           type="button"

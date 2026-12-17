@@ -113,7 +113,7 @@ test('the guide checks a sentence before offering an app handoff', async ({ page
   await page.goto('/how-it-works');
   const demo = page.getByRole('region', { name: 'Try a checked sentence' });
   await expect(demo.getByText('LazyGrocer understood:')).toBeVisible();
-  await demo.getByRole('button', { name: 'Try a $4 budget' }).click();
+  await demo.getByRole('button', { name: 'See the $4 budget error' }).click();
   await expect(demo.getByText('Budgets go from $5 to $1000.')).toBeVisible();
   await expect(demo.getByRole('link', { name: 'Open this plan in LazyGrocer →' })).toHaveCount(0);
   await demo.getByRole('button', { name: 'Use a $40 budget' }).click();
