@@ -84,7 +84,7 @@ export function Switchboard() {
           <a
             href="https://styx.montymi.com"
             onClick={() => track('Styx open', { placement: 'homepage' })}
-            className="focus-ring group flex flex-1 flex-col items-start gap-3 rounded-sm"
+            className="focus-ring group flex flex-1 flex-col items-start gap-2 rounded-sm"
           >
             <span className="kicker text-accent">One way in</span>
             <span className="text-[1.1875rem] font-semibold leading-7 group-hover:text-accent">
