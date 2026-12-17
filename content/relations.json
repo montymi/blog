@@ -328,5 +328,53 @@
     "to": "project:designkit",
     "relation": "informed",
     "label": "provided the original interface patterns for"
+  },
+  {
+    "from": "post:practice-evidence-next-step",
+    "to": "project:coachkit",
+    "label": "explores the practice design of",
+    "relation": "discusses"
+  },
+  {
+    "from": "post:practice-evidence-next-step",
+    "to": "project:chess",
+    "label": "explores the practice design of",
+    "relation": "discusses"
+  },
+  {
+    "from": "post:practice-evidence-next-step",
+    "to": "project:zettel",
+    "label": "explores the practice design of",
+    "relation": "discusses"
+  },
+  {
+    "from": "post:practice-evidence-next-step",
+    "to": "project:gymini",
+    "label": "explores the practice design of",
+    "relation": "discusses"
+  },
+  {
+    "from": "post:practice-evidence-next-step",
+    "to": "project:lazygrocer",
+    "label": "explores the practice design of",
+    "relation": "discusses"
+  },
+  {
+    "from": "post:practice-evidence-next-step",
+    "to": "project:designkit",
+    "label": "explores the practice design of",
+    "relation": "discusses"
+  },
+  {
+    "from": "project:designkit",
+    "to": "project:blog",
+    "relation": "supplies",
+    "label": "provides the live component specimen for"
+  },
+  {
+    "from": "project:next-template",
+    "to": "project:designkit",
+    "label": "hosts the configurator for",
+    "relation": "hosts"
   }
 ]

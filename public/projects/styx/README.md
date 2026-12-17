@@ -17,7 +17,7 @@ The [Styx landing page](https://styx.montymi.com) brings app discovery, access r
 - **One way in.** Sign in once with your Google account, and every app you've been let into knows you. Ask to join with the address you'll sign in with; you follow your request on a page of your own, and every request is decided by a person.
 - **Your apps, with your assistant.** [Connect](/projects/mcp) gives Claude and other assistants one way to use the apps, with your identity and your permissions.
 - **Apps of your own.** Members can publish an app here. Before anyone uses it, they can check its sign-in turns away people they haven't approved; after that, they choose who gets in and can remove anyone at any time. Published apps sign people in on their own instance, so they never learn which other apps a member uses.
-- **Your own network, if you'd rather.** Anyone can run their own version and, if we both agree, join as equals. Neither of us is in charge of the other.
+- **Your own network, if you'd rather.** An operator can run a separate network and join another by mutual agreement. Each keeps authority over its own apps.
 
 ## How it's built
 

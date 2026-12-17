@@ -120,11 +120,31 @@
   {
     "id": "system-exploration",
     "name": "Working with documentation",
-    "items": ["project:docs", "project:styx", "project:blog"]
+    "items": [
+      "project:docs",
+      "project:styx",
+      "project:blog"
+    ]
   },
   {
     "id": "shared-design",
     "name": "Shared interface design",
-    "items": ["project:designkit", "project:zettel", "project:chess", "project:gymini"]
+    "items": [
+      "project:designkit",
+      "project:zettel",
+      "project:chess",
+      "project:gymini"
+    ]
+  },
+  {
+    "name": "Practice and coaching",
+    "items": [
+      "post:practice-evidence-next-step",
+      "project:coachkit",
+      "project:chess",
+      "project:zettel",
+      "project:gymini",
+      "project:lazygrocer"
+    ]
   }
 ]

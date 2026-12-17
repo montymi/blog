@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 
 import { projectCategory, projectVersion, type Project } from '@/content';
 import { formatDate } from '@/lib/dates';
@@ -8,6 +8,8 @@ import { ConnectedWork } from './ConnectedWork';
 import { ProjectIntro } from './ProjectIntro';
 import { ShareLink } from './ShareLink';
 import { track } from '@vercel/analytics';
+
+const DesignkitSpecimen = lazy(() => import('./DesignkitSpecimen'));
 
 /** Status as a word in a mono badge, never colour alone. */
 export function ProjectStatus({
@@ -92,6 +94,11 @@ export function ProjectDetails({
         </header>
       )}
       <ProjectIntro project={project} embedded={embedded} />
+      {project.slug === 'designkit' && (
+        <Suspense fallback={<p role="status">Loading the design specimen…</p>}>
+          <DesignkitSpecimen embedded={embedded} />
+        </Suspense>
+      )}
       <dl
         className={`grid grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line ${
           embedded ? '' : 'sm:grid-cols-4'

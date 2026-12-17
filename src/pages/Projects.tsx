@@ -4,6 +4,7 @@ import { Connections } from '@/components/Connections';
 import { ProjectDetails, ProjectStatus } from '@/components/ProjectDetails';
 import { Kicker, Meta, PageHeader } from '@/components/ui';
 import { ShareLink } from '@/components/ShareLink';
+import { ProjectLineage } from '@/components/ProjectLineage';
 import { formatDate } from '@/lib/dates';
 import { projectBySlug, projectCategory, projects, projectVersion } from '@/content';
 
@@ -41,6 +42,7 @@ export function Projects() {
         tools, and singles are small pieces.
       </PageHeader>
 
+      <ProjectLineage />
       <Connections
         key={exploration}
         queryText={exploration}

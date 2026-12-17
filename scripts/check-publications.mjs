@@ -67,6 +67,7 @@ test('the sitemap only indexes real local pages, and /join retains its access fo
     .document;
   const urls = [...sitemap.querySelectorAll('loc')].map((node) => node.textContent);
   assert.ok(urls.includes(canonical('/projects/docs')));
+  assert.ok(urls.includes(canonical('/how-it-works')));
   assert.ok(!urls.some((url) => url.includes('ariadne')));
   assert.ok(urls.includes(canonical('/writing/styx')));
   assert.ok(
@@ -82,4 +83,13 @@ test('the sitemap only indexes real local pages, and /join retains its access fo
   assert.match(read('robots.txt'), /Sitemap: https:\/\/www\.montymi\.com\/sitemap\.xml/);
   const joinRoute = routes.find((route) => route.src && new RegExp(route.src).test('/join'));
   assert.equal(joinRoute.headers.Location, 'https://charon.montymi.com/request');
+});
+
+test('the guide and coaching essay have shareable metadata in their HTTP documents', () => {
+  const guide = new JSDOM(read('how-it-works.html')).window.document;
+  assert.equal(guide.title, 'How the apps work together · montymi');
+  assert.equal(guide.querySelector('link[rel="canonical"]').href, canonical('/how-it-works'));
+  const essay = new JSDOM(read('writing/practice-evidence-next-step.html')).window.document;
+  assert.equal(essay.title, 'Practice, evidence, next step · montymi');
+  assert.equal(essay.querySelector('meta[property="og:type"]').content, 'article');
 });

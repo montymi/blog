@@ -8,6 +8,7 @@ import { Logo } from './Mark';
 import { LastShipped } from './ui';
 
 const SECTIONS = [
+  { to: '/how-it-works', label: 'Guide' },
   { to: '/writing', label: 'Writing' },
   { to: '/projects', label: 'Projects' },
   { to: '/about', label: 'About' },

@@ -3,34 +3,34 @@
   "kind": "episode",
   "version": "0.1.0",
   "status": "published",
-  "description": "The shared design system for React and Tailwind apps: semantic colors, typography, components, and a common vocabulary for interfaces.",
+  "description": "The design system and next-template configurator: typography, semantic colors, reusable interface components, and visual controls for shaping a website.",
   "released": "2026-12-13",
   "releaseLabel": "Started",
-  "updated": "2026-12-13",
+  "updated": "2026-12-17",
   "github": "https://github.com/montymi/kits/tree/main/designkit",
   "readme": "/projects/designkit/README.md",
   "role": "library",
   "intro": {
-    "audience": "For developers building a React 18 and Tailwind 3 interface that fits the montymi apps.",
-    "access": "The source and release artifacts are public. No Styx account is needed to read or install the kit.",
+    "audience": "For people shaping a website’s design, and developers building interfaces from shared components.",
+    "access": "Use the public next-template configurator to explore the design. The React 18 / Tailwind 3 component package is public too; creating a configured fork uses GitHub sign-in when enabled.",
     "steps": [
       {
-        "title": "Install a release",
-        "body": "Use the release tarball and verify its integrity hash."
+        "title": "Configure",
+        "body": "Use next-template to choose colors, typography, spacing, and corner radii."
       },
       {
-        "title": "Load the foundations",
-        "body": "Add the Tailwind preset, semantic color tokens, and fonts."
+        "title": "Preview",
+        "body": "See the design across real components in light and dark themes."
       },
       {
-        "title": "Build the screen",
-        "body": "Compose the shared buttons, sheets, meters, and other components."
+        "title": "Keep the design",
+        "body": "Export the configuration or carry it into a GitHub fork when the hosted integration is enabled."
       }
     ],
     "example": {
-      "text": "import { Button, Meter } from '@montymi/designkit';",
-      "label": "Read the setup guide",
-      "href": "https://github.com/montymi/kits/tree/main/designkit"
+      "text": "Choose a palette → adjust the design → keep the configuration",
+      "label": "Open the design configurator",
+      "href": "https://template.montymi.com"
     }
   }
 }

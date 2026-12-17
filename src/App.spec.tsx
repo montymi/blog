@@ -423,7 +423,9 @@ test('the homepage presents reusable foundations alongside the apps', () => {
     '/projects/cleardocs',
   );
   // next-template has earned a place under Built, on the Switchboard, not on this shelf.
-  expect(foundations.queryByRole('link', { name: /next-template/ })).not.toBeInTheDocument();
+  expect(foundations.getAllByRole('link').map((link) => link.getAttribute('href'))).not.toContain(
+    '/projects/next-template',
+  );
   expect(foundations.getByText('Documentation · v0.1.0')).toBeInTheDocument();
 });
 
@@ -490,9 +492,9 @@ test.each(['chess', 'styx', 'mcp'])(
 test('home cards name the actual publication of external writing', () => {
   at('/');
   const written = within(screen.getByRole('region', { name: 'Written' }));
-  const chess = written.getByRole('link', { name: /Blitzy’s Blitz: Adventures in Chess/ });
-  expect(within(chess).getByText(/· Blitzy/)).toBeInTheDocument();
-  expect(within(chess).queryByText(/Substack/)).not.toBeInTheDocument();
+  const local = written.getByRole('link', { name: /Practice, evidence, next step/ });
+  expect(local).toHaveAttribute('href', '/writing/practice-evidence-next-step');
+  expect(within(local).queryByText(/Substack|Blitzy/)).not.toBeInTheDocument();
   const preseason = written.getByRole('link', { name: /Preseason/ });
   expect(within(preseason).getByText(/· Substack/)).toBeInTheDocument();
 });

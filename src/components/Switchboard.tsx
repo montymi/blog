@@ -91,8 +91,8 @@ export function Switchboard() {
               Styx
             </span>
             <span className="text-sm text-muted">
-              Discover the apps, request access, and open the ones you use. One sign-in, with an
-              optional connection for your assistant.
+              Discover apps, request access, and connect your assistant. Members can publish apps of
+              their own and choose who gets in.
             </span>
             <span className="mt-auto pt-2 text-sm font-semibold text-accent">Explore Styx →</span>
           </a>

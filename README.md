@@ -9,7 +9,7 @@
 
 <div align="center">
   <h1>montymi.com</h1>
-  <p>I build software to reduce the distance between intention and execution.</p>
+  <p>Useful apps, directly or through an assistant.</p>
   <a href="https://montymi.com"><strong>Visit the site</strong></a>
   &middot;
   <a href="https://github.com/montymi/blog/issues/new?labels=bug">Report Bug</a>
@@ -37,9 +37,10 @@
 
 ## About The Project
 
-Montymi is Michael Montanaro's exploration of how we build software, how we interact with it,
-and how it interacts with itself. A growing collection of applications, ideas, and the
-infrastructure that connects them.
+This website brings together a network of useful apps. Each explores how software can make
+an intention easier to carry out. Small languages, shared foundations, and one sign-in
+connect the work. The [guide](https://www.montymi.com/how-it-works) demonstrates those choices
+with a live sentence check and a training journey.
 
 Each app on `*.montymi.com` (LazyGrocer, Chess, Zettel,
 Gymini, Sesh, Docs, Template) publishes a small manifest at `/.well-known/montymi.json`, the **montymi contract**. The
@@ -107,6 +108,14 @@ Graph relationships record integrations and project history separately. Use `evo
 a predecessor and successor, and `informed` when a design approach carries into another project.
 These appear as "Grew from" and "Influenced by"; they do not count as runtime dependencies.
 Shared subjects remain contextual connections, and carry less weight in the map's layout.
+
+### Demonstrating the system
+
+`/how-it-works` offers a live, read-only LazyGrocer sentence check and an illustrated Gymini
+journey. The training journey records no workouts. `/projects/designkit#specimen` renders
+components from the pinned public Designkit release; its theme and component values are local
+to that specimen. The Projects introduction follows documented history from sesh-cli to Sesh
+and Zettel before opening the relationship map.
 
 ### Sharing and discovery
 

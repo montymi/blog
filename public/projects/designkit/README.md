@@ -1,6 +1,18 @@
 # Designkit
 
-The montymi design system, packaged for React 18 and Tailwind 3: semantic color tokens, a Tailwind preset, and shared interface components.
+Designkit is the design system and the [next-template configurator](/projects/next-template). It covers the visual language of a website and the controls for adapting it: typography, semantic colors, spacing, corners, and interface components.
+
+## Configure a website
+
+[Open the design configurator](https://template.montymi.com). Choose **Customize UI**, adjust the light and dark palettes, fonts, spacing, and radii, and preview the result across the starter. Export the configuration or, when the hosted GitHub integration is enabled, create a fork that retains it. The configurator lives in the public [next-template repository](https://github.com/montymi/next-template).
+
+## How it relates to Coachkit
+
+[Coachkit](/projects/coachkit) is the coaching system: practice plans, review schedules, training blocks, reminders, and feedback. Its screens use Designkit's interface components. Designkit defines and configures the presentation; Coachkit decides how practice is organized and reviewed.
+
+## Use the component package
+
+The reusable `@montymi/designkit` package targets React 18 and Tailwind 3. The next-template starter has its own implementation and configuration format; use its setup guide for that workflow.
 
 ## Start a screen
 

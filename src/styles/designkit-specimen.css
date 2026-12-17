@@ -1,0 +1,43 @@
+/* The real kit components with the website's two palettes, scoped to this specimen. */
+.designkit-specimen {
+  --c-surface: 242 238 229;
+  --c-raised: 250 248 243;
+  --c-inset: 231 226 214;
+  --c-line: 207 200 184;
+  --c-line-strong: 140 135 122;
+  --c-ink: 22 24 20;
+  --c-ink-soft: 45 48 40;
+  --c-muted: 90 92 85;
+  --c-accent: 30 74 54;
+  --c-accent-soft: 39 91 66;
+  --c-on-accent: 242 238 229;
+  --c-good: 30 74 54;
+  --c-bad: 184 58 34;
+  --c-on-bad: 255 247 242;
+  --c-warn: 233 196 106;
+  color-scheme: light;
+}
+
+.designkit-specimen[data-theme='board'] {
+  --c-surface: 18 20 17;
+  --c-raised: 27 30 26;
+  --c-inset: 12 14 11;
+  --c-line: 46 50 44;
+  --c-line-strong: 107 111 102;
+  --c-ink: 237 233 223;
+  --c-ink-soft: 211 207 196;
+  --c-muted: 163 163 152;
+  --c-accent: 127 196 160;
+  --c-accent-soft: 169 217 190;
+  --c-on-accent: 12 26 19;
+  --c-good: 127 196 160;
+  --c-bad: 240 138 108;
+  --c-on-bad: 26 11 6;
+  --c-warn: 217 180 90;
+  color-scheme: dark;
+}
+
+.designkit-specimen .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

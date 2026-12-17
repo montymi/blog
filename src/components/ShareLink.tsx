@@ -13,7 +13,8 @@ export function ShareLink({ path, label = 'Copy link' }: { path: string; label?:
       await navigator.clipboard.writeText(url);
       setResult({ url, status: 'copied' });
       // Do not send query text, selected notes, or other URL parameters to analytics.
-      track('Share link', { page: new URL(url).pathname });
+      const path = new URL(url).pathname;
+      track('Share link', { page: path.startsWith('/q/') ? '/q' : path });
     } catch {
       setResult({ url, status: 'failed' });
     }

@@ -47,13 +47,24 @@ function Home() {
               </h1>
               <p className="max-w-[28rem] font-display text-xl leading-7">{site.line}</p>
               <p className="max-w-[28rem] text-[1.0625rem] text-muted">
-                I am interested in how we build software, how we interact with it, and how it
-                interacts with itself.
+                This website brings together a network of useful apps. Each explores how software
+                can make an intention easier to carry out.
               </p>
               <p className="max-w-[28rem] text-[1.0625rem] text-muted">
-                Montymi is the byproduct of that curiosity. A growing collection of applications,
-                ideas, and the infrastructure that connects them.
+                Plan a week, practise a skill, or turn notes into a project. Small languages, shared
+                foundations, and one sign-in connect the work.
               </p>
+              <nav aria-label="Start exploring" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <a href="#built" className="link">
+                  Use an app →
+                </a>
+                <a href="#foundations-title" className="link">
+                  Build with the kits →
+                </a>
+                <Link to="/how-it-works" className="link">
+                  See how it works →
+                </Link>
+              </nav>
             </div>
             <Command />
           </div>
@@ -61,36 +72,38 @@ function Home() {
         </header>
       </Band>
 
-      <Part title="Built" more={<p className="kicker">Live status, checked every minute</p>}>
-        <Switchboard />
-        <section
-          aria-labelledby="foundations-title"
-          className="flex flex-col gap-4 border-t border-line pt-6"
-        >
-          <div className="flex flex-col gap-2">
-            <p className="kicker">Built to be reused</p>
-            <h3 id="foundations-title" className="font-display text-2xl">
-              Shared foundations
-            </h3>
-          </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {projects.filter(isFoundation).map((project) => (
-              <li key={project.slug}>
-                <Link
-                  to={`/projects/${project.slug}`}
-                  className="focus-ring flex h-full flex-col gap-2 rounded border border-line bg-raised p-4 hover:border-line-strong"
-                >
-                  <span className="kicker">
-                    {projectCategory(project)} · {projectVersion(project)}
-                  </span>
-                  <span className="text-lg font-semibold">{project.title} →</span>
-                  <span className="text-sm text-muted">{project.description}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </Part>
+      <div id="built" className="scroll-mt-6">
+        <Part title="Built" more={<p className="kicker">Live app status</p>}>
+          <Switchboard />
+          <section
+            aria-labelledby="foundations-title"
+            className="flex flex-col gap-4 border-t border-line pt-6"
+          >
+            <div className="flex flex-col gap-2">
+              <p className="kicker">Built to be reused</p>
+              <h3 id="foundations-title" className="font-display text-2xl">
+                Shared foundations
+              </h3>
+            </div>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {projects.filter(isFoundation).map((project) => (
+                <li key={project.slug}>
+                  <Link
+                    to={`/projects/${project.slug}`}
+                    className="focus-ring flex h-full flex-col gap-2 rounded border border-line bg-raised p-4 hover:border-line-strong"
+                  >
+                    <span className="kicker">
+                      {projectCategory(project)} · {projectVersion(project)}
+                    </span>
+                    <span className="text-lg font-semibold">{project.title} →</span>
+                    <span className="text-sm text-muted">{project.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Part>
+      </div>
 
       <Part
         title="Written"

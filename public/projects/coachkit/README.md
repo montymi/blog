@@ -2,6 +2,10 @@
 
 A coach for any skill. An app supplies a domain that knows what the learner did and what went wrong; Coachkit decides what to practise, when each item comes back, and whether a block of training worked.
 
+## Coaching built on the design system
+
+Coachkit is the coaching system. [Designkit](/projects/designkit) is the design system and the next-template configurator. Coachkit uses its general interface components to present domain-specific practice plans and feedback.
+
 ## What it does
 
 Build daily practice plans from performance and review evidence. Schedule practice with spaced repetition, propose a focus, run training blocks, and track progress, daily goals, and streaks.

@@ -108,3 +108,50 @@ test('a post has its own address, and the old blog address finds it', async ({ p
   await page.goto('/blog');
   await expect(page).toHaveURL(/\/writing$/);
 });
+
+test('the guide checks a sentence before offering an app handoff', async ({ page }) => {
+  await page.goto('/how-it-works');
+  const demo = page.getByRole('region', { name: 'Try a checked sentence' });
+  await expect(demo.getByText('LazyGrocer understood:')).toBeVisible();
+  await demo.getByRole('button', { name: 'Try a $4 budget' }).click();
+  await expect(demo.getByText('Budgets go from $5 to $1000.')).toBeVisible();
+  await expect(demo.getByRole('link', { name: 'Open this plan in LazyGrocer →' })).toHaveCount(0);
+  await demo.getByRole('button', { name: 'Use a $40 budget' }).click();
+  await expect(demo.getByRole('link', { name: 'Open this plan in LazyGrocer →' })).toHaveAttribute(
+    'href',
+    'https://chef.montymi.com/week?q=plan%204%20dinners%20for%202%20under%20%2440',
+  );
+  const journey = page.getByRole('region', { name: 'A training week across the apps' });
+  await journey.getByRole('button', { name: '5. Adapt' }).click();
+  await expect(
+    journey.getByRole('heading', { name: 'Let the next session follow the evidence.' }),
+  ).toBeVisible();
+  await expect(journey.getByRole('button', { name: 'Next step →' })).toBeDisabled();
+  await journey.getByRole('button', { name: '← Previous step' }).click();
+  await expect(journey.getByText('log goblet-squat 3x8 @ 20 kg rir 2')).toBeVisible();
+});
+
+test('the Designkit specimen changes its own theme and component values', async ({ page }) => {
+  await page.goto('/projects/designkit#specimen');
+  const specimen = page.getByRole('region', { name: 'Interactive Designkit specimen' });
+  await expect(specimen.getByRole('img', { name: 'Meter at 40 percent' })).toBeVisible();
+  await specimen.getByRole('radio', { name: 'Board · dark' }).click();
+  await expect(specimen.locator('[data-theme]')).toHaveAttribute('data-theme', 'board');
+  await specimen.getByRole('button', { name: 'Increase value' }).click();
+  await expect(specimen.getByRole('img', { name: 'Meter at 50 percent' })).toBeVisible();
+  await specimen.getByRole('button', { name: 'Reset value' }).click();
+  await expect(specimen.getByRole('img', { name: 'Meter at 40 percent' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Designkit' })).toBeVisible();
+});
+
+test('the project introduction opens the documented Sesh lineage on the map', async ({ page }) => {
+  await page.goto('/projects');
+  const lineage = page.getByRole('region', { name: 'How an idea grows across projects' });
+  await expect(lineage.getByRole('link', { name: 'Sesh →', exact: true })).toHaveAttribute(
+    'href',
+    '/projects/sesh',
+  );
+  await lineage.getByRole('link', { name: 'Follow this path on the map →' }).click();
+  await expect(page).toHaveURL(/explore=path%20from%20sesh-cli%20to%20Zettel#connections/);
+  await expect(page.getByText('Connection path', { exact: true })).toBeVisible();
+});

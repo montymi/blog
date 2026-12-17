@@ -10,7 +10,11 @@ import type { Config } from 'tailwindcss';
 const token = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`;
 
 const config: Config = {
-  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  content: [
+    './index.html',
+    './src/**/*.{ts,tsx}',
+    './node_modules/@montymi/designkit/src/**/*.{ts,tsx}',
+  ],
   theme: {
     extend: {
       fontFamily: {
@@ -28,6 +32,11 @@ const config: Config = {
         ink: token('ink'),
         muted: token('muted'),
         accent: token('accent'),
+        'accent-soft': token('accent-soft'),
+        'ink-soft': token('ink-soft'),
+        good: token('good'),
+        warn: token('warn'),
+        time: token('time'),
         'on-accent': token('on-accent'),
         bad: token('bad'),
         'on-bad': token('on-bad'),

@@ -5,11 +5,11 @@ export const site = {
   name: 'montymi',
   url: 'https://www.montymi.com',
   owner: 'Michael Montanaro',
-  line: 'I build software to reduce the distance between intention and execution.',
+  line: 'Useful apps, directly or through an assistant.',
   prompt: 'what connects these projects?',
   interaction: 'Software should be as easy to converse with as it is to use.',
   description:
-    'Montymi is Michael Montanaro’s exploration of software, language, and how independent applications work together. Applications, ideas, and the infrastructure that connects them.',
+    'A network of useful apps, used directly or through an assistant. Explore how software can make an intention easier to carry out.',
   github: 'montymi',
 };
 

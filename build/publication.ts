@@ -68,6 +68,13 @@ export const publicationPages: Page[] = [
     kind: 'Collection',
   },
   { path: '/about', title: 'About', description: site.description, kind: 'About' },
+  {
+    path: '/how-it-works',
+    title: 'How the apps work together',
+    description:
+      'Try a checked sentence, follow a training week, and explore the sign-in, coaching, and reusable design behind the apps.',
+    kind: 'Guide',
+  },
   ...projects,
   ...writing.filter((post) => !post.external),
 ];
