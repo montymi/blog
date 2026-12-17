@@ -20,7 +20,7 @@ function About() {
           {site.line}
         </p>
         <p className="max-w-lg text-base leading-7 text-muted">
-          Computer engineer, teacher, and former Division I athlete. My work moves between
+          Computer engineer, teacher, and former Division I athlete. The work moves between
           engineering, customers, and the people who use what we build.
         </p>
       </header>
@@ -34,7 +34,7 @@ function About() {
           <p className="text-muted">Helping enterprise engineering teams move faster</p>
         </div>
         <nav
-          aria-label="Explore my work"
+          aria-label="Explore the work"
           className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm"
         >
           <Link

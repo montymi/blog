@@ -1,0 +1,12 @@
+{
+  "montymi": 1,
+  "id": "docs",
+  "name": "Docs",
+  "about": "Write and preview Markdown, LaTeX, and Mermaid, then check the document and its links. Preview as a guest; sign in to keep your documents.",
+  "url": "https://docs.montymi.com",
+  "health": "https://docs.montymi.com/health",
+  "repo": "montymi/docs",
+  "assistant": {
+    "mcp": "https://connect.montymi.com/mcp"
+  }
+}

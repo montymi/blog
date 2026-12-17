@@ -10,5 +10,28 @@
   "live": "https://gym.montymi.com",
   "github": "https://github.com/montymi/gymini",
   "sourcePrivate": true,
-  "readme": "/projects/gymini/README.md"
+  "readme": "/projects/gymini/README.md",
+  "intro": {
+    "audience": "For people fitting consistent training around their goals, equipment, and available time.",
+    "access": "You can check a training sentence here. Saving programs, logging sessions, and coaching require Gymini access through Styx.",
+    "steps": [
+      {
+        "title": "Plan",
+        "body": "Choose a goal, schedule, equipment, and session length."
+      },
+      {
+        "title": "Train and log",
+        "body": "Record sets, reps, weights, and how the session felt."
+      },
+      {
+        "title": "Adapt",
+        "body": "Let the next session follow your progress, limits, and time away."
+      }
+    ],
+    "example": {
+      "text": "exercises for hinge with dumbbells",
+      "label": "Check this question",
+      "href": "/q/exercises%20for%20hinge%20with%20dumbbells"
+    }
+  }
 }

@@ -1,0 +1,38 @@
+{
+  "title": "Docs",
+  "kind": "episode",
+  "version": "d5546cc",
+  "status": "published",
+  "description": "Write and preview Markdown, LaTeX, and Mermaid, then check the document and its links. Preview as a guest; sign in to keep your documents.",
+  "released": "2026-12-12",
+  "releaseLabel": "Started",
+  "updated": "2026-12-14",
+  "github": "https://github.com/montymi/docs",
+  "readme": "/projects/docs/README.md",
+  "live": "https://docs.montymi.com",
+  "sourcePrivate": true,
+  "versionLabel": "Build",
+  "intro": {
+    "audience": "For anyone writing a document that mixes prose, equations, diagrams, and links.",
+    "access": "Guests can use the preview. Sign in with Styx to keep documents; saved work needs access to Docs.",
+    "steps": [
+      {
+        "title": "Write",
+        "body": "Start with Markdown, an equation, or a Mermaid diagram."
+      },
+      {
+        "title": "Preview",
+        "body": "Read the formatted document beside the source."
+      },
+      {
+        "title": "Check",
+        "body": "Validate the formatting and links before sharing the document."
+      }
+    ],
+    "example": {
+      "text": "graph LR\n  Idea --> Draft\n  Draft --> Check\n  Check --> Share",
+      "label": "Try the editor",
+      "href": "https://docs.montymi.com"
+    }
+  }
+}

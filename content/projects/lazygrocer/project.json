@@ -8,5 +8,28 @@
   "updated": "2026-11-16",
   "github": "https://www.github.com/montymi/LazyGrocer",
   "readme": "https://raw.githubusercontent.com/montymi/LazyGrocer/main/README.md",
-  "live": "https://chef.montymi.com"
+  "live": "https://chef.montymi.com",
+  "intro": {
+    "audience": "For people who want a plan for the week and one list to take to the grocery store.",
+    "access": "The blog can check a planning sentence before sign-in. Keeping and using your meal plan requires access to LazyGrocer through Styx.",
+    "steps": [
+      {
+        "title": "Set the week",
+        "body": "Choose how many meals, how many people, and a budget."
+      },
+      {
+        "title": "Plan the meals",
+        "body": "Review the recipes and adjust the plan."
+      },
+      {
+        "title": "Shop once",
+        "body": "Use the combined grocery list instead of collecting ingredients by hand."
+      }
+    ],
+    "example": {
+      "text": "plan 4 dinners for 2 under $40",
+      "label": "Check this plan",
+      "href": "/q/plan%204%20dinners%20for%202%20under%20%2440"
+    }
+  }
 }

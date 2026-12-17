@@ -3,9 +3,9 @@
   "kind": "album",
   "version": "1.0.6",
   "status": "published",
-  "description": "A growing collection of applications, ideas, and the infrastructure that connects them. An exploration of how we build software, interact with it, and let independent systems work together.",
+  "description": "A website bringing together useful apps, small languages, and shared foundations. Explore the work, try a checked sentence, and follow how projects grow from one another.",
   "released": "2024-11-27",
-  "updated": "2025-02-07",
+  "updated": "2026-12-17",
   "github": "https://www.github.com/montymi/blog",
   "readme": "https://raw.githubusercontent.com/montymi/blog/refs/heads/main/README.md"
 }

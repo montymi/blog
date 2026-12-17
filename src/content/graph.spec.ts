@@ -70,12 +70,14 @@ test('queries and neighbor exploration share the same relationships', () => {
   expect(graphQuery('show libraries')?.ids.sort()).toEqual([
     'project:authkit',
     'project:coachkit',
+    'project:designkit',
     'project:langkit',
   ]);
   expect(graphQuery('show foundations')?.ids.sort()).toEqual([
     'project:authkit',
     'project:cleardocs',
     'project:coachkit',
+    'project:designkit',
     'project:langkit',
   ]);
 });
@@ -200,9 +202,10 @@ test('the Sesh history forms a documented path from the CLI to language learning
   expect(path).toEqual(['project:sesh-cli', 'project:sesh', 'project:zettel']);
   expect(pathEdges(path).map((edge) => edge.relation)).toEqual(['evolved-into', 'informed']);
   expect(
-    connectionGroups('project:zettel').find((group) => group.title === 'Influenced by')!.items[0]
-      .node.id,
-  ).toBe('project:sesh');
+    connectionGroups('project:zettel')
+      .find((group) => group.title === 'Influenced by')!
+      .items.map((item) => item.node.id),
+  ).toContain('project:sesh');
 });
 
 test('direct relationships place connected work closer than shared subjects do', () => {

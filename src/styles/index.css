@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Design tokens: the montymi design system (Chalk light, Board dark), the same values
  * chef.montymi.com uses. Components use the semantic names in tailwind.config.ts, never hex.
  * RGB triplets so Tailwind opacity modifiers (`bg-ink/5`) work.
@@ -107,7 +115,7 @@
     @apply focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded border border-transparent px-4 py-2 text-sm font-semibold motion-safe:transition-colors motion-safe:duration-150;
   }
   .btn-primary {
-    @apply btn bg-accent text-on-accent hover:bg-accent/90;
+    @apply btn bg-accent text-on-accent hover:bg-accent-soft;
   }
   .btn-secondary {
     @apply btn border-line-strong text-ink hover:bg-inset;
@@ -204,4 +212,9 @@
   .prose td {
     @apply border border-line px-3 py-2 text-left;
   }
+}
+
+/* The editable focus-ring token follows keyboard focus throughout the website. */
+html[data-design-mode] :focus-visible {
+  outline-color: var(--ring);
 }

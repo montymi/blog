@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { MarginList } from '@/components/MarginList';
 import { ConnectedWork } from '@/components/ConnectedWork';
 import { Kicker, Markdown, Meta, PageHeader } from '@/components/ui';
+import { ShareLink } from '@/components/ShareLink';
 import { formatDate } from '@/lib/dates';
 import { postBySlug, posts, reports } from '@/content';
 
@@ -27,6 +28,9 @@ export function Writing() {
         is listed here too, and opens at its original source.
       </PageHeader>
       <MarginList posts={posts} />
+      <a href="/feed.xml" className="link self-start text-sm">
+        Subscribe via RSS →
+      </a>
       <section id="reports" aria-labelledby="reports-title" className="flex flex-col gap-4">
         <h2 id="reports-title" className="font-display text-3xl">
           Research reports
@@ -77,6 +81,7 @@ export function Post() {
         title={post.title}
       />
       <Markdown>{post.body}</Markdown>
+      <ShareLink path={`/writing/${post.slug}`} label="Copy article link" />
       <ConnectedWork id={`post:${post.slug}`} />
       <nav
         aria-label="More writing"

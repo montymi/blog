@@ -69,3 +69,5 @@ jobs:
           key: ${{ github.sha }}
       - name: Unit tests
         run: npm run test:unit
+      - name: Publication metadata and feeds
+        run: npm run test:publication

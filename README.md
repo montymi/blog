@@ -9,7 +9,7 @@
 
 <div align="center">
   <h1>montymi.com</h1>
-  <p>I build software to reduce the distance between intention and execution.</p>
+  <p>Useful apps, directly or through an assistant.</p>
   <a href="https://montymi.com"><strong>Visit the site</strong></a>
   &middot;
   <a href="https://github.com/montymi/blog/issues/new?labels=bug">Report Bug</a>
@@ -37,15 +37,18 @@
 
 ## About The Project
 
-Montymi is Michael Montanaro's exploration of how we build software, how we interact with it,
-and how it interacts with itself. A growing collection of applications, ideas, and the
-infrastructure that connects them.
+This website brings together a network of useful apps. Each explores how software can make
+an intention easier to carry out. Small languages, shared foundations, and one sign-in
+connect the work. The [guide](https://www.montymi.com/how-it-works) demonstrates those choices
+with a live sentence check and a training journey.
 
 Each app on `*.montymi.com` (LazyGrocer, Chess, Zettel,
-Gymini, Connect) publishes a small manifest at `/.well-known/montymi.json`, the **montymi contract**. The
+Gymini, Sesh, Docs, Template) publishes a small manifest at `/.well-known/montymi.json`, the **montymi contract**. The
 home page reads those manifests to show each app's live status, and its command line sends a
 sentence to an app's language and shows how the app read it, word by word. When an app is down,
 the site falls back to a bundled snapshot of its manifest instead of breaking.
+
+Styx has an editorial entry card that points to its launcher; it is not treated as an app manifest.
 
 Everything else (projects, writing, papers, and how they connect) is plain data in
 [`content/`](content). A small, checked query language lets visitors explore Montymi
@@ -105,6 +108,26 @@ Graph relationships record integrations and project history separately. Use `evo
 a predecessor and successor, and `informed` when a design approach carries into another project.
 These appear as "Grew from" and "Influenced by"; they do not count as runtime dependencies.
 Shared subjects remain contextual connections, and carry less weight in the map's layout.
+
+### Demonstrating the system
+
+`/how-it-works` offers a live, read-only LazyGrocer sentence check and an illustrated Gymini
+journey. The training journey records no workouts. `/projects/designkit#specimen` renders
+components from the pinned public Designkit release; its theme and component values are local
+to that specimen. The Projects introduction follows documented history from sesh-cli to Sesh
+and Zettel before opening the relationship map.
+
+### Sharing and discovery
+
+The production build generates route-specific HTML metadata and 1200 × 630 PNG previews for
+projects and local writing. `build/publication.ts` also emits `/sitemap.xml` and `/feed.xml`;
+external writing stays in the RSS feed at its original URL. Vercel's exact page rewrites run
+before the React fallback, so crawlers see the same title and description as readers.
+
+Project and article pages have copy-link actions. Project kind filters and the homepage board's
+view, theme and selected project live in the URL. Canonical links omit those UI parameters.
+The `intro` field in project JSON supplies the visible audience, workflow, example and access
+information. Keep examples and release facts grounded in the project's source.
 
 ### Moving a page
 

@@ -6,15 +6,18 @@ import { contact, site } from '@/config';
 import { CommandDialog } from './Command';
 import { Logo } from './Mark';
 import { LastShipped } from './ui';
+import { WebsiteDesignProvider } from './WebsiteDesignProvider';
+import { WebsiteConfigurator } from './WebsiteConfigurator';
 
 const SECTIONS = [
+  { to: '/how-it-works', label: 'Guide' },
   { to: '/writing', label: 'Writing' },
   { to: '/projects', label: 'Projects' },
   { to: '/about', label: 'About' },
 ];
 
 /** Every page: the name and four sections on top, contact and the last commit below. */
-function Layout() {
+function WebsiteLayout() {
   const { pathname } = useLocation();
   // A new page starts at its top, the way a link to another site would.
   useEffect(() => {
@@ -25,6 +28,7 @@ function Layout() {
   const [asking, setAsking] = useState(false);
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
+      if (document.querySelector('dialog[open]')) return;
       const typing = (event.target as HTMLElement).closest('input, textarea, [contenteditable]');
       if (
         (event.key === '/' && !typing) ||
@@ -97,11 +101,14 @@ function Layout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-line">
+      <footer className="border-t border-line pb-20">
         <div className="mx-auto grid max-w-3xl gap-8 px-4 py-10 sm:grid-cols-[1fr_18rem] sm:px-6">
           <div className="flex flex-col gap-3">
             <Logo className="font-display text-[2rem] font-medium tracking-[-0.01em]" />
             <p className="kicker">Say hello</p>
+            <a href="/feed.xml" className="link self-start text-sm">
+              Subscribe to writing via RSS
+            </a>
             <ul className="-mx-2 flex flex-wrap">
               <li>
                 <a
@@ -123,9 +130,16 @@ function Layout() {
           <LastShipped />
         </div>
       </footer>
+      <WebsiteConfigurator />
       <CommandDialog open={asking} onClose={() => setAsking(false)} />
     </div>
   );
 }
 
-export default Layout;
+export default function Layout() {
+  return (
+    <WebsiteDesignProvider>
+      <WebsiteLayout />
+    </WebsiteDesignProvider>
+  );
+}

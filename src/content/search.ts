@@ -5,6 +5,21 @@ import { activities, papers, postHref, posts, projects, projectVersion } from '.
 
 /** Everything the command line can find, in one list. */
 export const searchIndex: Searchable[] = [
+  {
+    label: 'How the apps work together',
+    kind: 'Page',
+    href: '/how-it-works',
+    detail: 'A checked sentence, a training week, and the network behind the apps',
+    text: 'guide walkthrough languages coaching practice sign in publish network',
+  },
+  {
+    label: 'Explore Styx',
+    kind: 'Page',
+    href: 'https://styx.montymi.com',
+    away: true,
+    detail: 'Discover apps, request access, and connect your assistant',
+    text: 'styx sign in launcher network join access assistant',
+  },
   ...SNAPSHOTS.map((app) => ({
     label: app.name,
     kind: 'App',

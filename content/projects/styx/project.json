@@ -1,16 +1,39 @@
 {
   "title": "Styx",
   "kind": "album",
-  "version": "a126047",
+  "version": "ce40a7a",
   "status": "published",
-  "description": "One Google sign-in for every montymi app. Each app learns who you are to it, never your email. Members publish apps of their own and pick who gets in, and anyone can run their own network and join as an equal.",
+  "description": "A network for using and sharing apps: one sign-in, access per app, assistants with the same permissions, and member-published apps whose owners choose who gets in.",
   "released": "2026-11-13",
-  "updated": "2026-11-21",
-  "live": "https://montymi.com/join",
+  "updated": "2026-12-17",
+  "live": "https://styx.montymi.com",
   "github": "https://github.com/montymi/charon",
   "sourcePrivate": true,
   "readme": "/projects/styx/README.md",
   "releaseLabel": "Started",
   "versionLabel": "Build",
-  "role": "platform"
+  "role": "platform",
+  "intro": {
+    "audience": "For people who want to use the apps, connect an assistant, or publish an app of their own.",
+    "access": "You can browse the landing page before signing in. Access to individual apps is approved separately; use the Google account you requested access for.",
+    "steps": [
+      {
+        "title": "Discover",
+        "body": "Browse the apps and choose one you want to use."
+      },
+      {
+        "title": "Request access",
+        "body": "Ask for the apps you need and follow your request on its private status page."
+      },
+      {
+        "title": "Make it yours",
+        "body": "Open your apps from the launcher, or connect your assistant with the same permissions."
+      }
+    ],
+    "example": {
+      "text": "One sign-in. Your apps. Your assistant.",
+      "label": "Explore Styx",
+      "href": "https://styx.montymi.com"
+    }
+  }
 }

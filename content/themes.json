@@ -7,7 +7,8 @@
       "project:lazygrocer",
       "project:chess",
       "project:zettel",
-      "project:gymini"
+      "project:gymini",
+      "post:practice-evidence-next-step"
     ]
   },
   {
@@ -51,7 +52,9 @@
       "project:schema-api-testing",
       "project:sesh",
       "project:next-template",
-      "project:coachkit"
+      "project:coachkit",
+      "project:docs",
+      "project:designkit"
     ]
   },
   {

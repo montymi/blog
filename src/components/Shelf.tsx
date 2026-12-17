@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 
 import { papers, posts, projects, projectBySlug, reports } from '@/content';
 import { themes, type Entry, type Kind } from '@/content/themes';
@@ -8,6 +8,7 @@ import { publicationName } from '@/lib/publication';
 
 import { Board } from './Board';
 import { ProjectDetails } from './ProjectDetails';
+import { ShareLink } from './ShareLink';
 
 const KIND_WORD: Record<Kind, string> = {
   project: 'Project',
@@ -102,9 +103,21 @@ function Row({
  * list below shows what's in it. With no theme, the newest few.
  */
 export function Shelf() {
-  const [picked, setPicked] = useState<string | null>(null);
-  const [view, setView] = useState<'recent' | 'projects' | 'writing'>('recent');
-  const [selected, setSelected] = useState<string | null>(null);
+  const [params, setParams] = useSearchParams();
+  const picked = params.get('theme');
+  const view =
+    params.get('view') === 'projects'
+      ? 'projects'
+      : params.get('view') === 'writing'
+        ? 'writing'
+        : 'recent';
+  const selected = params.get('project') ? `/projects/${params.get('project')}` : null;
+  function setSelected(href: string | null) {
+    const next = new URLSearchParams(params);
+    if (href) next.set('project', href.replace('/projects/', ''));
+    else next.delete('project');
+    setParams(next);
+  }
   const details = useRef<HTMLDivElement>(null);
   const project = selected ? projectBySlug(selected.replace('/projects/', '')) : null;
   const theme = themes.find((t) => t.id === picked) ?? null;
@@ -120,9 +133,13 @@ export function Shelf() {
     if (project) details.current?.focus();
   }, [project]);
   function browse(next: typeof view, themeId: string | null = null) {
-    setSelected(null);
-    setView(next);
-    setPicked(themeId);
+    const search = new URLSearchParams(params);
+    search.delete('project');
+    if (next === 'recent') search.delete('view');
+    else search.set('view', next);
+    if (themeId) search.set('theme', themeId);
+    else search.delete('theme');
+    setParams(search);
   }
   const chip = (on: boolean) =>
     `focus-ring min-h-9 rounded-sm border px-3 text-xs font-semibold ${
@@ -189,6 +206,7 @@ export function Shelf() {
             </button>
           ))}
         </div>
+        <ShareLink path={`/${params.size ? `?${params}` : ''}#board`} label="Copy board view" />
         {project ? (
           <div
             ref={details}

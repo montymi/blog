@@ -10,6 +10,7 @@ import { MOVED } from '@/moved';
 import About from '@/pages/About';
 import Ask from '@/pages/Ask';
 import Home from '@/pages/Home';
+import HowItWorks from '@/pages/HowItWorks';
 import NotFound from '@/pages/NotFound';
 import { ProjectPage, Projects } from '@/pages/Projects';
 import { Post, Writing } from '@/pages/Writing';
@@ -41,6 +42,7 @@ export function AppRoutes() {
         <Route path="projects" element={<Projects />} />
         <Route path="projects/:slug" element={<ProjectPage />} />
         <Route path="about" element={<About />} />
+        <Route path="how-it-works" element={<HowItWorks />} />
         <Route path="q/*" element={<Ask />} />
         {Object.entries(MOVED).map(([from, to]) => (
           <Route key={from} path={from.slice(1)} element={<Navigate to={to} replace />} />

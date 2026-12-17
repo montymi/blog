@@ -10,5 +10,28 @@
   "github": "https://github.com/montymi/chess",
   "sourcePrivate": true,
   "readme": "/projects/chess/README.md",
-  "releaseLabel": "Started"
+  "releaseLabel": "Started",
+  "intro": {
+    "audience": "For players who want to understand their games as well as play the next one.",
+    "access": "Playing and reviewing your history require an account approved for Chess. Sign in with Styx; ask for access if you are new.",
+    "steps": [
+      {
+        "title": "Play",
+        "body": "Face the hand-built engine or invite a friend."
+      },
+      {
+        "title": "Review",
+        "body": "Revisit the moves, mistakes, and openings in your games."
+      },
+      {
+        "title": "Ask a question",
+        "body": "Use the question language to explore patterns in your history."
+      }
+    ],
+    "example": {
+      "text": "games by month",
+      "label": "Check this question",
+      "href": "/q/games%20by%20month"
+    }
+  }
 }

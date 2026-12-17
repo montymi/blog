@@ -1,12 +1,13 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Helmet } from 'react-helmet-async';
 import ReactMarkdown from 'react-markdown';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import rehypeRaw from 'rehype-raw';
 
 import { site } from '@/config';
 import { formatDate } from '@/lib/dates';
 import type { Shipped } from '@/lib/shipped';
+import { pageMetadata } from '@/lib/metadata';
 
 /** The page's title and description, for the tab, search and link previews. */
 export function Meta({
@@ -16,13 +17,26 @@ export function Meta({
   title?: string;
   description?: string;
 }) {
-  const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.owner}`;
+  const { pathname } = useLocation();
+  const meta = pageMetadata(pathname, title, description);
   return (
     <Helmet>
-      <title>{full}</title>
-      <meta name="description" content={description} />
-      <meta property="og:title" content={full} />
-      <meta property="og:description" content={description} />
+      <title>{meta.title}</title>
+      <meta name="description" content={meta.description} />
+      <link rel="canonical" href={meta.url} />
+      <meta property="og:title" content={meta.title} />
+      <meta property="og:description" content={meta.description} />
+      <meta property="og:url" content={meta.url} />
+      <meta property="og:type" content={meta.type} />
+      <meta property="og:image" content={meta.image} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={meta.title} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={meta.title} />
+      <meta name="twitter:description" content={meta.description} />
+      <meta name="twitter:image" content={meta.image} />
+      <link rel="alternate" type="application/rss+xml" title="Montymi writing" href="/feed.xml" />
     </Helmet>
   );
 }

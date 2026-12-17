@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Applications, ideas, and shared software infrastructure by Michael Montanaro",
-  "homepage": "https://blog-michael-montanaros-projects.vercel.app/",
+  "homepage": "https://www.montymi.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/montymi/blog.git"
@@ -24,9 +24,11 @@
     "ts:check": "tsc --noEmit",
     "test:unit": "vitest",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "test:publication": "npm run build && node scripts/check-publications.mjs"
   },
   "dependencies": {
+    "@montymi/designkit": "https://github.com/montymi/kits/releases/download/designkit-v0.2.0/montymi-designkit-0.2.0.tgz",
     "@vercel/analytics": "^1.4.1",
     "@vercel/node": "^5.1.2",
     "@vercel/speed-insights": "^1.2.0",
@@ -43,6 +45,7 @@
   "devDependencies": {
     "@eslint/js": "^9.13.0",
     "@playwright/test": "^1.40.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@testing-library/jest-dom": "^6.4.8",
     "@testing-library/react": "^15.0.7",
     "@testing-library/user-event": "^14.5.2",
@@ -72,7 +75,7 @@
     "src/**/*.{js,jsx,ts,tsx,json,css,scss,md}": [
       "prettier --write"
     ],
-    "src/**/*.{js,jsx,ts,tsx,json}": [
+    "src/**/*.{js,jsx,ts,tsx}": [
       "eslint --max-warnings=0"
     ]
   },

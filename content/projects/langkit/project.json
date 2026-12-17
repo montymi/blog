@@ -2,13 +2,36 @@
   "title": "Langkit",
   "kind": "episode",
   "role": "library",
-  "version": "0.1.0",
+  "version": "0.5.1",
   "status": "published",
   "description": "A reusable contract for app query languages: grammar, check, and run, with dry runs, version binding, atomic batches, and idempotency hooks. Each app keeps its own parser.",
   "released": "2026-11-14",
   "releaseLabel": "Started",
-  "updated": "2026-11-15",
-  "github": "https://github.com/montymi/charon/tree/main/langkit",
-  "sourcePrivate": true,
-  "readme": "/projects/langkit/README.md"
+  "updated": "2026-12-16",
+  "github": "https://github.com/montymi/kits/tree/main/langkit",
+  "sourcePrivate": false,
+  "readme": "/projects/langkit/README.md",
+  "intro": {
+    "audience": "For developers giving an app its own small, checkable language.",
+    "access": "The Python source and release artifacts are public. Each app owns its parser, permissions, and persistence.",
+    "steps": [
+      {
+        "title": "Declare",
+        "body": "Describe the verbs and examples your app understands."
+      },
+      {
+        "title": "Check",
+        "body": "Return an interpretation or explain where a sentence failed."
+      },
+      {
+        "title": "Run",
+        "body": "Bind actions to the checked sentence, with the version and retry rules your app supports."
+      }
+    ],
+    "example": {
+      "text": "grammar → check → run",
+      "label": "Read the installation guide",
+      "href": "https://github.com/montymi/kits#installing"
+    }
+  }
 }
