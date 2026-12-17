@@ -7,6 +7,7 @@ import vercel from 'vite-plugin-vercel';
 import { MOVED } from './src/moved';
 import { redirects } from './vercel.json';
 import devApiPlugin from './vite-dev-api-plugin';
+import { publicationPages, publicationPlugin } from './build/publication';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -41,8 +42,16 @@ export default defineConfig({
         permanent: true,
       })),
     ],
-    // Every page is the one app: a reload of /writing/talking-docs serves index.html, not a 404.
-    rewrites: [{ source: '/((?!api/).*)', destination: '/index.html' }],
+    // Keep crawler metadata when opening a deep link. Unknown paths still reach React's 404.
+    rewrites: [
+      ...publicationPages
+        .filter((page) => page.path !== '/')
+        .map((page) => ({
+          source: page.path,
+          destination: `${page.path}.html`,
+        })),
+      { source: '/((?!api/).*)', destination: '/index.html', enforce: 'post' },
+    ],
   },
-  plugins: [react(), vercel(), devApiPlugin()],
+  plugins: [react(), publicationPlugin(), vercel(), devApiPlugin()],
 });

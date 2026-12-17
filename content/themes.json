@@ -51,7 +51,9 @@
       "project:schema-api-testing",
       "project:sesh",
       "project:next-template",
-      "project:coachkit"
+      "project:coachkit",
+      "project:docs",
+      "project:designkit"
     ]
   },
   {

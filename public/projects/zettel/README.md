@@ -24,7 +24,7 @@ During a conversation, `mistake "soy cansado" should be "estoy cansado" because 
 
 ## How it is built
 
-React, Vite, and Tailwind on the frontend; FastAPI and SQLite on the backend. Zettel reuses [Coachkit](/projects/coachkit) for its coach and Chess's design system for its interface, with authkit and langkit for sign-in and its connection to the Styx gateway.
+React, Vite, and Tailwind on the frontend; FastAPI and SQLite on the backend. Zettel reuses [Coachkit](/projects/coachkit) for its coach and shared interface patterns originating in Chess, now available as [Designkit](/projects/designkit), with authkit and langkit for sign-in and its connection to the Styx gateway.
 
 ## Source
 

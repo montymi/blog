@@ -7,8 +7,31 @@
   "description": "A reusable coach for any skill: daily practice plans, spaced repetition, training blocks, progress evidence, and shared React screens. Powers coaching in Chess, LazyGrocer, Zettel, and Gymini.",
   "released": "2026-11-27",
   "releaseLabel": "Started",
-  "updated": "2026-11-27",
-  "github": "https://github.com/montymi/chess/tree/main/backend/coachkit",
-  "sourcePrivate": true,
-  "readme": "/projects/coachkit/README.md"
+  "updated": "2026-12-13",
+  "github": "https://github.com/montymi/kits/tree/main/coachkit",
+  "sourcePrivate": false,
+  "readme": "/projects/coachkit/README.md",
+  "intro": {
+    "audience": "For developers adding a practice plan and progress feedback to an app.",
+    "access": "The Python and React packages are public release artifacts in montymi/kits. No network membership is required to read the code.",
+    "steps": [
+      {
+        "title": "Choose a skill",
+        "body": "Describe what the learner is practicing and the evidence the app records."
+      },
+      {
+        "title": "Plan practice",
+        "body": "Use spaced practice, training blocks, and daily plans."
+      },
+      {
+        "title": "Review progress",
+        "body": "Show the evidence and decide what to practice next."
+      }
+    ],
+    "example": {
+      "text": "Daily practice → recorded evidence → next focus",
+      "label": "Read the installation guide",
+      "href": "https://github.com/montymi/kits#installing"
+    }
+  }
 }

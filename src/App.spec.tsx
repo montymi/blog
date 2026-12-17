@@ -30,7 +30,9 @@ test('the front page links to every app by its address', () => {
   for (const href of [
     'https://chef.montymi.com',
     'https://chess.montymi.com',
-    'https://connect.montymi.com',
+    'https://styx.montymi.com',
+    'https://sesh.montymi.com',
+    'https://docs.montymi.com',
     'https://zettel.montymi.com',
     'https://gym.montymi.com',
   ]) {
@@ -40,8 +42,16 @@ test('the front page links to every app by its address', () => {
   expect(hrefs).not.toContain('https://charon.montymi.com');
   expect(hrefs).not.toContain('https://manager.montymi.com');
   expect(hrefs).not.toContain('https://chef.montymi.com/connect');
-  // Styx is the network, not an app: its one card is the album, which leads to /join.
-  expect(hrefs).not.toContain('https://styx.montymi.com');
+  expect(screen.getByRole('link', { name: 'Add Connect' })).toHaveAttribute(
+    'href',
+    'https://connect.montymi.com',
+  );
+  const built = within(screen.getByRole('region', { name: 'Built' }));
+  expect(
+    built
+      .getAllByRole('link')
+      .filter((link) => link.getAttribute('href') === 'https://connect.montymi.com'),
+  ).toHaveLength(1);
 });
 
 test.each(['button', 'keyboard'])('the opening question opens the map using the %s', (method) => {
@@ -146,7 +156,7 @@ test('a project has one square and opens its details inside the board', () => {
   expect(details.getByRole('heading', { name: 'Styx' })).toBeInTheDocument();
   expect(details.getByRole('link', { name: 'Open Styx' })).toHaveAttribute(
     'href',
-    'https://montymi.com/join',
+    'https://styx.montymi.com',
   );
   expect(details.getByRole('link', { name: 'Code on GitHub (private)' })).toHaveAttribute(
     'href',
@@ -279,7 +289,7 @@ test('the search bar returns actual dependency matches with explanations', () =>
     'Authkit provides sign-in and role checks for Gymini',
   );
   expect(results.queryByRole('option', { name: /Schema API/ })).not.toBeInTheDocument();
-  expect(screen.getByRole('status')).toHaveTextContent('6 matches');
+  expect(screen.getByRole('status')).toHaveTextContent('7 matches');
 });
 
 test('a shared-foundation question shows evidence for both apps in search and on the map', () => {
@@ -433,7 +443,7 @@ test('next-template links to its public source and README as a reusable starter'
 
 test('authkit links to its public release in the kits repository', () => {
   at('/projects/authkit');
-  expect(screen.getByText('Library · v0.2.0')).toBeInTheDocument();
+  expect(screen.getByText('Library · v0.4.0')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Code on GitHub' })).toHaveAttribute(
     'href',
     'https://github.com/montymi/kits/tree/main/authkit',
@@ -441,15 +451,17 @@ test('authkit links to its public release in the kits repository', () => {
   expect(screen.queryByRole('link', { name: /^Open authkit/i })).not.toBeInTheDocument();
 });
 
-test.each(['langkit'])(
+test.each(['langkit', 'coachkit', 'designkit'])(
   'the %s library has source details without implying a separate live app',
   (slug) => {
     at(`/projects/${slug}`);
-    expect(screen.getByText('Library · v0.1.0')).toBeInTheDocument();
+    expect(
+      screen.getByText(slug === 'langkit' ? 'Library · v0.5.1' : 'Library · v0.1.0'),
+    ).toBeInTheDocument();
     expect(screen.getByText('In use')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Code on GitHub (private)' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Code on GitHub' })).toHaveAttribute(
       'href',
-      `https://github.com/montymi/charon/tree/main/${slug}`,
+      `https://github.com/montymi/kits/tree/main/${slug}`,
     );
     expect(
       screen.queryByRole('link', { name: new RegExp(`^Open ${slug}`, 'i') }),

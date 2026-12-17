@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 
 import { Connections } from '@/components/Connections';
 import { ProjectDetails, ProjectStatus } from '@/components/ProjectDetails';
 import { Kicker, Meta, PageHeader } from '@/components/ui';
+import { ShareLink } from '@/components/ShareLink';
 import { formatDate } from '@/lib/dates';
 import { projectBySlug, projectCategory, projects, projectVersion } from '@/content';
 
@@ -21,7 +21,14 @@ type Kind = (typeof KINDS)[number]['id'];
 export function Projects() {
   const [params, setParams] = useSearchParams();
   const exploration = params.get('explore') ?? '';
-  const [kind, setKind] = useState<Kind>('all');
+  const value = params.get('kind');
+  const kind: Kind = KINDS.find((option) => option.id === value)?.id ?? 'all';
+  function setKind(nextKind: Kind) {
+    const next = new URLSearchParams(params);
+    if (nextKind === 'all') next.delete('kind');
+    else next.set('kind', nextKind);
+    setParams(next);
+  }
   const shown = projects.filter((p) => kind === 'all' || p.kind === kind);
   return (
     <div className="flex flex-col gap-8">
@@ -62,6 +69,8 @@ export function Projects() {
           </button>
         ))}
       </div>
+
+      <ShareLink path={`/projects${params.size ? `?${params}` : ''}`} label="Copy this view" />
 
       <ul className="flex flex-col divide-y divide-line border-y border-line" aria-live="polite">
         {shown.map((project) => (

@@ -10,6 +10,8 @@
  *   content/activities.json            what fills my time, for About
  */
 import { parseFrontmatter } from '@/lib/frontmatter';
+import { summarize } from '@/lib/markdown-summary';
+export { summarize } from '@/lib/markdown-summary';
 
 import activitiesJson from '../../content/activities.json';
 import papersJson from '../../content/papers.json';
@@ -52,6 +54,13 @@ export interface Project {
   live?: string;
   audio?: string;
   transcript?: string;
+  /** A short, visible walkthrough before the release details and full README. */
+  intro?: {
+    audience: string;
+    access: string;
+    steps: { title: string; body: string }[];
+    example: { text: string; label: string; href: string };
+  };
 }
 
 export interface Paper {
@@ -72,22 +81,6 @@ export interface Activity {
 
 const slugOf = (path: string) => path.split('/').at(-1)!.replace(/\.md$/, '');
 const dirOf = (path: string) => path.split('/').at(-2)!;
-
-/** Plain text of the first paragraph that isn't a heading, trimmed to about 160 characters. */
-export function summarize(markdown: string): string {
-  const paragraph =
-    markdown
-      .split(/\n\s*\n/)
-      .map((block) => block.trim())
-      .find((block) => block && !/^(#|<|!\[|---|\*[^*]+\*$)/.test(block)) ?? '';
-  const text = paragraph
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`>#]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return text.length > 160 ? `${text.slice(0, 157).replace(/\s+\S*$/, '')}…` : text;
-}
 
 /** Drops a leading `# Title` that repeats the post's title: the page already shows it. */
 export function withoutTitle(body: string, title: string): string {

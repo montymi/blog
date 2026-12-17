@@ -116,5 +116,15 @@
       "project:mcp",
       "post:technology-beyond-the-keyboard"
     ]
+  },
+  {
+    "id": "system-exploration",
+    "name": "Working with documentation",
+    "items": ["project:docs", "project:styx", "project:blog"]
+  },
+  {
+    "id": "shared-design",
+    "name": "Shared interface design",
+    "items": ["project:designkit", "project:zettel", "project:chess", "project:gymini"]
   }
 ]

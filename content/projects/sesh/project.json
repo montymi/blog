@@ -1,13 +1,38 @@
 {
   "title": "Sesh",
   "kind": "album",
-  "version": "0.3.9",
-  "status": "draft",
+  "version": "1e0eda6",
+  "status": "published",
   "description": "Organize projects into sessions with linked notes, tasks, tickets, and an assistant. Capture thoughts through a single input, with the Zettelkasten approach later carried into Zettel.",
-  "released": "TBD",
-  "updated": "2025-01-22",
+  "released": "2023-06-07",
+  "updated": "2026-12-16",
   "live": "https://sesh.montymi.com",
   "github": "https://github.com/montymi/sesh",
   "sourcePrivate": true,
-  "readme": "/projects/sesh/README.md"
+  "readme": "/projects/sesh/README.md",
+  "versionLabel": "Build",
+  "releaseLabel": "Started",
+  "intro": {
+    "audience": "For people turning scattered notes and open tasks into a project they can keep working on.",
+    "access": "Sign in with Styx using an account approved for Sesh. Your notes and project work are kept in your workspace.",
+    "steps": [
+      {
+        "title": "Capture",
+        "body": "Start a session and write down the thought or task while it is fresh."
+      },
+      {
+        "title": "Connect",
+        "body": "Link notes, add a diagram, and keep the project context together."
+      },
+      {
+        "title": "Continue",
+        "body": "Return to the session with its notes, tasks, tickets, and assistant in reach."
+      }
+    ],
+    "example": {
+      "text": "Capture an idea → link the context → choose the next task",
+      "label": "Open Sesh",
+      "href": "https://sesh.montymi.com"
+    }
+  }
 }

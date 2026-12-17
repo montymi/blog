@@ -2,11 +2,15 @@
 
 One sign-in for the montymi apps, and everything that keeps it honest.
 
-[Ask to join](https://montymi.com/join)
+[Explore Styx](https://styx.montymi.com) · [Request access](https://montymi.com/join)
 
 ## Where it came from
 
 An early version of Styx was built as part of [Capstone](/projects/capstone). That work grew into the shared sign-in and app permissions used across the montymi apps.
+
+## Start with the launcher
+
+The [Styx landing page](https://styx.montymi.com) brings app discovery, access requests, and your member launcher together. Browse before signing in; once signed in, open the apps you have access to. Assistant setup is available there too, and members can find publishing and management links.
 
 ## What you get
 

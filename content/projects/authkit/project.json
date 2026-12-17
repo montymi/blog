@@ -2,11 +2,34 @@
   "title": "Authkit",
   "kind": "episode",
   "role": "library",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "status": "published",
   "description": "Reusable sign-in and authorization for apps: OAuth / OIDC, PKCE, verified identities, app-specific roles, session renewal, and logout. Released openly as montymi-authkit; used by Chess, LazyGrocer, Zettel, Gymini, and Sesh.",
   "released": "2026-12-01",
-  "updated": "2026-12-01",
+  "updated": "2026-12-16",
   "github": "https://github.com/montymi/kits/tree/main/authkit",
-  "readme": "/projects/authkit/README.md"
+  "readme": "/projects/authkit/README.md",
+  "intro": {
+    "audience": "For developers connecting an app to the shared sign-in and authorization system.",
+    "access": "The source and release artifacts are public. A deployed app still needs its own network admission and identity configuration.",
+    "steps": [
+      {
+        "title": "Sign in",
+        "body": "Use the shared OAuth and OIDC flow instead of building another sign-in screen."
+      },
+      {
+        "title": "Verify",
+        "body": "Check the caller and the roles intended for this app."
+      },
+      {
+        "title": "Keep the session",
+        "body": "Renew sessions and provide a consistent logout path."
+      }
+    ],
+    "example": {
+      "text": "Sign in → verify identity → check app permissions",
+      "label": "Read the installation guide",
+      "href": "https://github.com/montymi/kits#installing"
+    }
+  }
 }

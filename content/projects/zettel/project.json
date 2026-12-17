@@ -10,5 +10,28 @@
   "live": "https://zettel.montymi.com",
   "github": "https://github.com/montymi/zettel",
   "sourcePrivate": true,
-  "readme": "/projects/zettel/README.md"
+  "readme": "/projects/zettel/README.md",
+  "intro": {
+    "audience": "For language learners who want vocabulary, grammar, and conversation practice to reinforce each other.",
+    "access": "The blog can check the language without changing your notes. Your notes, practice, and coach require Zettel access through Styx.",
+    "steps": [
+      {
+        "title": "Make a connection",
+        "body": "Keep words and grammar as linked notes, with examples that mean something to you."
+      },
+      {
+        "title": "Recall it",
+        "body": "Practice what is due using spaced repetition."
+      },
+      {
+        "title": "Use it",
+        "body": "Practice conversation and turn corrections into material for the next session."
+      }
+    ],
+    "example": {
+      "text": "notes casa",
+      "label": "Check this question",
+      "href": "/q/notes%20casa"
+    }
+  }
 }

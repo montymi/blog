@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test';
 // The site end to end, as a visitor meets it. The apps' check endpoints are answered here, so
 // these tests don't depend on chef or chess being up.
 test.beforeEach(async ({ page }) => {
+  await page.route('**/api/status', (route) => route.fulfill({ json: { apps: [] } }));
+  await page.route('**/api/shipped', (route) => route.fulfill({ json: { shipped: null } }));
   await page.route('**/api/check?**', (route) => {
     const q = new URL(route.request().url()).searchParams.get('q') ?? '';
     const ok = !q.endsWith('$4');
@@ -14,6 +16,53 @@ test.beforeEach(async ({ page }) => {
       },
     });
   });
+});
+
+test('the new network entry and projects have clear starting points', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /Explore Styx/ })).toHaveAttribute(
+    'href',
+    'https://styx.montymi.com',
+  );
+  await expect(page.getByRole('link', { name: 'Add Connect' })).toHaveAttribute(
+    'href',
+    'https://connect.montymi.com',
+  );
+  for (const name of ['Sesh', 'Docs']) {
+    await expect(
+      page
+        .getByRole('region', { name: 'Built' })
+        .locator(`a[href="https://${name.toLowerCase()}.montymi.com"]`),
+    ).toBeVisible();
+  }
+  await page.goto('/projects/docs');
+  const intro = page.getByRole('region', { name: 'Getting started with Docs' });
+  await expect(intro.getByRole('list', { name: 'How it works' })).toBeVisible();
+  await expect(intro.getByRole('link', { name: 'Try the editor →' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy project link' })).toBeVisible();
+});
+
+test('project filters survive reload and browser back', async ({ page }) => {
+  await page.goto('/projects?kind=single');
+  await expect(page.getByRole('radio', { name: 'Singles' })).toBeChecked();
+  await page.getByRole('radio', { name: 'Episodes' }).click();
+  await expect(page).toHaveURL(/kind=episode/);
+  await expect(page.getByRole('radio', { name: 'Episodes' })).toBeChecked();
+  await page.goBack();
+  await expect(page.getByRole('radio', { name: 'Singles' })).toBeChecked();
+  await page.getByRole('radio', { name: 'Episodes' }).click();
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'Episodes' })).toBeChecked();
+});
+
+test('a board link restores the selected project and its surrounding view', async ({ page }) => {
+  await page.goto('/?view=projects&project=docs#board');
+  await expect(page.getByRole('region', { name: 'Docs project details' })).toBeVisible();
+  await page.getByRole('button', { name: 'Back to board index' }).click();
+  await expect(page).toHaveURL(/\?view=projects$/);
+  await expect(page.getByRole('list', { name: 'Projects' })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole('region', { name: 'Docs project details' })).toBeVisible();
 });
 
 test('the front page offers every app and a command line', async ({ page }) => {

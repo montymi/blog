@@ -102,6 +102,9 @@ function Layout() {
           <div className="flex flex-col gap-3">
             <Logo className="font-display text-[2rem] font-medium tracking-[-0.01em]" />
             <p className="kicker">Say hello</p>
+            <a href="/feed.xml" className="link self-start text-sm">
+              Subscribe to writing via RSS
+            </a>
             <ul className="-mx-2 flex flex-wrap">
               <li>
                 <a

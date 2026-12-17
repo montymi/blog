@@ -6,15 +6,15 @@
  */
 import chef from '../../content/apps/chef.json';
 import chess from '../../content/apps/chess.json';
-import connect from '../../content/apps/connect.json';
+import docs from '../../content/apps/docs.json';
 import gym from '../../content/apps/gym.json';
 import template from '../../content/apps/template.json';
 import zettel from '../../content/apps/zettel.json';
+import sesh from '../../content/apps/sesh.json';
 
 import { readManifest, type Manifest } from './contract';
 
 export const REGISTRY: { origin: string; snapshot: unknown }[] = [
-  { origin: 'https://connect.montymi.com', snapshot: connect },
   { origin: 'https://chef.montymi.com', snapshot: chef },
   { origin: 'https://chess.montymi.com', snapshot: chess },
   // Zettel publishes v2; this snapshot includes its grammar's verbs and examples for the hub.
@@ -24,6 +24,8 @@ export const REGISTRY: { origin: string; snapshot: unknown }[] = [
   { origin: 'https://gym.montymi.com', snapshot: gym },
   // No language yet: it serves one only once its owner track is on and the network admits it.
   { origin: 'https://template.montymi.com', snapshot: template },
+  { origin: 'https://sesh.montymi.com', snapshot: sesh },
+  { origin: 'https://docs.montymi.com', snapshot: docs },
 ];
 
 /** The bundled manifests, in registry order: the site's knowledge of its apps with no network. */

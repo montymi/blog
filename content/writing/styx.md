@@ -24,6 +24,10 @@ In the Greek myths, the dead cross the river Styx on Charon's boat, and only if 
 
 The ferryman, though, is mostly me. I read every request and decide who gets on the boat. (Souls who couldn't pay waited a hundred years on the bank. You wait seven days at most.)
 
+## Open the apps
+
+Start at [styx.montymi.com](https://styx.montymi.com). Browse the apps, request access, and return to your launcher to open the ones you use. You can connect your assistant there too. Members can also publish and manage apps of their own.
+
 ## How to join
 
 1. **Ask.** Go to [montymi.com/join](https://montymi.com/join), enter the Google address you'll sign in with, and say which app you want if you know.

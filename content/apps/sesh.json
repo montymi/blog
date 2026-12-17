@@ -1,0 +1,12 @@
+{
+  "montymi": 1,
+  "id": "sesh",
+  "name": "Sesh",
+  "about": "Organize projects into sessions with linked notes, tasks, tickets, and an assistant. Capture thoughts through a single input, with the Zettelkasten approach later carried into Zettel.",
+  "url": "https://sesh.montymi.com",
+  "health": "https://sesh.montymi.com/health",
+  "repo": "montymi/sesh",
+  "assistant": {
+    "mcp": "https://connect.montymi.com/mcp"
+  }
+}

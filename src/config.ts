@@ -3,7 +3,7 @@
 
 export const site = {
   name: 'montymi',
-  url: 'https://montymi.com',
+  url: 'https://www.montymi.com',
   owner: 'Michael Montanaro',
   line: 'I build software to reduce the distance between intention and execution.',
   prompt: 'what connects these projects?',

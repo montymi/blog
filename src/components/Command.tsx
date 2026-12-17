@@ -165,7 +165,7 @@ export function Command({
                 : `${result.results.length} matching items · explore the map`,
             run: () => go({ label: '', kind: '', href: result.href }),
           },
-          ...result.results.slice(0, 6).map((to) => ({
+          ...result.results.slice(0, 8).map((to) => ({
             label: to.label,
             kind: to.kind,
             detail: to.detail,

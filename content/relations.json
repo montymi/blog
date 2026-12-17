@@ -152,14 +152,14 @@
   {
     "from": "project:chess",
     "to": "project:zettel",
-    "label": "provides the design system for",
-    "relation": "supplies"
+    "label": "provided early interface patterns for",
+    "relation": "informed"
   },
   {
     "from": "project:chess",
     "to": "project:coachkit",
-    "label": "maintains",
-    "relation": "maintains"
+    "label": "provided the first coaching domain for",
+    "relation": "informed"
   },
   {
     "from": "project:coachkit",
@@ -292,5 +292,41 @@
     "to": "project:next-template",
     "label": "is the first step toward building sites like",
     "relation": "introduces"
+  },
+  {
+    "to": "project:docs",
+    "relation": "authenticates",
+    "label": "provides sign-in for",
+    "from": "project:styx"
+  },
+  {
+    "to": "project:docs",
+    "relation": "exposes",
+    "label": "connects agents to",
+    "from": "project:mcp"
+  },
+  {
+    "to": "project:docs",
+    "relation": "supplies",
+    "label": "provides identity checks for",
+    "from": "project:authkit"
+  },
+  {
+    "to": "project:docs",
+    "relation": "standardizes",
+    "label": "standardizes the language of",
+    "from": "project:langkit"
+  },
+  {
+    "from": "project:designkit",
+    "to": "project:coachkit",
+    "relation": "supplies",
+    "label": "provides interface components for"
+  },
+  {
+    "from": "project:chess",
+    "to": "project:designkit",
+    "relation": "informed",
+    "label": "provided the original interface patterns for"
   }
 ]

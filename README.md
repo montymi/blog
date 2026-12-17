@@ -42,10 +42,12 @@ and how it interacts with itself. A growing collection of applications, ideas, a
 infrastructure that connects them.
 
 Each app on `*.montymi.com` (LazyGrocer, Chess, Zettel,
-Gymini, Connect) publishes a small manifest at `/.well-known/montymi.json`, the **montymi contract**. The
+Gymini, Sesh, Docs, Template) publishes a small manifest at `/.well-known/montymi.json`, the **montymi contract**. The
 home page reads those manifests to show each app's live status, and its command line sends a
 sentence to an app's language and shows how the app read it, word by word. When an app is down,
 the site falls back to a bundled snapshot of its manifest instead of breaking.
+
+Styx has an editorial entry card that points to its launcher; it is not treated as an app manifest.
 
 Everything else (projects, writing, papers, and how they connect) is plain data in
 [`content/`](content). A small, checked query language lets visitors explore Montymi
@@ -105,6 +107,18 @@ Graph relationships record integrations and project history separately. Use `evo
 a predecessor and successor, and `informed` when a design approach carries into another project.
 These appear as "Grew from" and "Influenced by"; they do not count as runtime dependencies.
 Shared subjects remain contextual connections, and carry less weight in the map's layout.
+
+### Sharing and discovery
+
+The production build generates route-specific HTML metadata and 1200 × 630 PNG previews for
+projects and local writing. `build/publication.ts` also emits `/sitemap.xml` and `/feed.xml`;
+external writing stays in the RSS feed at its original URL. Vercel's exact page rewrites run
+before the React fallback, so crawlers see the same title and description as readers.
+
+Project and article pages have copy-link actions. Project kind filters and the homepage board's
+view, theme and selected project live in the URL. Canonical links omit those UI parameters.
+The `intro` field in project JSON supplies the visible audience, workflow, example and access
+information. Keep examples and release facts grounded in the project's source.
 
 ### Moving a page
 

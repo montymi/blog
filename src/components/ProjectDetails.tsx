@@ -5,6 +5,9 @@ import { formatDate } from '@/lib/dates';
 
 import { Kicker, Markdown } from './ui';
 import { ConnectedWork } from './ConnectedWork';
+import { ProjectIntro } from './ProjectIntro';
+import { ShareLink } from './ShareLink';
+import { track } from '@vercel/analytics';
 
 /** Status as a word in a mono badge, never colour alone. */
 export function ProjectStatus({
@@ -88,6 +91,7 @@ export function ProjectDetails({
           <p className="text-sm text-muted">{project.description}</p>
         </header>
       )}
+      <ProjectIntro project={project} embedded={embedded} />
       <dl
         className={`grid grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line ${
           embedded ? '' : 'sm:grid-cols-4'
@@ -123,17 +127,27 @@ export function ProjectDetails({
       {(project.live || project.github) && (
         <div className="flex flex-wrap gap-3">
           {project.live && (
-            <a href={project.live} className="btn-primary">
+            <a
+              href={project.live}
+              className="btn-primary"
+              onClick={() => track('Project open', { project: project.slug })}
+            >
               Open {project.title}
             </a>
           )}
           {project.github && (
-            <a href={project.github} className="btn-secondary">
+            <a
+              href={project.github}
+              className="btn-secondary"
+              onClick={() => track('Project source', { project: project.slug })}
+            >
               {project.sourcePrivate ? 'Code on GitHub (private)' : 'Code on GitHub'}
             </a>
           )}
         </div>
       )}
+
+      <ShareLink path={`/projects/${project.slug}`} label="Copy project link" />
 
       <ConnectedWork id={`project:${project.slug}`} onSelectProject={onSelectProject} />
 

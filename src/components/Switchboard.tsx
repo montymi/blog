@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { track } from '@vercel/analytics';
 
 import { askAbove } from '@/lib/ask';
 import type { Manifest } from '@/platform/contract';
@@ -76,10 +77,26 @@ export function Switchboard() {
     return () => controller.abort();
   }, []);
   const hasConnector = SNAPSHOTS.some((app) => app.assistant?.mcp);
-
   return (
     <div className="flex flex-col gap-4">
       <ul className="grid gap-4 sm:grid-cols-2">
+        <li className="flex flex-col rounded border border-accent bg-raised p-4">
+          <a
+            href="https://styx.montymi.com"
+            onClick={() => track('Styx open', { placement: 'homepage' })}
+            className="focus-ring group flex flex-1 flex-col items-start gap-3 rounded-sm"
+          >
+            <span className="kicker text-accent">One way in</span>
+            <span className="text-[1.1875rem] font-semibold leading-7 group-hover:text-accent">
+              Styx
+            </span>
+            <span className="text-sm text-muted">
+              Discover the apps, request access, and open the ones you use. One sign-in, with an
+              optional connection for your assistant.
+            </span>
+            <span className="mt-auto pt-2 text-sm font-semibold text-accent">Explore Styx →</span>
+          </a>
+        </li>
         {SNAPSHOTS.map((app) => (
           <li
             key={app.id}
@@ -107,7 +124,11 @@ export function Switchboard() {
               One connector reaches every app, with your identity and permissions.
             </p>
           </div>
-          <a href="https://connect.montymi.com" className="btn-secondary min-h-9 px-3 py-1 text-xs">
+          <a
+            href="https://connect.montymi.com"
+            className="btn-secondary min-h-9 px-3 py-1 text-xs"
+            onClick={() => track('Connect setup', { placement: 'homepage' })}
+          >
             Add Connect
           </a>
         </div>

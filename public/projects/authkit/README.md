@@ -1,6 +1,6 @@
 # Authkit
 
-Reusable sign-in and authorization for apps, maintained in [Styx](/projects/styx).
+Reusable sign-in and authorization for apps, published in [montymi/kits](https://github.com/montymi/kits).
 
 ## What it provides
 
@@ -10,9 +10,11 @@ Identity-provider-specific claims are isolated behind an adapter. Each app suppl
 
 ## In use
 
-[Chess](/projects/chess), [LazyGrocer](/projects/lazygrocer), [Zettel](/projects/zettel), [Gymini](/projects/gymini), and [Sesh](/projects/sesh) use pinned copies from Charon. Their drift checks compare those copies with the recorded source commit. [Langkit](/projects/langkit) also uses Authkit's bearer verification in its optional FastAPI adapter.
+[Chess](/projects/chess), [LazyGrocer](/projects/lazygrocer), [Zettel](/projects/zettel), [Gymini](/projects/gymini), and [Sesh](/projects/sesh) use the shared identity contract. Apps can install release artifacts from the public Kits repository. [Langkit](/projects/langkit) also uses Authkit's bearer verification in its optional FastAPI adapter.
 
 ## Release
+
+The current package version is **0.4.0**. See the [installation guide](https://github.com/montymi/kits#installing) for release wheels, hashes, and provenance.
 
 **0.2.0** is the first public release, published as `montymi-authkit` in [montymi/kits](https://github.com/montymi/kits) (MIT, tagged `authkit-v0.2.0`). A new app can install it by URL with its SHA-256, and each release carries a build provenance attestation, so the bytes can't change under the app. A `floor.json` in the repository records the lowest version of each kit an app may run. Sign-in now pins the network's issuer and finds a non-public app only by its address, and the route check also covers routes inside included routers. It supports public clients, so a member's published app signs in with PKCE and no secret.
 

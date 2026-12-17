@@ -104,7 +104,7 @@ function Home() {
       </Part>
 
       <Band className="border-t border-line bg-inset py-14">
-        <section aria-label="The board">
+        <section id="board" aria-label="The board">
           <Shelf />
         </section>
       </Band>

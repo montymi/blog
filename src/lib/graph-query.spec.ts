@@ -23,6 +23,7 @@ test('the opening question explores the same graph as an explicit connection req
 test('dependency queries distinguish actual consumers from shared subjects', () => {
   expect(results('what uses Authkit').sort()).toEqual([
     'project:chess',
+    'project:docs',
     'project:gymini',
     'project:langkit',
     'project:lazygrocer',
@@ -37,6 +38,7 @@ test('dependency queries distinguish actual consumers from shared subjects', () 
   expect(results('WHAT DOES STYX MAINTAIN').sort()).toEqual(['project:authkit', 'project:langkit']);
   expect(results('show apps using Langkit').sort()).toEqual([
     'project:chess',
+    'project:docs',
     'project:gymini',
     'project:lazygrocer',
     'project:mcp',
@@ -49,16 +51,19 @@ test('dependency queries distinguish actual consumers from shared subjects', () 
 });
 
 test('collection filters use the catalog fields and combine conditions', () => {
-  expect(results('projects where status = draft')).toEqual(['project:sesh']);
+  expect(results('projects where status = draft')).toEqual([]);
+  expect(results('projects where status = published')).toContain('project:sesh');
   expect(results('show foundations where type = template')).toEqual([]);
   expect(results('show projects where status = published and type = library').sort()).toEqual([
     'project:authkit',
     'project:coachkit',
+    'project:designkit',
     'project:langkit',
   ]);
   expect(results('show projects where status = "in use"').sort()).toEqual([
     'project:authkit',
     'project:coachkit',
+    'project:designkit',
     'project:langkit',
   ]);
   expect(results('show work where type = report')).toHaveLength(2);

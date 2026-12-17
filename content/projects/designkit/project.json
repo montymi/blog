@@ -1,0 +1,36 @@
+{
+  "title": "Designkit",
+  "kind": "episode",
+  "version": "0.1.0",
+  "status": "published",
+  "description": "The shared design system for React and Tailwind apps: semantic colors, typography, components, and a common vocabulary for interfaces.",
+  "released": "2026-12-13",
+  "releaseLabel": "Started",
+  "updated": "2026-12-13",
+  "github": "https://github.com/montymi/kits/tree/main/designkit",
+  "readme": "/projects/designkit/README.md",
+  "role": "library",
+  "intro": {
+    "audience": "For developers building a React 18 and Tailwind 3 interface that fits the montymi apps.",
+    "access": "The source and release artifacts are public. No Styx account is needed to read or install the kit.",
+    "steps": [
+      {
+        "title": "Install a release",
+        "body": "Use the release tarball and verify its integrity hash."
+      },
+      {
+        "title": "Load the foundations",
+        "body": "Add the Tailwind preset, semantic color tokens, and fonts."
+      },
+      {
+        "title": "Build the screen",
+        "body": "Compose the shared buttons, sheets, meters, and other components."
+      }
+    ],
+    "example": {
+      "text": "import { Button, Meter } from '@montymi/designkit';",
+      "label": "Read the setup guide",
+      "href": "https://github.com/montymi/kits/tree/main/designkit"
+    }
+  }
+}
