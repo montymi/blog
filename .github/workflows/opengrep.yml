@@ -4,15 +4,54 @@ on:
     branches: ['**']
   workflow_dispatch:
 
-permissions: {}
+# Read the pushed commit and nothing else: no write scope, no secrets.
+permissions:
+  contents: read
+
+env:
+  # Pinned: the scanner by release and digest, the rules by commit.
+  OPENGREP_VERSION: v2.2.0
+  OPENGREP_SHA256: c5c4eaa125fb86348107e90faedee4fb8dfcd69b02eede3d035a7dd798e73a74
+  OPENGREP_RULES: f1d2b562b414783763fd02a6ed2736eaed622efa
 
 jobs:
   publish:
     if: github.event.deleted != true
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      # Optional existing exports belong in $RUNNER_TEMP/opengrep/<full SHA>.json.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      # Scans the head commit with the security rules and leaves its export where the
+      # packaging step looks. If the scan fails the run still publishes, and the commit
+      # is reported unscanned: a failed scan is never a clean result.
+      - name: Scan the head commit with OpenGrep
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o opengrep-bin \
+            "https://github.com/opengrep/opengrep/releases/download/$OPENGREP_VERSION/opengrep_linux_x86"
+          echo "$OPENGREP_SHA256  opengrep-bin" | sha256sum -c -
+          chmod +x opengrep-bin
+          git init -q rules-src
+          git -C rules-src fetch -q --depth=1 https://github.com/opengrep/opengrep-rules "$OPENGREP_RULES"
+          git -C rules-src checkout -q FETCH_HEAD
+          test "$(git -C rules-src rev-parse HEAD)" = "$OPENGREP_RULES"
+          # Beside the checkout, so rule IDs read opengrep-rules.<path> in every repository.
+          rules="$GITHUB_WORKSPACE/../opengrep-rules"
+          rm -rf "$rules" && mkdir "$rules"
+          # jquery-insecure-method is left out: it matches any .html() or .append() call,
+          # jQuery or not, and buried the other findings.
+          (cd rules-src && find . -path '*/security/*' -name '*.yaml' \
+            ! -name '*.test.yaml' ! -name '*.fixed.yaml' ! -name 'jquery-insecure-method.yaml' \
+            -exec cp --parents -t "$rules" {} +)
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/opengrep-bin" scan --config ../opengrep-rules --json --output "$RUNNER_TEMP/scan.json" .
+          mkdir -p "$RUNNER_TEMP/opengrep"
+          mv "$RUNNER_TEMP/scan.json" "$RUNNER_TEMP/opengrep/$GITHUB_SHA.json"
+      # Exports are read from $RUNNER_TEMP/opengrep/<full SHA>.json.
       # A missing export is an unscanned receipt, never a clean result.
       - name: Package commit-specific exports and missing-report receipts
         run: |
