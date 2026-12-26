@@ -28,4 +28,4 @@ Styx is built on ZITADEL for sign-in, OAuth / OIDC and roles. Around it sit an a
 
 ## Source
 
-This is the public project overview. The [source repository](https://github.com/montymi/charon) is private and requires GitHub access. The Started date records the earliest source history date, not a tagged release.
+This is the public project overview. The [source repository](https://github.com/montymi/hades) is private and requires GitHub access. The Started date records the earliest source history date, not a tagged release.

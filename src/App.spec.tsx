@@ -160,7 +160,7 @@ test('a project has one square and opens its details inside the board', () => {
   );
   expect(details.getByRole('link', { name: 'Code on GitHub (private)' })).toHaveAttribute(
     'href',
-    'https://github.com/montymi/charon',
+    'https://github.com/montymi/hades',
   );
   expect(details.getByText('Project README')).toBeInTheDocument();
   expect(screen.getByRole('region', { name: 'Built' })).toBeInTheDocument();
