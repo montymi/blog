@@ -16,6 +16,6 @@ https://connect.montymi.com/mcp
 
 ## Source
 
-Connect is implemented in the `montymi/mcp` repository. It does not declare a package release version, so the project records its source revision.
+Connect is implemented in the `montymi/charon` repository. It does not declare a package release version, so the project records its source revision.
 
-This is the public project overview. The [source repository](https://github.com/montymi/mcp) is private and requires GitHub access. The Started date records the earliest source history date, not a tagged release.
+This is the public project overview. The [source repository](https://github.com/montymi/charon) is private and requires GitHub access. The Started date records the earliest source history date, not a tagged release.
