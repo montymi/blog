@@ -71,13 +71,17 @@
     "vitest": "^4.1.8"
   },
   "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.2.1"
+    },
+    "@vercel/nft": {
+      "glob": "15.0.14"
+    },
+    "@vercel/routing-utils": {
+      "path-to-regexp": "6.3.0"
+    },
     "vite-plugin-vercel": {
       "@vercel/build-utils": "15.17.0",
-      "@vercel/routing-utils": {
-        "path-to-regexp": "6.3.0"
-      },
-      "glob": "15.0.14",
-      "tar": "^8.2.1",
       "zod": "^4.6.7"
     }
   },
