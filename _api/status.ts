@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { VercelRequest, VercelResponse } from '../src/platform/vercel';
 
 // Relative import, not the `@/*` alias: Vercel's function bundler builds this file, not Vite.
 import { status } from '../src/platform/server';
