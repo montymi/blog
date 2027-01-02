@@ -9,7 +9,7 @@
 
 <div align="center">
   <h1>montymi.com</h1>
-  <p>Computer engineer. Trained in enterprise software. Fluent in AI-native development.</p>
+  <p>Computer engineer. Trained in enterprise software. I teach AI-native development.</p>
   <a href="https://montymi.com"><strong>Visit the site</strong></a>
   &middot;
   <a href="https://github.com/montymi/blog/issues/new?labels=bug">Report Bug</a>

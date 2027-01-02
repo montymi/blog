@@ -24,7 +24,7 @@ function Home() {
               <p className="max-w-lg font-display text-[1.5rem] leading-[1.25] sm:text-[1.875rem]">
                 Trained in enterprise software.
                 <br />
-                Fluent in AI-native development.
+                I teach AI-native development.
               </p>
               <p className="max-w-lg text-sm leading-6 text-muted">{site.focus}</p>
             </div>
