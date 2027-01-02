@@ -5,12 +5,12 @@ export const site = {
   name: 'montymi',
   url: 'https://www.montymi.com',
   owner: 'Michael Montanaro',
-  line: 'Computer engineer. Trained in enterprise software. Raised on AI-native development.',
+  line: 'Computer engineer. Trained in enterprise software. Fluent in AI-native development.',
   focus: 'I build software for a more private internet.',
   prompt: 'what connects these projects?',
   interaction: 'Software should be as easy to converse with as it is to use.',
   description:
-    'Michael Montanaro is a computer engineer trained in enterprise software and raised on AI-native development. Explore the projects and writing.',
+    'Michael Montanaro is a computer engineer trained in enterprise software and fluent in AI-native development. Explore the projects and writing.',
   github: 'montymi',
 };
 

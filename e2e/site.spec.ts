@@ -56,7 +56,7 @@ test('the front page offers every app and a command line', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Michael Montanaro');
   await expect(page.getByText('Computer engineer.', { exact: true })).toBeVisible();
-  await expect(page.getByText(/Raised on AI-native development/)).toBeVisible();
+  await expect(page.getByText(/Fluent in AI-native development/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Explore projects →' })).toHaveAttribute(
     'href',
     '/projects',

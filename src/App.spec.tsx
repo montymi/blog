@@ -408,7 +408,7 @@ test('the homepage introduces Michael and puts project discovery before the app 
   expect(screen.getByRole('heading', { level: 1, name: 'Michael Montanaro' })).toBeInTheDocument();
   expect(screen.getByText('Computer engineer.')).toBeInTheDocument();
   expect(screen.getByText(/Trained in enterprise software/)).toHaveTextContent(
-    'Raised on AI-native development.',
+    'Fluent in AI-native development.',
   );
   expect(screen.getByRole('link', { name: 'Explore projects →' })).toHaveAttribute(
     'href',
