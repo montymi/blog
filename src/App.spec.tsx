@@ -24,34 +24,30 @@ function at(path: string) {
   );
 }
 
-test('the front page links to every app by its address', () => {
+test('the front page makes the real join route the primary network entry', () => {
   at('/');
-  const hrefs = screen.getAllByRole('link').map((link) => link.getAttribute('href'));
-  for (const href of [
-    'https://chef.montymi.com',
-    'https://chess.montymi.com',
+  const start = within(screen.getByRole('navigation', { name: 'Start exploring' }));
+  const join = start.getByRole('link', { name: 'Join Styx' });
+  expect(join).toHaveAttribute('href', '/join');
+  expect(join).toHaveClass('btn-primary');
+  const nav = within(screen.getByRole('navigation', { name: 'Sections' }));
+  expect(nav.getByRole('link', { name: 'Join' })).toHaveAttribute('href', '/join');
+  expect(nav.queryByRole('link', { name: 'Guide' })).not.toBeInTheDocument();
+  const guide = within(screen.getByRole('region', { name: 'How joining works' }));
+  expect(guide.getAllByRole('listitem')).toHaveLength(3);
+  expect(guide.getByText('Choose your apps')).toBeInTheDocument();
+  expect(guide.getByText('Wait for approval')).toBeInTheDocument();
+  expect(guide.getByText('Sign in')).toBeInTheDocument();
+  expect(guide.getByRole('link', { name: 'Open Styx →' })).toHaveAttribute(
+    'href',
     'https://styx.montymi.com',
-    'https://sesh.montymi.com',
-    'https://docs.montymi.com',
-    'https://zettel.montymi.com',
-    'https://gym.montymi.com',
-  ]) {
-    expect(hrefs).toContain(href);
-  }
-  // The console is the owner's alone: no card leads strangers to its sign-in.
+  );
+  expect(screen.queryByRole('region', { name: 'Apps' })).not.toBeInTheDocument();
+  // The console is the owner's alone: do not expose a private sign-in.
+  const hrefs = screen.getAllByRole('link').map((link) => link.getAttribute('href'));
   expect(hrefs).not.toContain('https://charon.montymi.com');
   expect(hrefs).not.toContain('https://manager.montymi.com');
   expect(hrefs).not.toContain('https://chef.montymi.com/connect');
-  expect(screen.getByRole('link', { name: 'Add Connect' })).toHaveAttribute(
-    'href',
-    'https://connect.montymi.com',
-  );
-  const built = within(screen.getByRole('region', { name: 'Apps' }));
-  expect(
-    built
-      .getAllByRole('link')
-      .filter((link) => link.getAttribute('href') === 'https://connect.montymi.com'),
-  ).toHaveLength(1);
 });
 
 test.each(['button', 'keyboard'])('the opening question opens the map using the %s', (method) => {
@@ -76,43 +72,33 @@ test('language examples are available on request and still reach their app', () 
 });
 
 test.each([
-  ['zettel', 'Zettel', 'the zettel language', 'notes casa', 'notes "casa"'],
-  [
-    'gym',
-    'Gymini',
-    'the training language',
-    'exercises for hinge with dumbbells',
-    'exercises for hinge with dumbbells',
-  ],
-])(
-  '%s offers its language and checks the example on the command line',
-  async (id, name, language, example, canonical) => {
-    const fetch = vi.fn(() =>
-      Promise.resolve(
-        new Response(
-          JSON.stringify({
-            apps: [],
-            shipped: null,
-            check: { ok: true, tokens: [], canonical },
-          }),
-        ),
+  ['zettel', 'Zettel', 'notes casa', 'notes "casa"'],
+  ['gym', 'Gymini', 'exercises for hinge with dumbbells', 'exercises for hinge with dumbbells'],
+])('%s checks a sentence on the command line', async (id, name, example, canonical) => {
+  const fetch = vi.fn(() =>
+    Promise.resolve(
+      new Response(
+        JSON.stringify({
+          apps: [],
+          shipped: null,
+          check: { ok: true, tokens: [], canonical },
+        }),
       ),
-    );
-    vi.stubGlobal('fetch', fetch);
-    at('/');
-    fireEvent.click(screen.getByText(`Speaks ${language}`));
-    fireEvent.click(screen.getByRole('button', { name: `Try “${example}” on the command line` }));
-    expect(await screen.findByText(`${name} understood:`)).toBeInTheDocument();
-    expect(fetch).toHaveBeenCalledWith(
-      `/api/check?app=${id}&q=${encodeURIComponent(example)}`,
-      expect.objectContaining({ signal: expect.anything() }),
-    );
-    expect(screen.getByRole('option', { name: new RegExp(`Open ${name}`) })).toBeInTheDocument();
-    expect(
-      screen.queryByRole('option', { name: new RegExp(`Open in ${name}`) }),
-    ).not.toBeInTheDocument();
-  },
-);
+    ),
+  );
+  vi.stubGlobal('fetch', fetch);
+  at('/');
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: example } });
+  expect(await screen.findByText(`${name} understood:`)).toBeInTheDocument();
+  expect(fetch).toHaveBeenCalledWith(
+    `/api/check?app=${id}&q=${encodeURIComponent(example)}`,
+    expect.objectContaining({ signal: expect.anything() }),
+  );
+  expect(screen.getByRole('option', { name: new RegExp(`Open ${name}`) })).toBeInTheDocument();
+  expect(
+    screen.queryByRole('option', { name: new RegExp(`Open in ${name}`) }),
+  ).not.toBeInTheDocument();
+});
 
 test.each([
   ['learn french', 'Open Zettel', 'https://zettel.montymi.com'],
@@ -163,7 +149,7 @@ test('a project has one square and opens its details inside the board', () => {
     'https://github.com/montymi/styx',
   );
   expect(details.getByText('Project README')).toBeInTheDocument();
-  expect(screen.getByRole('region', { name: 'Apps' })).toBeInTheDocument();
+  expect(screen.getByRole('region', { name: 'How joining works' })).toBeInTheDocument();
   fireEvent.click(details.getByRole('button', { name: 'Back to board index' }));
   expect(screen.queryByRole('region', { name: 'Styx project details' })).not.toBeInTheDocument();
 });
@@ -403,7 +389,7 @@ test('project pages expose the Sesh lineage separately from its dependencies', (
   ).toHaveAttribute('href', '/projects/sesh');
 });
 
-test('the homepage introduces Michael and puts project discovery before the app launcher', () => {
+test('the homepage introduces Michael and keeps the joining guide ahead of project discovery', () => {
   at('/');
   expect(screen.getByRole('heading', { level: 1, name: 'Michael Montanaro' })).toBeInTheDocument();
   expect(screen.getByText('Computer engineer.')).toBeInTheDocument();
@@ -415,8 +401,8 @@ test('the homepage introduces Michael and puts project discovery before the app 
     '/projects',
   );
   const board = screen.getByRole('region', { name: 'The board' });
-  const apps = screen.getByRole('region', { name: 'Apps' });
-  expect(board.compareDocumentPosition(apps) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const guide = screen.getByRole('region', { name: 'How joining works' });
+  expect(guide.compareDocumentPosition(board) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(screen.queryByRole('region', { name: 'Shared foundations' })).not.toBeInTheDocument();
 });
 

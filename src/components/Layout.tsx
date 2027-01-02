@@ -10,7 +10,6 @@ import { WebsiteDesignProvider } from './WebsiteDesignProvider';
 import { WebsiteConfigurator } from './WebsiteConfigurator';
 
 const SECTIONS = [
-  { to: '/how-it-works', label: 'Guide' },
   { to: '/writing', label: 'Writing' },
   { to: '/projects', label: 'Projects' },
   { to: '/about', label: 'About' },
@@ -61,6 +60,14 @@ function WebsiteLayout() {
           </Link>
           <nav aria-label="Sections" className="flex items-center gap-2">
             <ul className="-mx-2 flex flex-wrap">
+              <li>
+                <a
+                  href="/join"
+                  className="focus-ring flex min-h-11 items-center rounded-sm px-2 text-sm font-medium text-accent hover:text-ink"
+                >
+                  Join
+                </a>
+              </li>
               {SECTIONS.map(({ to, label }) => (
                 <li key={to}>
                   <NavLink
