@@ -6,7 +6,7 @@ export const site = {
   url: 'https://www.montymi.com',
   owner: 'Michael Montanaro',
   line: 'Computer engineer. Trained in enterprise software. Raised on AI-native development.',
-  focus: 'Building systems for a more private, interconnected internet.',
+  focus: 'I build software for a more private internet.',
   prompt: 'what connects these projects?',
   interaction: 'Software should be as easy to converse with as it is to use.',
   description:
