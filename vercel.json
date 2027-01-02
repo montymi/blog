@@ -1,4 +1,5 @@
 {
+    "installCommand": "node scripts/kits-registry-auth.mjs && npm ci",
     "buildCommand": "vite build",
     "rewrites": [
         {
