@@ -8,8 +8,23 @@ on:
 jobs:
   install:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v2
+      # Designkit comes from the private kits registry. GitHub's identity token is exchanged for a
+      # short-lived, read-only one; nothing is stored in this repository.
+      - id: kits
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          token_format: access_token
+          workload_identity_provider: projects/789070527660/locations/global/workloadIdentityPools/github/providers/montymi-repos
+          service_account: kits-reader@montymi-kits.iam.gserviceaccount.com
+      - name: Sign npm in to the kits registry
+        env:
+          TOKEN: ${{ steps.kits.outputs.access_token }}
+        run: printf '//us-east4-npm.pkg.dev/montymi-kits/kits-npm/:_authToken=%s\n' "$TOKEN" >> "$HOME/.npmrc"
       - name: Install Dependencies
         run: npm ci
       - name: Cache node modules

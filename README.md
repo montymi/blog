@@ -80,6 +80,13 @@ npm install
 npm run dev
 ```
 
+Designkit is installed from the private kits registry (Google Artifact Registry), named in
+[`.npmrc`](.npmrc). Sign npm in once before installing; the token lasts an hour:
+
+```bash
+npm config set //us-east4-npm.pkg.dev/montymi-kits/kits-npm/:_authToken "$(gcloud auth print-access-token)"
+```
+
 `npm run dev` serves the site and the `/api/*` routes together. Vite never runs the Vercel functions
 in `_api/`, so [`vite-dev-api-plugin.ts`](vite-dev-api-plugin.ts) answers those routes locally
 with the same code.
@@ -113,7 +120,7 @@ Shared subjects remain contextual connections, and carry less weight in the map'
 
 `/how-it-works` offers a live, read-only LazyGrocer sentence check and an illustrated Gymini
 journey. The training journey records no workouts. `/projects/designkit#specimen` renders
-components from the pinned public Designkit release; its theme and component values are local
+components from the pinned Designkit release; its theme and component values are local
 to that specimen. The Projects introduction follows documented history from sesh-cli to Sesh
 and Zettel before opening the relationship map.
 
