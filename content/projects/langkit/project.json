@@ -9,11 +9,11 @@
   "releaseLabel": "Started",
   "updated": "2026-12-16",
   "github": "https://github.com/montymi/kits/tree/main/langkit",
-  "sourcePrivate": false,
+  "sourcePrivate": true,
   "readme": "/projects/langkit/README.md",
   "intro": {
     "audience": "For developers giving an app its own small, checkable language.",
-    "access": "The Python source and release artifacts are public. Each app owns its parser, permissions, and persistence.",
+    "access": "The source is private. Each app owns its parser, permissions, and persistence.",
     "steps": [
       {
         "title": "Declare",
@@ -30,8 +30,8 @@
     ],
     "example": {
       "text": "grammar → check → run",
-      "label": "Read the installation guide",
-      "href": "https://github.com/montymi/kits#installing"
+      "label": "Check a sentence in the guide",
+      "href": "/how-it-works"
     }
   }
 }

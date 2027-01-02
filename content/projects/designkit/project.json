@@ -1,13 +1,14 @@
 {
   "title": "Designkit",
   "kind": "episode",
-  "version": "0.2.0",
+  "version": "0.6.0",
   "status": "published",
   "description": "The design system and next-template configurator: typography, semantic colors, reusable interface components, and visual controls for shaping a website.",
   "released": "2026-12-13",
   "releaseLabel": "Started",
-  "updated": "2026-12-17",
+  "updated": "2026-12-31",
   "github": "https://github.com/montymi/kits/tree/main/designkit",
+  "sourcePrivate": true,
   "readme": "/projects/designkit/README.md",
   "role": "library",
   "intro": {

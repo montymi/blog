@@ -1,0 +1,50 @@
+{
+  "title": "Mnemosyne",
+  "kind": "episode",
+  "role": "platform",
+  "version": "e1a81c6",
+  "versionLabel": "Build",
+  "status": "published",
+  "description": "Mnemosyne is how I keep an eye on the apps. Ask it for a brief and it tells you what broke or ran slow this week and what to do about it. The first screen shows that same brief, and an assistant can ask for it too.",
+  "released": "2026-12-13",
+  "releaseLabel": "Started",
+  "updated": "2027-01-02",
+  "live": "https://observation.montymi.com",
+  "github": "https://github.com/montymi/mnemosyne",
+  "sourcePrivate": true,
+  "readme": "/projects/mnemosyne/README.md",
+  "intro": {
+    "audience": "For whoever is responsible for the apps and wants to know what to look at first.",
+    "access": "Open to members of the Observation project. It shows aggregates only.",
+    "steps": [
+      {
+        "title": "Measure",
+        "body": "Every app reports each completed request with its operation and status class, through one shared library."
+      },
+      {
+        "title": "Decide",
+        "body": "Fixed rules pick out actions that failed or were slow often enough to matter. A denied call is the policy working, so it is not listed."
+      },
+      {
+        "title": "Say it once",
+        "body": "The result is one brief, with each item ready to hand to an assistant as a prompt."
+      }
+    ],
+    "example": {
+      "text": "brief",
+      "label": "Open Observation",
+      "href": "https://observation.montymi.com"
+    }
+  },
+  "state": {
+    "today": [
+      "A weekly brief of what failed, what was slow, and what got in the way.",
+      "Request volume, response classes, and 95th-percentile latency per release.",
+      "A timeline that moves the window to any day in the past year.",
+      "All eight apps report requests through the shared Observationkit library."
+    ],
+    "notYet": [
+      "Only LazyGrocer reports product-level events; the other apps report requests alone."
+    ]
+  }
+}

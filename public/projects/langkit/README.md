@@ -20,4 +20,4 @@ The optional FastAPI adapter mounts declared read actions and uses [Authkit](/pr
 
 ## Source
 
-The package declares version **0.5.1**. [View the public source](https://github.com/montymi/kits/tree/main/langkit) and the [installation guide](https://github.com/montymi/kits#installing). Install a release wheel by URL with the SHA-256 from its `SHA256SUMS`; releases carry build provenance attestations. No access to a private repository is required.
+The package declares version **0.5.1**. The [source repository](https://github.com/montymi/kits) is private and requires GitHub access. Install a release wheel by URL with the SHA-256 from its `SHA256SUMS`; releases carry build provenance attestations. No access to a private repository is required.

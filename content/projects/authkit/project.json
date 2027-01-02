@@ -2,16 +2,17 @@
   "title": "Authkit",
   "kind": "episode",
   "role": "library",
-  "version": "0.4.0",
+  "version": "0.7.0",
   "status": "published",
-  "description": "Reusable sign-in and authorization for apps: OAuth / OIDC, PKCE, verified identities, app-specific roles, session renewal, and logout. Released openly as montymi-authkit; used by Chess, LazyGrocer, Zettel, Gymini, and Sesh.",
+  "description": "Reusable sign-in and authorization for apps: OAuth / OIDC, PKCE, verified identities, app-specific roles, browser sessions, renewal, and logout. An app receives an opaque subject and its own roles, never an email. Every app on the network uses it.",
   "released": "2026-12-01",
-  "updated": "2026-12-16",
+  "updated": "2026-12-31",
   "github": "https://github.com/montymi/kits/tree/main/authkit",
+  "sourcePrivate": true,
   "readme": "/projects/authkit/README.md",
   "intro": {
     "audience": "For developers connecting an app to the shared sign-in and authorization system.",
-    "access": "The source and release artifacts are public. A deployed app still needs its own network admission and identity configuration.",
+    "access": "The source is private. Apps on the network install pinned, hashed releases, and a deployed app still needs its own network admission and identity configuration.",
     "steps": [
       {
         "title": "Sign in",
@@ -28,8 +29,8 @@
     ],
     "example": {
       "text": "Sign in → verify identity → check app permissions",
-      "label": "Read the installation guide",
-      "href": "https://github.com/montymi/kits#installing"
+      "label": "See the network it signs people in to",
+      "href": "/projects/styx"
     }
   }
 }

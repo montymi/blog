@@ -1,0 +1,50 @@
+{
+  "title": "Charon",
+  "kind": "episode",
+  "version": "85a4058",
+  "status": "published",
+  "description": "The gateway assistants go through. People know it as Connect. An assistant adds one connector and reaches every app in that app’s own language. Each sentence is checked against the network’s policy before it runs.",
+  "released": "2026-11-07",
+  "updated": "2027-01-01",
+  "live": "https://connect.montymi.com",
+  "github": "https://github.com/montymi/charon",
+  "sourcePrivate": true,
+  "readme": "/projects/charon/README.md",
+  "releaseLabel": "Started",
+  "versionLabel": "Build",
+  "role": "platform",
+  "intro": {
+    "audience": "For people who want an assistant to use their apps, and for developers who want one way to expose an app to assistants.",
+    "access": "Anyone can read the landing page. Adding the connector signs you in with Styx; the assistant can then do only what your account may do in each app.",
+    "steps": [
+      {
+        "title": "Discover",
+        "body": "The assistant asks what each app can do and how to ask for it."
+      },
+      {
+        "title": "Check",
+        "body": "A sentence is parsed and checked without running, so the assistant sees how it was read."
+      },
+      {
+        "title": "Act",
+        "body": "Reads and writes go through MCP, REST, or live events under the same policy."
+      }
+    ],
+    "example": {
+      "text": "https://connect.montymi.com/mcp",
+      "label": "Add Connect",
+      "href": "https://connect.montymi.com"
+    }
+  },
+  "state": {
+    "today": [
+      "One connector for every app, over MCP, REST, and a live event stream.",
+      "Each request is decided by a Cedar policy compiled from the owner's rules.",
+      "Consent an assistant is given is limited to the actions it asked for.",
+      "Services call apps as themselves, with grants of their own that can be revoked."
+    ],
+    "notYet": [
+      "An event layer for one service to trigger another is planned here and not built."
+    ]
+  }
+}

@@ -3,9 +3,9 @@
   "kind": "episode",
   "version": "0.1.0",
   "status": "published",
-  "description": "Play against a hand-built AI or a friend online, then explore your games, mistakes, and openings. Available to assistants through Connect.",
+  "description": "Play an engine built from scratch, or play a friend. Afterwards the app works from your own games. Your mistakes turn into puzzles, and a tower of ten fixed opponents tells you where you stand.",
   "released": "2026-09-27",
-  "updated": "2026-11-15",
+  "updated": "2027-01-02",
   "live": "https://chess.montymi.com",
   "github": "https://github.com/montymi/chess",
   "sourcePrivate": true,
@@ -17,15 +17,15 @@
     "steps": [
       {
         "title": "Play",
-        "body": "Face the hand-built engine or invite a friend."
+        "body": "Face the engine at six strengths, a friend online, a team on one board, or the computer with no connection."
+      },
+      {
+        "title": "Climb",
+        "body": "The Tower is ten floors of fixed opponents. Each is a test of three games, and a saved game resumes on any device."
       },
       {
         "title": "Review",
-        "body": "Revisit the moves, mistakes, and openings in your games."
-      },
-      {
-        "title": "Ask a question",
-        "body": "Use the question language to explore patterns in your history."
+        "body": "Revisit turning points, practise puzzles from your own games, and ask the question language about your history."
       }
     ],
     "example": {
@@ -33,5 +33,13 @@
       "label": "Check this question",
       "href": "/q/games%20by%20month"
     }
+  },
+  "state": {
+    "today": [
+      "An engine written from scratch, also running in the browser for offline play.",
+      "Real-time games between people, including teams of two to five on each side.",
+      "The Tower, a coach, puzzles from your own games, and private rating milestones.",
+      "A question language over your history, open to assistants through Connect."
+    ]
   }
 }

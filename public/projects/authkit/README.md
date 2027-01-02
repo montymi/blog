@@ -10,11 +10,11 @@ Identity-provider-specific claims are isolated behind an adapter. Each app suppl
 
 ## In use
 
-[Chess](/projects/chess), [LazyGrocer](/projects/lazygrocer), [Zettel](/projects/zettel), [Gymini](/projects/gymini), and [Sesh](/projects/sesh) use the shared identity contract. Apps can install release artifacts from the public Kits repository. [Langkit](/projects/langkit) also uses Authkit's bearer verification in its optional FastAPI adapter.
+[Chess](/projects/chess), [LazyGrocer](/projects/lazygrocer), [Zettel](/projects/zettel), [Gymini](/projects/gymini), and [Sesh](/projects/sesh) use the shared identity contract. Apps install pinned release artifacts from the Kits repository, each checked against its hash. [Langkit](/projects/langkit) also uses Authkit's bearer verification in its optional FastAPI adapter.
 
 ## Release
 
-The current package version is **0.4.0**. See the [installation guide](https://github.com/montymi/kits#installing) for release wheels, hashes, and provenance.
+The current package version is **0.7.0**. Releases are wheels with SHA-256 hashes and build provenance.
 
 **0.2.0** is the first public release, published as `montymi-authkit` in [montymi/kits](https://github.com/montymi/kits) (MIT, tagged `authkit-v0.2.0`). A new app can install it by URL with its SHA-256, and each release carries a build provenance attestation, so the bytes can't change under the app. A `floor.json` in the repository records the lowest version of each kit an app may run. Sign-in now pins the network's issuer and finds a non-public app only by its address, and the route check also covers routes inside included routers. It supports public clients, so a member's published app signs in with PKCE and no secret.
 
@@ -22,4 +22,4 @@ Earlier versions lived in the private Charon repository. Kits is a separate repo
 
 ## Source
 
-[View the source in montymi/kits](https://github.com/montymi/kits/tree/main/authkit).
+The [source repository](https://github.com/montymi/kits) is private and requires GitHub access.

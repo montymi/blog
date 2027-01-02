@@ -8,7 +8,14 @@ import { Sky } from '@/components/Sky';
 import { Switchboard } from '@/components/Switchboard';
 import { Meta } from '@/components/ui';
 import { site } from '@/config';
-import { isFoundation, posts, projects, projectCategory, projectVersion } from '@/content';
+import {
+  isFoundation,
+  platform,
+  posts,
+  projects,
+  projectCategory,
+  projectVersion,
+} from '@/content';
 
 function Part({ title, more, children }: { title: string; more?: ReactNode; children: ReactNode }) {
   return (
@@ -32,8 +39,8 @@ function Band({ className, children }: { className: string; children: ReactNode 
 }
 
 // The front page performs its one line: you write a sentence, an app explains how it read it,
-// under a sun that keeps the visitor's own time. Then the apps, the writing, and everything made
-// on sixty-four squares, by theme.
+// under a sun that keeps the visitor's own time. Then the network's parts, the apps that run on
+// it, the writing, and everything made on sixty-four squares, by theme.
 function Home() {
   return (
     <div className="-my-10 flex flex-col gap-16 sm:-my-14">
@@ -47,14 +54,20 @@ function Home() {
               </h1>
               <p className="max-w-[28rem] font-display text-xl leading-7">{site.line}</p>
               <p className="max-w-[28rem] text-[1.0625rem] text-muted">
-                This website brings together a network of useful apps. Each explores how software
-                can make an intention easier to carry out.
+                I’m a computer engineer, and lately most of my time outside work goes into Styx.
+                It’s a private network I run for the people I let in. You sign in once. Each app
+                decides for itself whether you get in. If you connect an assistant, it can do what
+                you can do and nothing more.
               </p>
               <p className="max-w-[28rem] text-[1.0625rem] text-muted">
-                Plan a week, practise a skill, or turn notes into a project. Small languages, shared
-                foundations, and one sign-in connect the work.
+                The apps I use every week run on it. So does a gateway that checks each thing an
+                assistant asks for, and a console where nothing is approved without my passkey. A
+                Raspberry Pi drives the TV at home.
               </p>
               <nav aria-label="Start exploring" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <a href="#network" className="link">
+                  See the network →
+                </a>
                 <a href="#built" className="link">
                   Use an app →
                 </a>
@@ -71,6 +84,37 @@ function Home() {
           <Sky className="-mt-8 w-40 justify-self-end self-end md:mt-0 md:w-full" />
         </header>
       </Band>
+
+      <div id="network" className="scroll-mt-6">
+        <Part
+          title="The network"
+          more={
+            <Link to="/projects/styx" className="link text-sm">
+              How Styx fits together →
+            </Link>
+          }
+        >
+          <p className="max-w-prose text-muted">
+            Styx keeps three questions apart. Who is this? What may they do? What did they do? Each
+            part below answers one. Every project page says what runs today and what doesn’t yet.
+          </p>
+          <ol className="flex flex-col divide-y divide-line border-y border-line">
+            {platform.map((project) => (
+              <li key={project.slug}>
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="focus-ring group grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"
+                >
+                  <span className="text-lg font-semibold group-hover:text-accent">
+                    {project.title} →
+                  </span>
+                  <span className="text-sm text-muted">{project.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </Part>
+      </div>
 
       <div id="built" className="scroll-mt-6">
         <Part title="Built" more={<p className="kicker">Live app status</p>}>

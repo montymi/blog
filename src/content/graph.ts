@@ -70,7 +70,7 @@ const labels: Record<string, string> = {
   'post:technology-beyond-the-keyboard': 'Beyond the keyboard',
 };
 const aliases: Record<string, string[]> = {
-  'project:mcp': ['connect', 'gateway', 'mcp'],
+  'project:charon': ['connect', 'gateway', 'mcp'],
   'project:next-template': ['next template', 'nextjs starter', 'web starter'],
   'project:lazygrocer': ['chef', 'lazy grocer', 'groceries'],
   'project:gymini': ['gym', 'training', 'workouts'],

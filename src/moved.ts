@@ -8,4 +8,5 @@ export const MOVED: Record<string, string> = {
   '/papers': '/writing',
   '/discography': '/projects',
   '/activity': '/about',
+  '/projects/mcp': '/projects/charon',
 };

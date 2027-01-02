@@ -6,8 +6,9 @@
   "description": "Plan a week of meals, get recipes and one grocery list, and use the planning language in the browser or through Connect.",
   "released": "2024-04-17",
   "updated": "2026-11-16",
-  "github": "https://www.github.com/montymi/LazyGrocer",
-  "readme": "https://raw.githubusercontent.com/montymi/LazyGrocer/main/README.md",
+  "github": "https://github.com/montymi/LazyGrocer",
+  "sourcePrivate": true,
+  "readme": "/projects/lazygrocer/README.md",
   "live": "https://chef.montymi.com",
   "intro": {
     "audience": "For people who want a plan for the week and one list to take to the grocery store.",

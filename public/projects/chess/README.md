@@ -1,12 +1,15 @@
 # Chess
 
-Play against a hand-built AI or a friend online, then explore your games, mistakes, and openings. Available to assistants through Connect.
+Play a hand-built engine or a friend, then learn from your own games.
 
 [Open Chess](https://chess.montymi.com)
 
 ## What it does
 
-Play against a hand-built chess engine or a friend online. Review games and explore mistakes and openings through the question language. Assistants use the shared Connect gateway.
+- **Play.** A chess engine written from scratch, at six strengths. Play a friend in real time, a team of two to five on each side of one board, or the computer with no connection.
+- **Climb.** The Tower is ten floors of fixed opponents. Each floor is a test of three games, and a saved game resumes on any device.
+- **Practise.** Mistakes in your own games lead to puzzles with the same idea. Private rating milestones and replayed turning points show what changed.
+- **Ask.** The question language explores your history, and assistants reach it through [Connect](/projects/charon).
 
 ## Source
 

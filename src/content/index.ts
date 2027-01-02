@@ -36,7 +36,7 @@ export type ProjectRole = 'library' | 'platform' | 'documentation' | 'template';
 export interface Project {
   slug: string;
   title: string;
-  /** Michael's own release shapes: an album is a large project, an episode a tool, a single a small one. */
+  /** Release shapes kept in the data: an album is a large project, an episode a tool, a single a small one. Not shown on the site. */
   kind: 'album' | 'episode' | 'single';
   role?: ProjectRole;
   version: string;
@@ -61,6 +61,11 @@ export interface Project {
     steps: { title: string; body: string }[];
     example: { text: string; label: string; href: string };
   };
+  /**
+   * What works now, kept apart from what does not yet. Each line is grounded in the project's
+   * source: a plan never reads as a release.
+   */
+  state?: { today: string[]; notYet?: string[] };
 }
 
 export interface Paper {
@@ -165,7 +170,14 @@ export const projectRoleLabel = (role?: ProjectRole) =>
       }[role]
     : undefined;
 
-export const projectCategory = (project: Project) => projectRoleLabel(project.role) ?? project.kind;
+export const projectCategory = (project: Project) => projectRoleLabel(project.role) ?? 'Project';
+
+/** The network's own parts, in the order a request meets them. */
+const PLATFORM_ORDER = ['styx', 'hades', 'charon', 'edge', 'mnemosyne'];
+export const platform: Project[] = PLATFORM_ORDER.flatMap((slug) => {
+  const project = projects.find((p) => p.slug === slug);
+  return project ? [project] : [];
+});
 
 export const isFoundation = ({ role }: { role?: ProjectRole }) =>
   role === 'library' || role === 'documentation' || role === 'template';

@@ -21,6 +21,6 @@ The Python backend supplies the coaching logic and storage helpers for SQLite or
 
 ## Source
 
-Coachkit is public in [montymi/kits](https://github.com/montymi/kits/tree/main/coachkit), with Python package `montymi-coachkit` and React package `@montymi/coachkit`. Both record version 0.1.0. It was extracted from Chess; the shared source now lives in Kits.
+Coachkit lives in the private [montymi/kits](https://github.com/montymi/kits) repository, with Python package `montymi-coachkit` and React package `@montymi/coachkit`. Both record version 0.2.0. It was extracted from Chess; the shared source now lives in Kits.
 
-Use the [installation guide](https://github.com/montymi/kits#installing) for release URLs and hashes. The React screens use [Designkit](/projects/designkit).
+The apps install it by release URL with a hash. The React screens use [Designkit](/projects/designkit).

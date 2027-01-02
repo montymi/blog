@@ -1,0 +1,53 @@
+{
+  "title": "Hades",
+  "kind": "album",
+  "role": "platform",
+  "version": "61a1a36",
+  "versionLabel": "Build",
+  "status": "published",
+  "description": "Hades decides who belongs on Styx. It can draft a grant, an invitation or a removal, but nothing happens until the owner approves it with a passkey. Each decision is signed and chained to the last one, so the record can’t be edited quietly.",
+  "released": "2026-11-13",
+  "releaseLabel": "Started",
+  "updated": "2026-12-31",
+  "github": "https://github.com/montymi/hades",
+  "sourcePrivate": true,
+  "readme": "/projects/hades/README.md",
+  "intro": {
+    "audience": "For anyone who runs shared software and wants access decisions to be explicit, attributable, and hard to tamper with.",
+    "access": "Hades is the owner's console, so there is nothing to sign in to here. Its public side is the page where people ask to join.",
+    "steps": [
+      {
+        "title": "Propose",
+        "body": "A request, a grant, or a removal is recorded as a proposal. An assistant can prepare one; it cannot approve one."
+      },
+      {
+        "title": "Approve",
+        "body": "The owner approves or rejects each proposal with a passkey. Unanswered proposals expire after seven days."
+      },
+      {
+        "title": "Record",
+        "body": "The decision is signed and chained to the one before it, then carried out in the identity provider."
+      }
+    ],
+    "example": {
+      "text": "Ask to join → a person decides → follow your request on its own page",
+      "label": "Ask to join",
+      "href": "https://www.montymi.com/join"
+    }
+  },
+  "state": {
+    "today": [
+      "Access requests, invitations, grants with an end date, suspension, and removal, each approved by passkey.",
+      "A suspended person is signed out of every app within 15 minutes.",
+      "A signed, chained audit log, and an hourly check that the identity provider is still configured as designed.",
+      "Members publish their own apps; those apps sign people in separately, so they never learn a member's other apps.",
+      "Services are admitted as principals with their own keys and per-app grants.",
+      "Agreements with a peer network are signed by both networks' keys and recorded.",
+      "Nightly backups, with a restore drill whose signed result is kept in the log."
+    ],
+    "notYet": [
+      "A second approver with their own passkey is held back until an exception needs one.",
+      "Suspending trust in a peer network that is caught lying is not automatic."
+    ]
+  }
+}
