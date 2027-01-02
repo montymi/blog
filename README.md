@@ -9,7 +9,7 @@
 
 <div align="center">
   <h1>montymi.com</h1>
-  <p>Apps, devices, and assistants on one network, under one set of permissions.</p>
+  <p>Computer engineer. Trained in enterprise software. Teaching AI-native development.</p>
   <a href="https://montymi.com"><strong>Visit the site</strong></a>
   &middot;
   <a href="https://github.com/montymi/blog/issues/new?labels=bug">Report Bug</a>
@@ -37,22 +37,24 @@
 
 ## About The Project
 
-This website presents Styx, a private network where apps, devices, and assistants use one
-sign-in and the same permissions, along with the apps that run on it. Small languages and
-shared foundations connect the work. The [guide](https://www.montymi.com/how-it-works) demonstrates those choices
-with a live sentence check and a training journey.
+montymi.com is Michael Montanaro's working archive: a short introduction, an index of
+projects and writing, and direct links to the apps his readers can explore. The homepage
+doesn't need to explain the whole system. Project pages, the [guide](https://www.montymi.com/how-it-works),
+and the relationship map supply the detail.
 
-Each app on `*.montymi.com` (LazyGrocer, Chess, Zettel,
-Gymini, Sesh, Docs, Template) publishes a small manifest at `/.well-known/montymi.json`, the **montymi contract**. The
-home page reads those manifests to show each app's live status, and its command line sends a
-sentence to an app's language and shows how the app read it, word by word. When an app is down,
-the site falls back to a bundled snapshot of its manifest instead of breaking.
+The public catalog is opt-in. Project pages are generated from the reviewed records in
+`content/projects/`; adding one approved record automatically makes it part of the project
+index, archive, search and generated page metadata. The board is a paginated window into
+the full archive, not a limit on the number of records.
 
-Styx has an editorial entry card that points to its launcher; it is not treated as an app manifest.
+The approved app launcher uses the manifest snapshots in `content/apps/` and their explicit
+origins in `src/platform/registry.ts`. App health and read-only sentence checks are live;
+a manifest's existence alone does not grant publication. The footer optionally shows public
+source activity from explicitly opted-in public repositories, with curated project names and
+actual event dates. This is not a release or deployment feed.
 
-Everything else (projects, writing, papers, and how they connect) is plain data in
-[`content/`](content). A small, checked query language lets visitors explore Montymi
-at `/q/…`, such as which projects use a shared library, and how two pieces of work are related.
+A small, checked query language lets visitors explore Montymi at `/q/…`, such as which
+projects use a shared library and how two pieces of work are related.
 
 ## Built With
 
@@ -106,10 +108,16 @@ with the same code.
 ### Adding content
 
 - **A post**: add a Markdown file with frontmatter to `content/writing/`.
-- **A project**: add `content/projects/<slug>/project.json` (and an optional `README.md`).
+- **A project**: review the public name, description, links, and evidence, then add
+  `content/projects/<slug>/project.json` (and an optional public README). Do not publish private
+  repository discovery results, unreleased features, or relationships without explicit approval.
 - **Links between work**: add edges to `content/relations.json` and topics to `content/graph-topics.json`.
 - **An app**: add its origin to [`src/platform/registry.ts`](src/platform/registry.ts) and a snapshot of
-  its manifest to `content/apps/`. Name, status, language, and assistant all come from the manifest.
+  its reviewed public snapshot to `content/apps/`. Keep registration explicit; only the approved
+  origins are queried for live status and sentence checks.
+- **Public source activity**: opt a published public repository into `src/lib/shipped.ts` using
+  its project record. The endpoint only reads anonymous public push events and never displays
+  commit text or uses repository credentials.
 
 Graph relationships record integrations and project history separately. Use `evolved-into` for
 a predecessor and successor, and `informed` when a design approach carries into another project.
@@ -131,7 +139,7 @@ projects and local writing. `build/publication.ts` also emits `/sitemap.xml` and
 external writing stays in the RSS feed at its original URL. Vercel's exact page rewrites run
 before the React fallback, so crawlers see the same title and description as readers.
 
-Project and article pages have copy-link actions. The homepage board's view, theme and selected
+Project and article pages have copy-link actions. The homepage board's view, theme, page and selected
 project live in the URL. Canonical links omit those UI parameters.
 The `intro` field in project JSON supplies the visible audience, workflow, example and access
 information. The optional `state` field lists what runs today apart from what does not yet. Keep examples and release facts grounded in the project's source.

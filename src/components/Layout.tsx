@@ -16,7 +16,7 @@ const SECTIONS = [
   { to: '/about', label: 'About' },
 ];
 
-/** Every page: the name and four sections on top, contact and the last commit below. */
+/** Every page: the name and four sections on top, contact and approved public activity below. */
 function WebsiteLayout() {
   const { pathname } = useLocation();
   // A new page starts at its top, the way a link to another site would.

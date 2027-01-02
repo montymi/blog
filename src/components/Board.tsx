@@ -72,19 +72,23 @@ function useKnightsTour(
 }
 
 /**
- * Everything made, one square each: oldest at a1, newest toward h8. Released projects turn green.
+ * One board of the archive: oldest at a1, newest toward h8. Released projects turn green.
  * Point at a square to read it; empty squares are room for what comes next.
  */
 export function Board({
   focus = null,
   selectedHref,
   onSelectProject,
+  page = 0,
+  pageCount = 1,
 }: {
   focus?: Set<string> | null;
   selectedHref?: string;
   onSelectProject?: (href: string) => void;
+  page?: number;
+  pageCount?: number;
 }) {
-  const squares = useMemo(() => board(projects, posts, papers), []);
+  const squares = useMemo(() => board(projects, posts, papers, page), [page]);
   const [shown, setShown] = useState<Square | null>(null);
   // The square lit fall brown by the knight's tour or a tap (where there is no hover to do it).
   const [lit, setLit] = useState<string | null>(null);
@@ -106,7 +110,11 @@ export function Board({
         ref={grid}
         className="grid aspect-square grid-cols-8 grid-rows-8 overflow-hidden rounded-sm border border-ink/80"
         role="list"
-        aria-label={`Everything made, on a board: ${used} of 64 squares`}
+        aria-label={
+          pageCount > 1
+            ? `Archive board ${page + 1} of ${pageCount}: ${used} of 64 squares`
+            : `Everything made, on a board: ${used} of 64 squares`
+        }
       >
         {ranks.flat().map((square, i) => {
           const dark = (Math.floor(i / 8) + (i % 8)) % 2 === 1;
@@ -196,9 +204,9 @@ export function Board({
           </span>
         ) : (
           <>
-            <span>A1 = oldest</span>
+            <span>{pageCount > 1 ? 'A1 = oldest on this board' : 'A1 = oldest'}</span>
             <span>
-              {used} of 64 · {64 - used} to go
+              {used} of 64{pageCount === 1 && ` · ${64 - used} to go`}
             </span>
           </>
         )}

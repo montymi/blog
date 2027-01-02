@@ -5,11 +5,12 @@ export const site = {
   name: 'montymi',
   url: 'https://www.montymi.com',
   owner: 'Michael Montanaro',
-  line: 'Apps, devices, and assistants on one network, under one set of permissions.',
+  line: 'Computer engineer. Trained in enterprise software. Teaching AI-native development.',
+  focus: 'I want a web where friends can share their software without handing over the keys.',
   prompt: 'what connects these projects?',
   interaction: 'Software should be as easy to converse with as it is to use.',
   description:
-    'Michael Montanaro is a computer engineer. He builds Styx, a private network where apps, devices and assistants use one sign-in and the same permissions. This site has the projects and the writing.',
+    'Michael Montanaro is a computer engineer trained in enterprise software. He teaches AI-native development. Explore his projects and writing.',
   github: 'montymi',
 };
 

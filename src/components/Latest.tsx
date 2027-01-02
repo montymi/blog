@@ -22,8 +22,6 @@ export function Latest({ posts }: { posts: Post[] }) {
             <span className="font-display text-[1.5rem] font-medium leading-7 group-hover:text-accent">
               {post.title}
             </span>
-            <span className="line-clamp-3 text-sm text-muted">{post.summary}</span>
-            <span className="mt-auto pt-1 text-xs text-muted">{post.minutes} min read</span>
           </>
         );
         const className = `focus-ring group flex h-full flex-col gap-2 border-t-2 pt-5 ${

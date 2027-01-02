@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 
 import { papers, posts, projects, projectBySlug, reports } from '@/content';
 import { themes, type Entry, type Kind } from '@/content/themes';
-import { board, pieceKey } from '@/lib/board';
+import { archiveItems, archivePageCount, archivePageFor, pieceKey } from '@/lib/board';
 import { publicationName } from '@/lib/publication';
 
 import { Board } from './Board';
@@ -30,16 +30,17 @@ function Glyph({ kind, released }: { kind: Kind; released?: boolean }) {
   );
 }
 
-// Everything, newest first: the board's squares read backwards.
-const SQUARES = board(projects, posts, papers).flatMap((s) => (s.item ? [s.item] : []));
-const RECENT: Entry[] = [...SQUARES].reverse().map(({ kind, title, href, away, released }) => ({
+// Everything, newest first, not restricted by the 64 squares visible on one board.
+const ARCHIVE = archiveItems(projects, posts, papers);
+const PAGE_COUNT = archivePageCount(ARCHIVE.length);
+const RECENT: Entry[] = [...ARCHIVE].reverse().map(({ kind, title, href, away, released }) => ({
   kind,
   title,
   href,
   away: Boolean(away),
   released,
 }));
-const order = new Map(SQUARES.map((item, i) => [pieceKey(item), i]));
+const order = new Map(ARCHIVE.map((item, i) => [pieceKey(item), i]));
 /** A theme’s entries, newest first; undated entries follow the board’s pieces. */
 const newestFirst = (entries: Entry[]) =>
   [...entries].sort((a, b) => (order.get(pieceKey(b)) ?? -1) - (order.get(pieceKey(a)) ?? -1));
@@ -112,6 +113,18 @@ export function Shelf() {
         ? 'writing'
         : 'recent';
   const selected = params.get('project') ? `/projects/${params.get('project')}` : null;
+  const requestedPage = Number(params.get('boardPage') ?? '1');
+  const pageFromUrl = Number.isInteger(requestedPage)
+    ? Math.max(0, Math.min(PAGE_COUNT - 1, requestedPage - 1))
+    : 0;
+  const page = (selected ? archivePageFor(ARCHIVE, selected) : null) ?? pageFromUrl;
+  function changePage(next: number) {
+    const search = new URLSearchParams(params);
+    search.delete('project');
+    if (next > 0) search.set('boardPage', String(next + 1));
+    else search.delete('boardPage');
+    setParams(search);
+  }
   function setSelected(href: string | null) {
     const next = new URLSearchParams(params);
     if (href) next.set('project', href.replace('/projects/', ''));
@@ -135,6 +148,7 @@ export function Shelf() {
   function browse(next: typeof view, themeId: string | null = null) {
     const search = new URLSearchParams(params);
     search.delete('project');
+    search.delete('boardPage');
     if (next === 'recent') search.delete('view');
     else search.set('view', next);
     if (themeId) search.set('theme', themeId);
@@ -148,11 +162,42 @@ export function Shelf() {
 
   return (
     <div className="grid gap-10 md:grid-cols-[20rem_1fr] md:items-start">
-      <Board focus={focus} selectedHref={selected ?? undefined} onSelectProject={setSelected} />
+      <div className="flex min-w-0 flex-col gap-3">
+        <Board
+          key={page}
+          focus={focus}
+          selectedHref={selected ?? undefined}
+          onSelectProject={setSelected}
+          page={page}
+          pageCount={PAGE_COUNT}
+        />
+        {PAGE_COUNT > 1 && (
+          <nav aria-label="Archive board pages" className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              disabled={page === 0}
+              onClick={() => changePage(page - 1)}
+              className="focus-ring link text-sm disabled:opacity-40"
+            >
+              ← Newer
+            </button>
+            <span className="text-xs text-muted" aria-live="polite">
+              Board {page + 1} of {PAGE_COUNT}
+            </span>
+            <button
+              type="button"
+              disabled={page === PAGE_COUNT - 1}
+              onClick={() => changePage(page + 1)}
+              className="focus-ring link text-sm disabled:opacity-40"
+            >
+              Older →
+            </button>
+          </nav>
+        )}
+      </div>
       <div className="flex min-w-0 flex-col gap-4">
-        <p className="kicker">The board</p>
         <h2 className="font-display text-[1.75rem] font-medium leading-[2.125rem]">
-          Everything, one square each.
+          Explore the work
         </h2>
         <ul aria-label="Key" className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
           {(
@@ -176,7 +221,7 @@ export function Shelf() {
             onClick={() => browse('recent')}
             className={chip(!theme && view === 'recent')}
           >
-            Everything
+            Recent
           </button>
           <button
             type="button"
@@ -184,7 +229,7 @@ export function Shelf() {
             onClick={() => browse('projects')}
             className={chip(view === 'projects')}
           >
-            Projects ({projects.length})
+            All projects ({projects.length})
           </button>
           <button
             type="button"
@@ -231,14 +276,9 @@ export function Shelf() {
           </div>
         ) : (
           <>
-            <p aria-live="polite" className="border-t border-line pt-4 text-xs text-muted">
-              {theme
-                ? theme.about
-                : view === 'projects'
-                  ? 'All projects, one square each. Released projects are green.'
-                  : view === 'writing'
-                    ? 'Posts and research reports, together. Reports open as PDFs.'
-                    : 'Pick a theme, or open a square. Most recent first below.'}
+            {theme && <p className="text-xs text-muted">{theme.about}</p>}
+            <p aria-live="polite" className="sr-only">
+              {entries.length} {entries.length === 1 ? 'item' : 'items'}
             </p>
             <ul
               aria-label={
