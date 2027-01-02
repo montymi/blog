@@ -20,21 +20,27 @@ test.beforeEach(async ({ page }) => {
 
 test('the new network entry and projects have clear starting points', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('link', { name: /Explore Styx/ })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Join Styx' })).toHaveAttribute('href', '/join');
+  const nav = page.getByRole('navigation', { name: 'Sections' });
+  await expect(nav.getByRole('link', { name: 'Join' })).toHaveAttribute('href', '/join');
+  await expect(nav.getByRole('link', { name: 'Guide' })).toHaveCount(0);
+  const guide = page.getByRole('region', { name: 'How joining works' });
+  await expect(guide.getByRole('listitem')).toHaveCount(3);
+  await expect(guide.getByRole('link', { name: 'Open Styx →' })).toHaveAttribute(
     'href',
     'https://styx.montymi.com',
   );
-  await expect(page.getByRole('link', { name: 'Add Connect' })).toHaveAttribute(
-    'href',
-    'https://connect.montymi.com',
+  await expect(page.getByRole('region', { name: 'Apps' })).toHaveCount(0);
+
+  // Intercept the server-level redirect to prove the link leaves the SPA, rather than opening
+  // a client-side /join route which does not exist.
+  await page.route('**/join', (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<h1>Request access</h1>' }),
   );
-  for (const name of ['Sesh', 'Docs']) {
-    await expect(
-      page
-        .getByRole('region', { name: 'Apps' })
-        .locator(`a[href="https://${name.toLowerCase()}.montymi.com"]`),
-    ).toBeVisible();
-  }
+  await page.getByRole('link', { name: 'Join Styx' }).click();
+  await expect(page).toHaveURL(/\/join$/);
+  await expect(page.getByRole('heading', { name: 'Request access' })).toBeVisible();
+
   await page.goto('/projects/docs');
   const intro = page.getByRole('region', { name: 'Getting started with Docs' });
   await expect(intro.getByRole('list', { name: 'How it works' })).toBeVisible();
@@ -52,7 +58,7 @@ test('a board link restores the selected project and its surrounding view', asyn
   await expect(page.getByRole('region', { name: 'Docs project details' })).toBeVisible();
 });
 
-test('the front page offers every app and a command line', async ({ page }) => {
+test('the front page offers a network entry and a command line', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Michael Montanaro');
   await expect(page.getByText('Computer engineer.', { exact: true })).toBeVisible();
@@ -61,7 +67,7 @@ test('the front page offers every app and a command line', async ({ page }) => {
     'href',
     '/projects',
   );
-  await expect(page.getByRole('link', { name: /LazyGrocer/ }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Join Styx' })).toBeVisible();
   await expect(page.getByRole('combobox')).toBeVisible();
 });
 
@@ -160,7 +166,7 @@ test('Designkit configures the whole website, persists, and resets', async ({ pa
     'rgb(68, 85, 102)',
   );
   await expect(page.locator('main')).toHaveCSS('padding-left', '36px');
-  await expect(page.locator('#built li').first()).toHaveCSS('border-radius', '20px');
+  await expect(page.locator('#built')).toHaveCSS('border-radius', '20px');
   await editor.getByText('Import or export', { exact: true }).click();
   const downloadEvent = page.waitForEvent('download');
   await editor.getByRole('button', { name: 'Download JSON', exact: true }).click();
@@ -173,7 +179,7 @@ test('Designkit configures the whole website, persists, and resets', async ({ pa
   await expect(page.getByRole('button', { name: 'Customize website', exact: true })).toBeFocused();
   await page
     .getByRole('navigation', { name: 'Sections' })
-    .getByRole('link', { name: 'Guide' })
+    .getByRole('link', { name: 'Writing' })
     .click();
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 250, 250)');
   await page.reload();

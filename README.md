@@ -38,17 +38,19 @@
 ## About The Project
 
 montymi.com is Michael Montanaro's working archive: a short introduction, an index of
-projects and writing, and direct links to the apps his readers can explore. The homepage
-doesn't need to explain the whole system. Project pages, the [guide](https://www.montymi.com/how-it-works),
-and the relationship map supply the detail.
+projects and writing, and a prominent [Join Styx](https://montymi.com/join) entry point
+with a short guide to requesting access. The homepage doesn't need to explain the whole system.
+Project pages, the [guide](https://www.montymi.com/how-it-works), and the relationship map supply
+the detail. The join address redirects to Charon's request form; the guide remains available
+at its original address.
 
 The public catalog is opt-in. Project pages are generated from the reviewed records in
 `content/projects/`; adding one approved record automatically makes it part of the project
 index, archive, search and generated page metadata. The board is a paginated window into
 the full archive, not a limit on the number of records.
 
-The approved app launcher uses the manifest snapshots in `content/apps/` and their explicit
-origins in `src/platform/registry.ts`. App health and read-only sentence checks are live;
+App discovery and the command line use the reviewed manifest snapshots in `content/apps/` and
+their explicit origins in `src/platform/registry.ts`. App health and read-only sentence checks are live;
 a manifest's existence alone does not grant publication. The footer optionally shows public
 source activity from explicitly opted-in public repositories, with curated project names and
 actual event dates. This is not a release or deployment feed.
