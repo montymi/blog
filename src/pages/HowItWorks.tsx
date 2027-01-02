@@ -13,9 +13,9 @@ export default function HowItWorks() {
         description="Try a checked sentence, follow a training week, and explore the sign-in, coaching, and reusable design behind the apps."
       />
       <PageHeader kicker="A guide to the website" title="How the apps work together">
-        A collection of useful apps shares a few deliberate choices: small languages that can
-        explain themselves, access that follows the person, and practice that follows recorded
-        evidence.
+        The apps, devices, and assistants on the network share a few deliberate choices: small
+        languages that can explain themselves, access that follows the person, and practice that
+        follows recorded evidence.
       </PageHeader>
       <LanguageExample />
       <TrainingJourney />
@@ -27,8 +27,10 @@ export default function HowItWorks() {
           <p className="kicker">Beyond sign-in</p>
           <h2 className="font-display text-3xl">A network you can build on.</h2>
           <p className="max-w-prose text-sm text-muted">
-            Styx connects the apps to people and their assistants. Membership can also be a way to
-            share software of your own.
+            Styx says who someone is. Hades keeps what the owner decided they may do, and only a
+            passkey changes that. Charon checks each thing an assistant asks for against it, and
+            Mnemosyne watches what happened. Membership can also be a way to share software of your
+            own.
           </p>
         </div>
         <dl className="grid gap-4 sm:grid-cols-3">
@@ -55,9 +57,20 @@ export default function HowItWorks() {
             </div>
           ))}
         </dl>
-        <Link to="/projects/styx" className="link self-start text-sm">
-          Explore the network design →
-        </Link>
+        <div className="flex flex-wrap gap-5 text-sm">
+          <Link to="/projects/styx" className="link">
+            Explore the network design →
+          </Link>
+          <Link to="/projects/hades" className="link">
+            Who decides →
+          </Link>
+          <Link to="/projects/charon" className="link">
+            The gateway →
+          </Link>
+          <Link to="/projects/edge" className="link">
+            Devices →
+          </Link>
+        </div>
       </section>
       <section
         aria-label="The foundations"

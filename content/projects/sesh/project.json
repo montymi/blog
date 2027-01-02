@@ -1,11 +1,11 @@
 {
   "title": "Sesh",
   "kind": "album",
-  "version": "1e0eda6",
+  "version": "a612660",
   "status": "published",
-  "description": "Organize projects into sessions with linked notes, tasks, tickets, and an assistant. Capture thoughts through a single input, with the Zettelkasten approach later carried into Zettel.",
+  "description": "Sesh keeps a project’s notes, tasks and tickets in one session. A ticket says which repository and which files may change. A person marks it ready, a person or an agent claims it, and the merged pull request closes it.",
   "released": "2023-06-07",
-  "updated": "2026-12-16",
+  "updated": "2027-01-02",
   "live": "https://sesh.montymi.com",
   "github": "https://github.com/montymi/sesh",
   "sourcePrivate": true,
@@ -13,7 +13,7 @@
   "versionLabel": "Build",
   "releaseLabel": "Started",
   "intro": {
-    "audience": "For people turning scattered notes and open tasks into a project they can keep working on.",
+    "audience": "For people turning scattered notes and open tasks into work that a person or an agent can pick up and finish.",
     "access": "Sign in with Styx using an account approved for Sesh. Your notes and project work are kept in your workspace.",
     "steps": [
       {
@@ -21,18 +21,26 @@
         "body": "Start a session and write down the thought or task while it is fresh."
       },
       {
-        "title": "Connect",
-        "body": "Link notes, add a diagram, and keep the project context together."
+        "title": "Make it ready",
+        "body": "Turn an idea into a ticket that names its repository and the files that may change. Only a person marks it ready."
       },
       {
-        "title": "Continue",
-        "body": "Return to the session with its notes, tasks, tickets, and assistant in reach."
+        "title": "Close it",
+        "body": "Whoever claims the ticket does the work. A merged pull request that names it closes it and records the release commit."
       }
     ],
     "example": {
-      "text": "Capture an idea → link the context → choose the next task",
+      "text": "Capture an idea → make a ticket ready → a merge closes it",
       "label": "Open Sesh",
       "href": "https://sesh.montymi.com"
     }
+  },
+  "state": {
+    "today": [
+      "Sessions with linked notes, tasks, tickets, and an assistant.",
+      "Tickets that state their scope, with a ready gate only a person can pass.",
+      "Every answer to an agent names the next step and the work left open.",
+      "A merged pull request closes its ticket with the release commit."
+    ]
   }
 }

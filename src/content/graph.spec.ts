@@ -64,7 +64,7 @@ test('the graph uses the board catalog with unique identities and valid edges', 
 test('queries and neighbor exploration share the same relationships', () => {
   const result = graphQuery('show everything related to chess')!;
   expect(result.ids).toEqual(neighborhood('project:chess'));
-  expect(result.ids).toContain('project:mcp');
+  expect(result.ids).toContain('project:charon');
   expect(result.ids).toContain('post:blitzys-blitz-adventures-in-chess');
   expect(graphQuery('show my research')?.ids).toHaveLength(2);
   expect(graphQuery('show libraries')?.ids.sort()).toEqual([
@@ -117,10 +117,10 @@ test('shared subjects connect across sections while rendering each pair only onc
         `${topic.name}: ${id}`,
       ).toBe(true);
     }
-  expect(neighborhood('project:mcp')).toContain('project:schema-api-testing');
+  expect(neighborhood('project:charon')).toContain('project:schema-api-testing');
   expect(neighborhood('paper:/library/BRCA1-Gene-Mutation.pdf')).toContain('project:cleardocs');
   expect(graphEdges).toContainEqual({
-    from: 'project:mcp',
+    from: 'project:charon',
     to: 'project:schema-api-testing',
     label: 'shared topic: APIs and contracts',
     relation: 'shared-topic',
@@ -149,11 +149,11 @@ test('the reusable libraries connect Styx with their actual consumers', () => {
 });
 
 test('paths prefer documented chains over a shorter shared-subject shortcut', () => {
-  const path = connectionPath('project:authkit', 'project:mcp');
+  const path = connectionPath('project:authkit', 'project:charon');
   expect(path).toHaveLength(3);
   expect(pathEdges(path).every((edge) => !isContextEdge(edge))).toBe(true);
   const contextual = pathEdges(
-    connectionPath('paper:/library/BRCA1-Gene-Mutation.pdf', 'project:mcp'),
+    connectionPath('paper:/library/BRCA1-Gene-Mutation.pdf', 'project:charon'),
   );
   expect(contextual.some(isContextEdge)).toBe(true);
 });

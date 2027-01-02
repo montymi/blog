@@ -1,36 +1,36 @@
 [
   {
     "from": "project:styx",
-    "to": "project:mcp",
+    "to": "project:charon",
     "label": "authenticates people using",
     "relation": "authenticates"
   },
   {
     "from": "project:styx",
-    "to": "project:mcp",
+    "to": "project:charon",
     "label": "sets access policy for",
     "relation": "authorizes"
   },
   {
-    "from": "project:mcp",
+    "from": "project:charon",
     "to": "project:chess",
     "label": "connects agents to",
     "relation": "exposes"
   },
   {
-    "from": "project:mcp",
+    "from": "project:charon",
     "to": "project:lazygrocer",
     "label": "connects agents to",
     "relation": "exposes"
   },
   {
-    "from": "project:mcp",
+    "from": "project:charon",
     "to": "project:zettel",
     "label": "connects agents to",
     "relation": "exposes"
   },
   {
-    "from": "project:mcp",
+    "from": "project:charon",
     "to": "project:gymini",
     "label": "connects agents to",
     "relation": "exposes"
@@ -193,7 +193,7 @@
   },
   {
     "from": "project:langkit",
-    "to": "project:mcp",
+    "to": "project:charon",
     "label": "defines the app contract consumed by",
     "relation": "standardizes"
   },
@@ -264,7 +264,7 @@
     "relation": "standardizes"
   },
   {
-    "from": "project:mcp",
+    "from": "project:charon",
     "to": "project:sesh",
     "label": "connects agents to",
     "relation": "exposes"
@@ -303,7 +303,7 @@
     "to": "project:docs",
     "relation": "exposes",
     "label": "connects agents to",
-    "from": "project:mcp"
+    "from": "project:charon"
   },
   {
     "to": "project:docs",
@@ -376,5 +376,77 @@
     "to": "project:designkit",
     "label": "hosts the configurator for",
     "relation": "hosts"
+  },
+  {
+    "from": "project:hades",
+    "to": "project:styx",
+    "label": "decides who belongs to",
+    "relation": "authorizes"
+  },
+  {
+    "from": "project:hades",
+    "to": "project:charon",
+    "label": "sets the policy enforced by",
+    "relation": "authorizes"
+  },
+  {
+    "from": "project:hades",
+    "to": "project:edge",
+    "label": "admits",
+    "relation": "authorizes"
+  },
+  {
+    "from": "project:styx",
+    "to": "project:edge",
+    "label": "provides sign-in for",
+    "relation": "authenticates"
+  },
+  {
+    "from": "project:styx",
+    "to": "project:mnemosyne",
+    "label": "provides sign-in for",
+    "relation": "authenticates"
+  },
+  {
+    "from": "project:charon",
+    "to": "project:edge",
+    "label": "carries commands to devices for",
+    "relation": "exposes"
+  },
+  {
+    "from": "project:charon",
+    "to": "project:mnemosyne",
+    "label": "connects agents to",
+    "relation": "exposes"
+  },
+  {
+    "from": "project:authkit",
+    "to": "project:edge",
+    "label": "provides sign-in and role checks for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:authkit",
+    "to": "project:mnemosyne",
+    "label": "provides sign-in and role checks for",
+    "relation": "supplies"
+  },
+  {
+    "from": "project:langkit",
+    "to": "project:edge",
+    "label": "standardizes grammar/check/run for",
+    "relation": "standardizes"
+  },
+  {
+    "from": "project:capstone",
+    "to": "project:edge",
+    "label": "provided the station and sensor concepts mapped onto",
+    "relation": "informed"
+  },
+  {
+    "from": "project:langkit",
+    "to": "project:mnemosyne",
+    "label": "standardizes grammar/check/run for",
+    "relation": "standardizes"
   }
 ]

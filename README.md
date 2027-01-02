@@ -9,7 +9,7 @@
 
 <div align="center">
   <h1>montymi.com</h1>
-  <p>Useful apps, directly or through an assistant.</p>
+  <p>Apps, devices, and assistants on one network, under one set of permissions.</p>
   <a href="https://montymi.com"><strong>Visit the site</strong></a>
   &middot;
   <a href="https://github.com/montymi/blog/issues/new?labels=bug">Report Bug</a>
@@ -37,9 +37,9 @@
 
 ## About The Project
 
-This website brings together a network of useful apps. Each explores how software can make
-an intention easier to carry out. Small languages, shared foundations, and one sign-in
-connect the work. The [guide](https://www.montymi.com/how-it-works) demonstrates those choices
+This website presents Styx, a private network where apps, devices, and assistants use one
+sign-in and the same permissions, along with the apps that run on it. Small languages and
+shared foundations connect the work. The [guide](https://www.montymi.com/how-it-works) demonstrates those choices
 with a live sentence check and a training journey.
 
 Each app on `*.montymi.com` (LazyGrocer, Chess, Zettel,
@@ -124,10 +124,10 @@ projects and local writing. `build/publication.ts` also emits `/sitemap.xml` and
 external writing stays in the RSS feed at its original URL. Vercel's exact page rewrites run
 before the React fallback, so crawlers see the same title and description as readers.
 
-Project and article pages have copy-link actions. Project kind filters and the homepage board's
-view, theme and selected project live in the URL. Canonical links omit those UI parameters.
+Project and article pages have copy-link actions. The homepage board's view, theme and selected
+project live in the URL. Canonical links omit those UI parameters.
 The `intro` field in project JSON supplies the visible audience, workflow, example and access
-information. Keep examples and release facts grounded in the project's source.
+information. The optional `state` field lists what runs today apart from what does not yet. Keep examples and release facts grounded in the project's source.
 
 ### Moving a page
 

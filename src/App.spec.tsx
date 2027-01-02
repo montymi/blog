@@ -160,7 +160,7 @@ test('a project has one square and opens its details inside the board', () => {
   );
   expect(details.getByRole('link', { name: 'Code on GitHub (private)' })).toHaveAttribute(
     'href',
-    'https://github.com/montymi/hades',
+    'https://github.com/montymi/styx',
   );
   expect(details.getByText('Project README')).toBeInTheDocument();
   expect(screen.getByRole('region', { name: 'Built' })).toBeInTheDocument();
@@ -289,7 +289,7 @@ test('the search bar returns actual dependency matches with explanations', () =>
     'Authkit provides sign-in and role checks for Gymini',
   );
   expect(results.queryByRole('option', { name: /Schema API/ })).not.toBeInTheDocument();
-  expect(screen.getByRole('status')).toHaveTextContent('7 matches');
+  expect(screen.getByRole('status')).toHaveTextContent('9 matches');
 });
 
 test('a shared-foundation question shows evidence for both apps in search and on the map', () => {
@@ -314,7 +314,7 @@ test('path answers name each recorded relationship on the map', () => {
   expect(
     screen.getByText(/1\. Authkit provides sign-in and role checks for Chess/),
   ).toBeInTheDocument();
-  expect(screen.getByText(/2\. Connect connects agents to Chess/)).toBeInTheDocument();
+  expect(screen.getByText(/2\. Charon connects agents to Chess/)).toBeInTheDocument();
 });
 
 test('completion fills a checked filter before Enter opens its map', () => {
@@ -350,15 +350,15 @@ test('map reset and starting points stay together while exploring', () => {
   const controls = screen.getByRole('group', { name: 'Explore connections' });
   const group = within(controls);
   expect(group.getByText('Start with')).toBeInTheDocument();
-  fireEvent.click(group.getByRole('button', { name: 'Connect' }));
-  expect(screen.getByRole('region', { name: 'Connect map details' })).toBeInTheDocument();
+  fireEvent.click(group.getByRole('button', { name: 'Charon' }));
+  expect(screen.getByRole('region', { name: 'Charon map details' })).toBeInTheDocument();
   expect(group.getByRole('button', { name: 'Capstone' })).toBeInTheDocument();
   fireEvent.click(group.getByRole('button', { name: 'Show all connections' }));
   expect(group.getByRole('button', { name: 'Show all connections' })).toHaveAttribute(
     'aria-pressed',
     'true',
   );
-  expect(screen.queryByRole('region', { name: 'Connect map details' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: 'Charon map details' })).not.toBeInTheDocument();
 });
 
 test('the map separates Gymini dependencies from shared subjects and explores them in place', () => {
@@ -429,24 +429,24 @@ test('the homepage presents reusable foundations alongside the apps', () => {
   expect(foundations.getByText('Documentation · v0.1.0')).toBeInTheDocument();
 });
 
-test('next-template links to its public source and README as a reusable starter', () => {
+test('next-template links to its private source and a public overview', () => {
   at('/projects/next-template');
   expect(screen.getByRole('heading', { level: 1, name: 'next-template' })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Code on GitHub' })).toHaveAttribute(
+  expect(screen.getByRole('link', { name: 'Code on GitHub (private)' })).toHaveAttribute(
     'href',
     'https://github.com/montymi/next-template',
   );
-  expect(screen.getByText('README from GitHub')).toBeInTheDocument();
+  expect(screen.getByText('Project README')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /^Open next-template/i })).toHaveAttribute(
     'href',
     'https://template.montymi.com',
   );
 });
 
-test('authkit links to its public release in the kits repository', () => {
+test('authkit links to its private source in the kits repository', () => {
   at('/projects/authkit');
-  expect(screen.getByText('Library · v0.4.0')).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Code on GitHub' })).toHaveAttribute(
+  expect(screen.getByText('Library · v0.7.0')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Code on GitHub (private)' })).toHaveAttribute(
     'href',
     'https://github.com/montymi/kits/tree/main/authkit',
   );
@@ -462,12 +462,12 @@ test.each(['langkit', 'coachkit', 'designkit'])(
         slug === 'langkit'
           ? 'Library · v0.5.1'
           : slug === 'designkit'
-            ? 'Library · v0.2.0'
-            : 'Library · v0.1.0',
+            ? 'Library · v0.6.0'
+            : 'Library · v0.2.0',
       ),
     ).toBeInTheDocument();
     expect(screen.getByText('In use')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Code on GitHub' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Code on GitHub (private)' })).toHaveAttribute(
       'href',
       `https://github.com/montymi/kits/tree/main/${slug}`,
     );
@@ -477,13 +477,13 @@ test.each(['langkit', 'coachkit', 'designkit'])(
   },
 );
 
-test('Build is the label for an unversioned Connect deployment', () => {
-  at('/projects/mcp');
+test('Build is the label for an unversioned Charon deployment', () => {
+  at('/projects/charon');
   expect(screen.getByText('Build', { exact: true })).toBeInTheDocument();
   expect(screen.queryByText('Revision', { exact: true })).not.toBeInTheDocument();
 });
 
-test.each(['chess', 'styx', 'mcp'])(
+test.each(['chess', 'styx', 'charon'])(
   'the %s project has source-backed metadata and a public README',
   (slug) => {
     at(`/projects/${slug}`);
@@ -515,7 +515,7 @@ test('the writing list keeps Blitzy and Substack publication labels distinct', (
 
 test.each(Object.entries(MOVED))('the old address %s opens %s', (from, to) => {
   at(from);
-  const section = to.slice(1);
+  const section = to.split('/')[1];
   expect(
     screen.getByRole('link', { name: new RegExp(section, 'i'), current: 'page' }),
   ).toBeInTheDocument();

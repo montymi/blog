@@ -8,7 +8,7 @@ function About() {
     <div className="mx-auto flex max-w-2xl flex-col gap-10 py-2 sm:gap-14 sm:py-6">
       <Meta
         title="About"
-        description="Michael Montanaro: computer engineer and teacher, exploring software, language, and how independent systems work together."
+        description="Michael Montanaro: computer engineer and teacher, building a network where people, apps, devices, and assistants work under one set of permissions."
       />
 
       <header className="flex flex-col gap-5 border-l border-accent/40 pl-5 sm:gap-6 sm:pl-8">
@@ -21,7 +21,9 @@ function About() {
         </p>
         <p className="max-w-lg text-base leading-7 text-muted">
           Computer engineer, teacher, and former Division I athlete. The work moves between
-          engineering, customers, and the people who use what we build.
+          engineering, customers, and the people who use what we build. On my own time I build Styx.
+          It handles sign-in and permissions, gives assistants a gateway, and reaches a TV at home.
+          The apps I use every week run on it.
         </p>
       </header>
 
@@ -80,6 +82,12 @@ function About() {
               I work across software, enterprise deployments, developer experience, and technical
               education. What we learn becomes tools, demos, documentation, or training that a team
               can carry forward.
+            </p>
+            <p>
+              In my own systems I keep three things apart. Who someone is, what they’re allowed to
+              do, and what they did. An assistant can understand a request and still need its
+              person’s permission to carry it out. I also write down what runs today apart from what
+              I only plan to build.
             </p>
             <p>
               Teaching has shaped that approach as much as engineering. An explanation is useful

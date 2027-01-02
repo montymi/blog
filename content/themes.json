@@ -1,69 +1,65 @@
 [
   {
-    "id": "everyday-apps",
-    "name": "Everyday apps",
-    "about": "Software I use myself, every week.",
-    "items": [
-      "project:lazygrocer",
-      "project:chess",
-      "project:zettel",
-      "project:gymini",
-      "post:practice-evidence-next-step"
-    ]
-  },
-  {
-    "id": "agent-experience",
-    "name": "Agent experience",
-    "about": "Identity, permissions, and a common way for agents to use apps.",
+    "id": "identity-and-authority",
+    "name": "Identity and authority",
+    "about": "Who you are, what you may do, and a record of who decided.",
     "items": [
       "project:styx",
-      "project:mcp",
+      "project:hades",
+      "project:charon",
       "project:authkit",
-      "project:langkit",
+      "project:mnemosyne",
       "post:styx"
     ]
   },
   {
-    "id": "voice-and-ai",
-    "name": "Voice and AI",
-    "about": "Talking to software, and software that talks back.",
+    "id": "people-and-software",
+    "name": "People and software",
+    "about": "Small languages, shared design, and documents that people and assistants both read.",
+    "items": [
+      "project:langkit",
+      "project:designkit",
+      "project:docs",
+      "project:sesh",
+      "project:next-template"
+    ]
+  },
+  {
+    "id": "connected-devices",
+    "name": "Connected devices",
+    "about": "Software that leaves the screen: a television, a Raspberry Pi, a solar charging station.",
+    "items": [
+      "project:edge",
+      "project:capstone",
+      "paper:/library/Capstone-Report.pdf"
+    ]
+  },
+  {
+    "id": "adaptive-software",
+    "name": "Practice that adapts",
+    "about": "Apps I use every week that plan the next step from what I actually did.",
+    "items": [
+      "project:chess",
+      "project:zettel",
+      "project:lazygrocer",
+      "project:gymini",
+      "project:coachkit",
+      "post:practice-evidence-next-step"
+    ]
+  },
+  {
+    "id": "earlier-work",
+    "name": "Earlier work",
+    "about": "Tools, lessons, and reports from 2022 to 2025 that the current work grew from.",
     "items": [
       "project:linguist",
       "project:sesh-cli",
-      "post:technology-beyond-the-keyboard"
-    ]
-  },
-  {
-    "id": "explaining-things",
-    "name": "Explaining things",
-    "about": "Docs, lessons, and other ways of getting someone started.",
-    "items": [
       "project:cleardocs",
       "project:coding-from-zero",
-      "post:talking-docs"
-    ]
-  },
-  {
-    "id": "developer-tools",
-    "name": "Developer tools",
-    "about": "Small tools that help software projects fit together.",
-    "items": [
       "project:serialpy",
       "project:schema-api-testing",
-      "project:sesh",
-      "project:next-template",
-      "project:coachkit",
-      "project:docs",
-      "project:designkit"
-    ]
-  },
-  {
-    "id": "engineering-and-research",
-    "name": "Engineering and research",
-    "about": "Hardware, systems, and the reports written about them.",
-    "items": [
-      "project:capstone",
-      "paper:/library/Capstone-Report.pdf",
+      "post:technology-beyond-the-keyboard",
+      "post:talking-docs",
       "paper:/library/BRCA1-Gene-Mutation.pdf"
     ]
   },

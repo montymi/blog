@@ -24,9 +24,11 @@ test('dependency queries distinguish actual consumers from shared subjects', () 
   expect(results('what uses Authkit').sort()).toEqual([
     'project:chess',
     'project:docs',
+    'project:edge',
     'project:gymini',
     'project:langkit',
     'project:lazygrocer',
+    'project:mnemosyne',
     'project:sesh',
     'project:zettel',
   ]);
@@ -37,11 +39,13 @@ test('dependency queries distinguish actual consumers from shared subjects', () 
   ]);
   expect(results('WHAT DOES STYX MAINTAIN').sort()).toEqual(['project:authkit', 'project:langkit']);
   expect(results('show apps using Langkit').sort()).toEqual([
+    'project:charon',
     'project:chess',
     'project:docs',
+    'project:edge',
     'project:gymini',
     'project:lazygrocer',
-    'project:mcp',
+    'project:mnemosyne',
     'project:sesh',
     'project:zettel',
   ]);
@@ -74,7 +78,7 @@ test('topic matching uses complete words, publication context, and quoted conjun
   expect(results('show writing about Blitzy')).toHaveLength(4);
   expect(results('show writing about AI')).toContain('post:technology-beyond-the-keyboard');
   const ids = results('show projects where topic = "APIs and contracts" and status = published');
-  expect(ids).toContain('project:mcp');
+  expect(ids).toContain('project:charon');
   expect(ids).toContain('project:authkit');
   expect(ids.every((id) => graphNode(id)!.status === 'published')).toBe(true);
 });
@@ -108,9 +112,9 @@ test('shared-foundation comparisons require both documented consumers and explai
   const query = graphQuery('what do Chess and LazyGrocer share?')!;
   expect(graphResultIds(query).sort()).toEqual([
     'project:authkit',
+    'project:charon',
     'project:coachkit',
     'project:langkit',
-    'project:mcp',
     'project:styx',
   ]);
   expect(graphResultIds(query)).not.toContain('project:next-template');

@@ -12,6 +12,10 @@ Organize projects into sessions with linked notes, tasks, tickets, and an assist
 
 Create a session for a project, then capture a note. Link it to another note or sketch the idea on the whiteboard. Keep tasks and tickets beside that context, so the next visit starts where you left off. Your workspace requires an account approved for Sesh through [Styx](https://styx.montymi.com).
 
+## Tickets as a contract for work
+
+A ticket states its scope: the repository and the files that may change. Only a person marks it ready. Whoever claims it, a person or an agent, is told the next step and the work still open on every read. A merged pull request that names the ticket closes it and records the release commit.
+
 ## How the pieces fit
 
 [Linguist](/projects/linguist) provides speech input and output. [Authkit](/projects/authkit) connects sign-in and role checks to [Styx](/projects/styx). [Langkit](/projects/langkit) gives the workspace language its grammar/check/run contract, and assistants use that language through [Connect](/projects/mcp).

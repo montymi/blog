@@ -2,18 +2,18 @@
   "title": "Coachkit",
   "kind": "episode",
   "role": "library",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "published",
   "description": "The coaching system: daily practice plans, spaced repetition, training blocks, reminders, and feedback from recorded evidence. Its coaching screens use Designkit for the interface.",
   "released": "2026-11-27",
   "releaseLabel": "Started",
-  "updated": "2026-12-17",
+  "updated": "2026-12-25",
   "github": "https://github.com/montymi/kits/tree/main/coachkit",
-  "sourcePrivate": false,
+  "sourcePrivate": true,
   "readme": "/projects/coachkit/README.md",
   "intro": {
     "audience": "For developers adding a practice plan and progress feedback to an app.",
-    "access": "The Python and React packages are public release artifacts in montymi/kits. No network membership is required to read the code.",
+    "access": "The source is private. The Python and React packages are installed by the apps as pinned releases.",
     "steps": [
       {
         "title": "Choose a skill",
@@ -30,8 +30,8 @@
     ],
     "example": {
       "text": "Daily practice → recorded evidence → next focus",
-      "label": "Read the installation guide",
-      "href": "https://github.com/montymi/kits#installing"
+      "label": "Read the coaching approach",
+      "href": "/writing/practice-evidence-next-step"
     }
   }
 }

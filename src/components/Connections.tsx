@@ -267,7 +267,7 @@ export function Connections({
         </button>
         <span className="px-1 text-xs text-muted">Start with</span>
         {[
-          'project:mcp',
+          'project:charon',
           'project:authkit',
           'project:langkit',
           'project:chess',

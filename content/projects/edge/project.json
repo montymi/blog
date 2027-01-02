@@ -1,0 +1,51 @@
+{
+  "title": "Edge",
+  "kind": "episode",
+  "role": "platform",
+  "version": "c46186e",
+  "versionLabel": "Build",
+  "status": "published",
+  "description": "Edge puts devices on the network. You type pause on your phone. The app turns that into a command for one TV and checks your grant. A Raspberry Pi at home picks it up, checks it again, and runs it.",
+  "released": "2026-12-30",
+  "releaseLabel": "Started",
+  "updated": "2027-01-02",
+  "live": "https://edge.montymi.com",
+  "github": "https://github.com/montymi/edge",
+  "sourcePrivate": true,
+  "readme": "/projects/edge/README.md",
+  "intro": {
+    "audience": "For people curious how a sign-in and a permission can reach a physical device without trusting the device.",
+    "access": "Edge controls devices in one home, so it is open only to members granted a device there.",
+    "steps": [
+      {
+        "title": "Say it",
+        "body": "A member writes or speaks one sentence: play, pause, seek, open a title."
+      },
+      {
+        "title": "Check it",
+        "body": "The app turns it into a versioned command for one device and checks the member's grant."
+      },
+      {
+        "title": "Carry it",
+        "body": "A Raspberry Pi claims the command through the gateway, validates it again, runs it, and acknowledges."
+      }
+    ],
+    "example": {
+      "text": "open \"Severance\" s2e5",
+      "label": "See the gateway it goes through",
+      "href": "/projects/charon"
+    }
+  },
+  "state": {
+    "today": [
+      "A device contract with JSON Schemas, and a deterministic simulator that needs no hardware.",
+      "A phone remote for one television: play, pause, seek, volume, captions, and opening a title on a streaming service.",
+      "Playback is verified from the visible player and its clock, not assumed from the command.",
+      "A television can follow a member through Chess, Zettel, and Sesh, showing what is open."
+    ],
+    "notYet": [
+      "Smart plugs are built and pass against simulated plugs; the check with real plugs has not been done.",
+      "Voice control through Alexa exists as a private development skill for one household."
+    ]
+  }
+}

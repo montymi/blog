@@ -42,19 +42,6 @@ test('the new network entry and projects have clear starting points', async ({ p
   await expect(page.getByRole('button', { name: 'Copy project link' })).toBeVisible();
 });
 
-test('project filters survive reload and browser back', async ({ page }) => {
-  await page.goto('/projects?kind=single');
-  await expect(page.getByRole('radio', { name: 'Singles' })).toBeChecked();
-  await page.getByRole('radio', { name: 'Episodes' }).click();
-  await expect(page).toHaveURL(/kind=episode/);
-  await expect(page.getByRole('radio', { name: 'Episodes' })).toBeChecked();
-  await page.goBack();
-  await expect(page.getByRole('radio', { name: 'Singles' })).toBeChecked();
-  await page.getByRole('radio', { name: 'Episodes' }).click();
-  await page.reload();
-  await expect(page.getByRole('radio', { name: 'Episodes' })).toBeChecked();
-});
-
 test('a board link restores the selected project and its surrounding view', async ({ page }) => {
   await page.goto('/?view=projects&project=docs#board');
   await expect(page.getByRole('region', { name: 'Docs project details' })).toBeVisible();
@@ -188,15 +175,13 @@ test('Designkit configures the whole website, persists, and resets', async ({ pa
   await page.getByRole('button', { name: 'Customize website', exact: true }).click();
   await expect(editor.getByLabel('Primary hex', { exact: true })).toHaveValue('#123456');
   await editor.getByText('Import or export', { exact: true }).click();
-  await editor
-    .getByLabel('Import design tokens', { exact: true })
-    .setInputFiles({
-      name: 'invalid.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(
-        JSON.stringify({ ...exported, light: { ...exported.light, background: 'invalid' } }),
-      ),
-    });
+  await editor.getByLabel('Import design tokens', { exact: true }).setInputFiles({
+    name: 'invalid.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(
+      JSON.stringify({ ...exported, light: { ...exported.light, background: 'invalid' } }),
+    ),
+  });
   await expect(editor.getByRole('status')).toContainText('Could not import');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 250, 250)');
   await editor.getByRole('button', { name: 'Reset preview' }).click();
@@ -204,13 +189,11 @@ test('Designkit configures the whole website, persists, and resets', async ({ pa
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('montymi.website-design.v1')))
     .toBeNull();
-  await editor
-    .getByLabel('Import design tokens', { exact: true })
-    .setInputFiles({
-      name: 'design.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(exported)),
-    });
+  await editor.getByLabel('Import design tokens', { exact: true }).setInputFiles({
+    name: 'design.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(exported)),
+  });
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 250, 250)');
 });
 

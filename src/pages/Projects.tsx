@@ -10,36 +10,18 @@ import { projectBySlug, projectCategory, projects, projectVersion } from '@/cont
 
 import NotFound from './NotFound';
 
-const KINDS = [
-  { id: 'all', label: 'All' },
-  { id: 'album', label: 'Albums' },
-  { id: 'episode', label: 'Episodes' },
-  { id: 'single', label: 'Singles' },
-] as const;
-
-type Kind = (typeof KINDS)[number]['id'];
-
 export function Projects() {
   const [params, setParams] = useSearchParams();
   const exploration = params.get('explore') ?? '';
-  const value = params.get('kind');
-  const kind: Kind = KINDS.find((option) => option.id === value)?.id ?? 'all';
-  function setKind(nextKind: Kind) {
-    const next = new URLSearchParams(params);
-    if (nextKind === 'all') next.delete('kind');
-    else next.set('kind', nextKind);
-    setParams(next);
-  }
-  const shown = projects.filter((p) => kind === 'all' || p.kind === kind);
   return (
     <div className="flex flex-col gap-8">
       <Meta
         title="Projects"
-        description="Michael Montanaro's projects, from experiments to released apps."
+        description="Michael Montanaro's projects: a private network, the apps that run on it, shared libraries, and earlier work."
       />
       <PageHeader title="Projects">
-        Projects grow from experiments into released apps. Albums are the big ones, episodes are
-        tools, and singles are small pieces.
+        There’s a private network here, the apps that run on it, and the libraries they share. Older
+        work is further down. Current projects say what runs today and what doesn’t yet.
       </PageHeader>
 
       <ProjectLineage />
@@ -53,29 +35,10 @@ export function Projects() {
         }}
       />
 
-      <div role="radiogroup" aria-label="Show" className="flex flex-wrap gap-2">
-        {KINDS.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            role="radio"
-            aria-checked={kind === option.id}
-            onClick={() => setKind(option.id)}
-            className={`focus-ring min-h-11 rounded border px-3 text-sm ${
-              kind === option.id
-                ? 'border-accent bg-accent font-semibold text-on-accent'
-                : 'border-line-strong hover:bg-inset'
-            }`}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-
       <ShareLink path={`/projects${params.size ? `?${params}` : ''}`} label="Copy this view" />
 
       <ul className="flex flex-col divide-y divide-line border-y border-line" aria-live="polite">
-        {shown.map((project) => (
+        {projects.map((project) => (
           <li key={project.slug}>
             <Link
               to={`/projects/${project.slug}`}

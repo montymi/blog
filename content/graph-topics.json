@@ -2,7 +2,7 @@
   {
     "name": "Agent interfaces",
     "items": [
-      "project:mcp",
+      "project:charon",
       "project:styx",
       "project:chess",
       "project:lazygrocer",
@@ -10,7 +10,10 @@
       "project:gymini",
       "project:sesh",
       "project:sesh-cli",
-      "project:langkit"
+      "project:langkit",
+      "project:edge",
+      "project:docs",
+      "project:mnemosyne"
     ]
   },
   {
@@ -27,12 +30,14 @@
   {
     "name": "APIs and contracts",
     "items": [
-      "project:mcp",
+      "project:charon",
       "project:styx",
       "project:serialpy",
       "project:schema-api-testing",
       "project:authkit",
-      "project:langkit"
+      "project:langkit",
+      "project:edge",
+      "project:hades"
     ]
   },
   {
@@ -72,12 +77,16 @@
     "items": [
       "project:authkit",
       "project:styx",
-      "project:mcp",
+      "project:charon",
       "project:chess",
       "project:lazygrocer",
       "project:zettel",
       "project:gymini",
-      "project:sesh"
+      "project:sesh",
+      "project:hades",
+      "project:edge",
+      "project:docs",
+      "project:mnemosyne"
     ]
   },
   {
@@ -113,8 +122,10 @@
       "project:zettel",
       "project:gymini",
       "project:sesh",
-      "project:mcp",
-      "post:technology-beyond-the-keyboard"
+      "project:charon",
+      "post:technology-beyond-the-keyboard",
+      "project:edge",
+      "project:docs"
     ]
   },
   {
@@ -145,6 +156,31 @@
       "project:zettel",
       "project:gymini",
       "project:lazygrocer"
+    ]
+  },
+  {
+    "name": "Operating a network",
+    "items": [
+      "project:hades",
+      "project:styx",
+      "project:charon",
+      "project:mnemosyne"
+    ]
+  },
+  {
+    "name": "Devices and hardware",
+    "items": [
+      "project:edge",
+      "project:capstone",
+      "paper:/library/Capstone-Report.pdf"
+    ]
+  },
+  {
+    "name": "Voice and AI",
+    "items": [
+      "project:linguist",
+      "project:sesh-cli",
+      "post:technology-beyond-the-keyboard"
     ]
   }
 ]

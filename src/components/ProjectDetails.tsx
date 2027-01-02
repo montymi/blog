@@ -131,6 +131,33 @@ export function ProjectDetails({
         ))}
       </dl>
 
+      {project.state && (
+        <section
+          aria-label={`What ${project.title} does today`}
+          className={`grid gap-4 ${
+            embedded || !project.state.notYet?.length ? '' : 'sm:grid-cols-2'
+          }`}
+        >
+          {(
+            [
+              ['Runs today', project.state.today],
+              ['Not yet', project.state.notYet ?? []],
+            ] as const
+          )
+            .filter(([, lines]) => lines.length > 0)
+            .map(([label, lines]) => (
+              <div key={label} className="flex flex-col gap-2 rounded border border-line p-4">
+                <p className="kicker">{label}</p>
+                <ul className="flex list-disc flex-col gap-1.5 pl-4 text-sm text-muted">
+                  {lines.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+        </section>
+      )}
+
       {(project.live || project.github) && (
         <div className="flex flex-wrap gap-3">
           {project.live && (

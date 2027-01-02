@@ -19,6 +19,10 @@ graph LR
 
 Preview the result and run the document checks. Guests can use the preview; sign in through [Styx](https://styx.montymi.com) to keep documents. An assistant can reach the same checks through the Docs language and Connect.
 
+## Beyond the preview
+
+Share a document with people by name as viewer, commenter, or editor, or by link. Anyone who may comment can suggest edits to be accepted or rejected. Every document keeps its versions, and drafts merge back as branches do. Search looks through every line of every document as you type. A document can be styled as an article, report, letter, or résumé, with citations, and saved as Word, PDF, or LaTeX. A whiteboard is a document too.
+
 ## Two different documentation projects
 
 [ClearDocs](/projects/cleardocs) generates READMEs and scaffolds documentation sites. Docs is an editor for working on a document and validating its contents.
