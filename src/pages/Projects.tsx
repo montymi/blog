@@ -19,10 +19,18 @@ export function Projects() {
         title="Projects"
         description="Michael Montanaro's projects: a private network, the apps that run on it, shared libraries, and earlier work."
       />
-      <PageHeader title="Projects">
-        There’s a private network here, the apps that run on it, and the libraries they share. Older
-        work is further down. Current projects say what runs today and what doesn’t yet.
-      </PageHeader>
+      <PageHeader title="Projects" />
+
+      <nav aria-label="Project views" className="flex flex-wrap gap-5 text-sm">
+        <a href="#project-index" className="link">
+          Project index ({projects.length})
+        </a>
+        <a href="#connections" className="link">
+          Connections map
+        </a>
+      </nav>
+
+      {!exploration && <ProjectIndex />}
 
       <ProjectLineage />
       <Connections
@@ -37,7 +45,15 @@ export function Projects() {
 
       <ShareLink path={`/projects${params.size ? `?${params}` : ''}`} label="Copy this view" />
 
-      <ul className="flex flex-col divide-y divide-line border-y border-line" aria-live="polite">
+      {exploration && <ProjectIndex />}
+    </div>
+  );
+}
+
+function ProjectIndex() {
+  return (
+    <section id="project-index" aria-label="Project index" className="scroll-mt-6">
+      <ul className="flex flex-col divide-y divide-line border-y border-line">
         {projects.map((project) => (
           <li key={project.slug}>
             <Link
@@ -66,7 +82,7 @@ export function Projects() {
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 }
 

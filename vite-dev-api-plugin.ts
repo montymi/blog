@@ -10,7 +10,7 @@ import { check, manifests, status } from './src/platform/server';
 async function shipped(_req: unknown, res: import('http').ServerResponse) {
   let answer = null;
   try {
-    answer = await lastShipped('montymi', process.env.GITHUB_TOKEN);
+    answer = await lastShipped();
   } catch {
     // Same as production: no answer is an empty footer note, not an error.
   }

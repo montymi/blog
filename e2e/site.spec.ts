@@ -31,7 +31,7 @@ test('the new network entry and projects have clear starting points', async ({ p
   for (const name of ['Sesh', 'Docs']) {
     await expect(
       page
-        .getByRole('region', { name: 'Built' })
+        .getByRole('region', { name: 'Apps' })
         .locator(`a[href="https://${name.toLowerCase()}.montymi.com"]`),
     ).toBeVisible();
   }
@@ -55,6 +55,12 @@ test('a board link restores the selected project and its surrounding view', asyn
 test('the front page offers every app and a command line', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Michael Montanaro');
+  await expect(page.getByText('Computer engineer.', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Raised on AI-native development/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Explore projects →' })).toHaveAttribute(
+    'href',
+    '/projects',
+  );
   await expect(page.getByRole('link', { name: /LazyGrocer/ }).first()).toBeVisible();
   await expect(page.getByRole('combobox')).toBeVisible();
 });

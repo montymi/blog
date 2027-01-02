@@ -46,7 +46,7 @@ test('the front page links to every app by its address', () => {
     'href',
     'https://connect.montymi.com',
   );
-  const built = within(screen.getByRole('region', { name: 'Built' }));
+  const built = within(screen.getByRole('region', { name: 'Apps' }));
   expect(
     built
       .getAllByRole('link')
@@ -100,7 +100,7 @@ test.each([
     );
     vi.stubGlobal('fetch', fetch);
     at('/');
-    expect(screen.getByText(`Speaks ${language}`)).toBeInTheDocument();
+    fireEvent.click(screen.getByText(`Speaks ${language}`));
     fireEvent.click(screen.getByRole('button', { name: `Try “${example}” on the command line` }));
     expect(await screen.findByText(`${name} understood:`)).toBeInTheDocument();
     expect(fetch).toHaveBeenCalledWith(
@@ -163,14 +163,14 @@ test('a project has one square and opens its details inside the board', () => {
     'https://github.com/montymi/styx',
   );
   expect(details.getByText('Project README')).toBeInTheDocument();
-  expect(screen.getByRole('region', { name: 'Built' })).toBeInTheDocument();
+  expect(screen.getByRole('region', { name: 'Apps' })).toBeInTheDocument();
   fireEvent.click(details.getByRole('button', { name: 'Back to board index' }));
   expect(screen.queryByRole('region', { name: 'Styx project details' })).not.toBeInTheDocument();
 });
 
 test('Projects and Writing browse their lists within the board', () => {
   at('/');
-  fireEvent.click(screen.getByRole('button', { name: /^Projects \(/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^All projects \(/ }));
   const projectsList = within(screen.getByRole('list', { name: 'Projects' }));
   fireEvent.click(projectsList.getByRole('link', { name: /^Styx/ }));
   expect(screen.getByRole('region', { name: 'Styx project details' })).toBeInTheDocument();
@@ -403,30 +403,31 @@ test('project pages expose the Sesh lineage separately from its dependencies', (
   ).toHaveAttribute('href', '/projects/sesh');
 });
 
-test('the homepage presents reusable foundations alongside the apps', () => {
+test('the homepage introduces Michael and puts project discovery before the app launcher', () => {
   at('/');
-  const foundations = within(screen.getByRole('region', { name: 'Shared foundations' }));
-  expect(foundations.getByRole('link', { name: /Coachkit/ })).toHaveAttribute(
+  expect(screen.getByRole('heading', { level: 1, name: 'Michael Montanaro' })).toBeInTheDocument();
+  expect(screen.getByText('Computer engineer.')).toBeInTheDocument();
+  expect(screen.getByText(/Trained in enterprise software/)).toHaveTextContent(
+    'Raised on AI-native development.',
+  );
+  expect(screen.getByRole('link', { name: 'Explore projects →' })).toHaveAttribute(
     'href',
-    '/projects/coachkit',
+    '/projects',
   );
-  expect(foundations.getByRole('link', { name: /Authkit/ })).toHaveAttribute(
-    'href',
-    '/projects/authkit',
-  );
-  expect(foundations.getByRole('link', { name: /Langkit/ })).toHaveAttribute(
-    'href',
-    '/projects/langkit',
-  );
-  expect(foundations.getByRole('link', { name: /ClearDocs/ })).toHaveAttribute(
-    'href',
-    '/projects/cleardocs',
-  );
-  // next-template has earned a place under Built, on the Switchboard, not on this shelf.
-  expect(foundations.getAllByRole('link').map((link) => link.getAttribute('href'))).not.toContain(
-    '/projects/next-template',
-  );
-  expect(foundations.getByText('Documentation · v0.1.0')).toBeInTheDocument();
+  const board = screen.getByRole('region', { name: 'The board' });
+  const apps = screen.getByRole('region', { name: 'Apps' });
+  expect(board.compareDocumentPosition(apps) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(screen.queryByRole('region', { name: 'Shared foundations' })).not.toBeInTheDocument();
+});
+
+test('the project index presents the published foundation records without a second homepage catalog', () => {
+  at('/projects');
+  const index = within(screen.getByRole('region', { name: 'Project index' }));
+  for (const slug of ['coachkit', 'authkit', 'langkit', 'cleardocs', 'next-template']) {
+    expect(index.getAllByRole('link').map((link) => link.getAttribute('href'))).toContain(
+      `/projects/${slug}`,
+    );
+  }
 });
 
 test('next-template links to its private source and a public overview', () => {

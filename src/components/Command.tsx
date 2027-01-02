@@ -217,7 +217,7 @@ export function Command({
     <div className="flex flex-col gap-3">
       {large && (
         <label htmlFor={`${id}-input`} className="kicker">
-          Explore through language
+          Search the work
         </label>
       )}
       <div
@@ -262,8 +262,6 @@ export function Command({
           </button>
         )}
       </div>
-
-      {large && <p className="text-sm leading-6 text-muted">{site.interaction}</p>}
 
       {asking && <Reading app={asking.app} query={asking.query} check={check} pending={pending} />}
 

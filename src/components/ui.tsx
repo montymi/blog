@@ -6,7 +6,7 @@ import rehypeRaw from 'rehype-raw';
 
 import { site } from '@/config';
 import { formatDate } from '@/lib/dates';
-import type { Shipped } from '@/lib/shipped';
+import { activityProject, readShipped, type Shipped } from '@/lib/shipped';
 import { pageMetadata } from '@/lib/metadata';
 
 /** The page's title and description, for the tab, search and link previews. */
@@ -143,33 +143,33 @@ export function Door({
   );
 }
 
-/** The newest public commit, from the cached `/api/shipped`. Renders nothing until it knows. */
+/** The newest approved public source activity; no raw event text leaves the API. */
 export function LastShipped() {
   const [shipped, setShipped] = useState<Shipped | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     fetch('/api/shipped', { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : null))
-      .then((data) => setShipped(data?.shipped ?? null))
+      .then((data) => setShipped(readShipped(data?.shipped)))
       .catch(() => {
         // A margin note: the page reads the same without it.
       });
     return () => controller.abort();
   }, []);
-  if (!shipped) return null;
+  const project = activityProject(shipped?.slug);
+  if (!shipped || !project) return null;
   return (
     <div className="flex min-w-0 flex-col gap-2 self-start rounded border border-line bg-raised p-4">
       <p className="kicker flex items-center gap-2">
         <span aria-hidden="true" className="h-2 w-2 rounded-sm bg-accent" />
-        Last shipped · {formatDate(shipped.at.slice(0, 10), 'short')}
+        Public source activity · {formatDate(shipped.at.slice(0, 10), 'short')}
       </p>
-      <a
-        href={shipped.url}
+      <Link
+        to={`/projects/${project.slug}`}
         className="focus-ring break-words rounded-sm font-mono text-sm text-ink underline decoration-line-strong underline-offset-4 hover:decoration-accent"
       >
-        {shipped.summary}
-      </a>
-      <p className="text-sm text-muted">{shipped.repo}</p>
+        {project.title}
+      </Link>
     </div>
   );
 }

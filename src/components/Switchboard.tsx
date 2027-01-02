@@ -13,7 +13,7 @@ function Lamp({ status, known }: { status?: Status; known: boolean }) {
     : !status
       ? ['Status unknown', 'bg-line-strong']
       : status.up
-        ? [`Up · ${status.ms} ms`, 'bg-accent']
+        ? ['Responding', 'bg-accent']
         : ['Not answering', 'bg-bad'];
   return (
     <span className="kicker flex items-center gap-2">
@@ -41,8 +41,10 @@ function Speaks({ app }: { app: Manifest }) {
   if (!app.language) return null;
   const example = app.language.examples[0];
   return (
-    <div className="flex flex-col items-start gap-2 border-t border-line pt-4">
-      <span className="text-xs text-muted">Speaks {app.language.name}</span>
+    <details className="border-t border-line pt-2">
+      <summary className="focus-ring cursor-pointer text-xs text-muted">
+        Speaks {app.language.name}
+      </summary>
       <button
         type="button"
         onClick={() => {
@@ -50,11 +52,11 @@ function Speaks({ app }: { app: Manifest }) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         aria-label={`Try “${example}” on the command line`}
-        className="focus-ring rounded-sm border border-line bg-inset px-2 py-1 font-mono text-[0.8125rem] text-ink hover:border-line-strong"
+        className="focus-ring mt-2 rounded-sm border border-line bg-inset px-2 py-1 text-left font-mono text-[0.8125rem] text-ink hover:border-line-strong"
       >
         {example}&nbsp;<span aria-hidden="true">↑</span>
       </button>
-    </div>
+    </details>
   );
 }
 
@@ -80,29 +82,28 @@ export function Switchboard() {
   return (
     <div className="flex flex-col gap-4">
       <ul className="grid gap-4 sm:grid-cols-2">
-        <li className="flex flex-col rounded border border-accent bg-raised p-4">
+        <li
+          id="network"
+          className="scroll-mt-6 flex flex-col rounded border border-accent bg-raised p-4"
+        >
           <a
             href="https://styx.montymi.com"
             onClick={() => track('Styx open', { placement: 'homepage' })}
             className="focus-ring group flex flex-1 flex-col items-start gap-2 rounded-sm"
           >
-            <span className="kicker text-accent">One way in</span>
             <span className="text-[1.1875rem] font-semibold leading-7 group-hover:text-accent">
               Styx
             </span>
-            <span className="text-sm text-muted">
-              Discover apps, request access, and connect your assistant. Members can publish apps of
-              their own and choose who gets in.
-            </span>
-            <span className="mt-auto pt-2 text-sm font-semibold text-accent">Explore Styx →</span>
+            <span className="text-sm text-muted">The private network and app launcher.</span>
+            <span className="mt-auto text-sm font-semibold text-accent">Explore Styx →</span>
           </a>
         </li>
         {SNAPSHOTS.map((app) => (
           <li
             key={app.id}
-            className="flex flex-col gap-4 rounded border border-line bg-raised p-4 hover:border-line-strong"
+            className="flex flex-col gap-2 rounded border border-line bg-raised p-3 hover:border-line-strong"
           >
-            <a href={app.url} className="focus-ring group flex flex-1 flex-col gap-2 rounded-sm">
+            <a href={app.url} className="focus-ring group flex flex-1 flex-col gap-1 rounded-sm">
               <span className="flex items-center justify-between gap-3">
                 <Lamp status={statuses?.[app.id]} known={statuses !== null} />
                 <Address url={app.url} />
@@ -119,10 +120,7 @@ export function Switchboard() {
       {hasConnector && (
         <div className="flex flex-col gap-3 rounded border border-dashed border-line-strong p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-0.5">
-            <h3 className="text-sm font-semibold">Use them with Claude</h3>
-            <p className="text-xs text-muted">
-              One connector reaches every app, with your identity and permissions.
-            </p>
+            <h3 className="text-sm font-semibold">Connect an assistant</h3>
           </div>
           <a
             href="https://connect.montymi.com"
